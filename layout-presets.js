@@ -47,7 +47,7 @@ const SLIM_CONFIG = Object.freeze({
                 {
                     entity: PRESET_ENTITY_TOKEN,
                     elements: [
-                        { type: 'text', text: 'Today', weight: '500' },
+                        { type: 'text', text: '今天', weight: '500' },
                         { type: 'icon', icon: 'weather' },
                         { type: 'text', format: '\u00b0', weight: '700', attribute: 'temperature' }
                     ],
@@ -76,7 +76,7 @@ const SLIM_CONFIG = Object.freeze({
                     entity: PRESET_ENTITY_TOKEN,
                     elements: [
                         { type: 'icon', icon: 'mdi:sun-wireless-outline' },
-                        { type: 'text', text: 'UV-Index', weight: '500' },
+                        { type: 'text', text: '紫外线指数', weight: '500' },
                         { type: 'text', attribute: 'uv_index', weight: '700' }
                     ],
                     forecast: 'daily'
@@ -348,7 +348,7 @@ const COMPARISON_CONFIG = Object.freeze({
                     align: 'start',
                     inner_gap: '6px',
                     elements: [
-                        { type: 'text', text: 'Outside', size: '14px', weight: '500' },
+                        { type: 'text', text: '室外', size: '14px', weight: '500' },
                         { type: 'text', attribute: 'temperature', precision: 0, format: '\u00b0', size: '42px', weight: '800' }
                     ]
                 }
@@ -440,7 +440,7 @@ const arcSunButton = (rising) => ({
     background: false,
     elements: [
         arcText(true, { attribute: rising ? 'next_rising' : 'next_setting' }),
-        arcText(false, { text: rising ? 'Sunrise' : 'Sunset' })
+        arcText(false, { text: rising ? '日出' : '日落' })
     ]
 });
 
@@ -586,7 +586,7 @@ const HOME_CONFIG = Object.freeze({
             position: 'custom',
             position_anchor: 'top-left',
             button_gap: '6px',
-            buttons: [sunTime('above_horizon', 'Sunset', 'next_setting'), sunTime('below_horizon', 'Sunrise', 'next_rising')]
+            buttons: [sunTime('above_horizon', '日落', 'next_setting'), sunTime('below_horizon', '日出', 'next_rising')]
         },
         {
             position: 'custom',
@@ -602,7 +602,7 @@ const HOME_CONFIG = Object.freeze({
             position_anchor: 'bottom-right',
             gap: '22px',
             button_gap: '4px',
-            buttons: [room('Living'), room('Bedroom'), room('Bath')]
+            buttons: [room('客厅'), room('卧室'), room('浴室')]
         },
         {
             position: 'custom',
@@ -633,43 +633,43 @@ const HOME_CONFIG = Object.freeze({
 export const LAYOUT_PRESETS = Object.freeze([
     {
         id: 'slim',
-        name: 'Slim',
-        description: 'Small buttons',
+        name: '纤薄',
+        description: '小巧按钮',
         icon: 'mdi:view-compact-outline',
         config: SLIM_CONFIG
     },
     {
         id: 'classic',
-        name: 'Classic',
-        description: 'Daily forecast',
+        name: '经典',
+        description: '每日预报',
         icon: 'mdi:view-dashboard-variant-outline',
         config: CLASSIC_CONFIG
     },
     {
         id: 'home',
-        name: 'Home',
-        description: 'Inside & outside',
+        name: '家居',
+        description: '室内外一体',
         icon: 'mdi:home-outline',
         config: HOME_CONFIG
     },
     {
         id: 'centered',
-        name: 'Centered',
-        description: 'Simple and clean',
+        name: '居中',
+        description: '简洁清爽',
         icon: 'mdi:format-align-center',
         config: CENTERED_CONFIG
     },
     {
         id: 'comparison',
-        name: 'Comparison',
-        description: 'Lots of info',
+        name: '对比',
+        description: '信息丰富',
         icon: 'mdi:compare-horizontal',
         config: COMPARISON_CONFIG
     },
     {
         id: 'arc',
-        name: 'Arc',
-        description: 'Sunrise to sunset',
+        name: '日弧',
+        description: '日出日落',
         icon: 'mdi:weather-sunset',
         config: ARC_CONFIG
     }

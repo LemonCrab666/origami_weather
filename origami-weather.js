@@ -1,7 +1,7 @@
 import { CLOUD_SPRITE, CLOUD_SOFT, MOON_SURFACE, BIRD_SHEET, BALLOON_SHEET, PLANE_SHEET, DEMO_HOME } from './image-assets.js?v=JI4J3U';
 import { buildStubConfig } from './layout-presets.js?v=JI4J3U';
 console.info(
-    "%c ◪ Origami Weather ",
+    "%c ◪ 折纸天气 Origami Weather ",
     "color: #fff; border-radius: 6px; background: linear-gradient(135deg, #888 0%, #000 100%); font-family: 'Helvetica Neue', Helvetica, sans-serif; font-weight: bold; padding: 4px 8px;"
 );
 for (const _prop of ['--origami-fade-start', '--origami-fade-end', '--origami-gauge-pos']) {
@@ -9,7 +9,7 @@ for (const _prop of ['--origami-fade-start', '--origami-fade-end', '--origami-ga
 }
 const FALLBACK_WEATHER = Object.freeze({
     state: 'cloudy',
-    attributes: { temperature: '--', temperature_unit: '', wind_speed: 0, wind_speed_unit: '', friendly_name: 'Weather Unavailable' }
+    attributes: { temperature: '--', temperature_unit: '', wind_speed: 0, wind_speed_unit: '', friendly_name: '天气不可用' }
 });
 const _SKY_FILTERS = Object.freeze({
     'sunny':           { light: 'brightness(1.08) saturate(1.12) contrast(1.02)', dark: 'brightness(1.04) saturate(1.10)' },
@@ -1890,7 +1890,7 @@ class WeatherCard extends HTMLElement {
     _warnMissingSun() {
         if (this._sunWarned) return;
         this._sunWarned = true;
-        console.warn('Origami Weather: color_mode "sun" requires a sun entity. Tried sun.sun but it was not found; falling back to light. Set sun_entity if your sun entity has a custom ID.');
+        console.warn('折纸天气 Origami Weather：color_mode 为 "sun" 时需要太阳实体。已尝试 sun.sun 但未找到，已回退为浅色模式。若你的太阳实体 ID 不同，请设置 sun_entity。');
     }
     _resolveSensorValue(hass, entityId, attribute) {
         let formatted = 'N/A', haFormatted = false, rawNumeric = null;
@@ -3541,7 +3541,7 @@ const CARD_NAME = 'origami-weather';
 if (!customElements.get(CARD_NAME)) {
     customElements.define(CARD_NAME, WeatherCard);
     window.customCards = window.customCards || [];
-    window.customCards.push({ type: CARD_NAME, name: 'Origami Weather', description: 'A flexible weather card for Home Assistant.' });
+    window.customCards.push({ type: CARD_NAME, name: '折纸天气 Origami Weather', description: '适用于 Home Assistant 的灵活天气卡片。' });
 } else {
-    console.info(`%c ${CARD_NAME} already defined`, 'color: orange; font-weight: bold;');
+    console.info(`%c ${CARD_NAME} 已定义，跳过重复注册`, 'color: orange; font-weight: bold;');
 }
