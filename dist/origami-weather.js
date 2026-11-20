@@ -5,7 +5,7 @@ var OLD_HOME_IMAGE = '<svg class="group-image" viewBox="0 0 208 208"><style>svg.
 
 // src/origami-weather.js
 console.info(
-  "%c \u25EA Origami Weather ",
+  "%c \u25EA \u6298\u7EB8\u5929\u6C14 Origami Weather ",
   "color: #fff; border-radius: 6px; background: linear-gradient(135deg, #888 0%, #000 100%); font-family: 'Helvetica Neue', Helvetica, sans-serif; font-weight: bold; padding: 4px 8px;"
 );
 for (const _prop of ["--origami-fade-start", "--origami-fade-end", "--origami-gauge-pos"]) {
@@ -2248,12 +2248,12 @@ var WeatherCard = class _WeatherCard extends HTMLElement {
   }
   static async getConfigElement() {
     if (!customElements.get("origami-weather-editor")) {
-      await import("./origami-weather-editor-R5QL4VJW.js");
+      await import("./origami-weather-editor-ADCFBYC7.js");
     }
     return Object.assign(document.createElement("origami-weather-editor"), { migrate: _WeatherCard._migrateConfig });
   }
   static async getStubConfig(hass) {
-    const { buildStubConfig } = await import("./layout-presets-S2LNF6XF.js");
+    const { buildStubConfig } = await import("./layout-presets-7RSVJNWP.js");
     return buildStubConfig(hass);
   }
   static _migrateConfig(config) {
@@ -4502,7 +4502,7 @@ var CARD_NAME = "origami-weather";
 if (!customElements.get(CARD_NAME)) {
   customElements.define(CARD_NAME, WeatherCard);
   window.customCards = window.customCards || [];
-  window.customCards.push({ type: CARD_NAME, name: "Origami Weather", description: "A flexible weather card for Home Assistant." });
+  window.customCards.push({ type: CARD_NAME, name: "\u6298\u7EB8\u5929\u6C14 Origami Weather", description: "\u9002\u7528\u4E8E Home Assistant \u7684\u7075\u6D3B\u5929\u6C14\u5361\u7247\u3002" });
 } else {
   console.info(`%c ${CARD_NAME} already defined`, "color: orange; font-weight: bold;");
 }

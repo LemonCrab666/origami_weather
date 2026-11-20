@@ -1,6 +1,6 @@
 import { MOON_SURFACE, BALLOON_SHEET, OLD_HOME_IMAGE } from './image-assets.js';
 console.info(
-    "%c ◪ Origami Weather ",
+    "%c ◪ 折纸天气 Origami Weather ",
     "color: #fff; border-radius: 6px; background: linear-gradient(135deg, #888 0%, #000 100%); font-family: 'Helvetica Neue', Helvetica, sans-serif; font-weight: bold; padding: 4px 8px;"
 );
 for (const _prop of ['--origami-fade-start', '--origami-fade-end', '--origami-gauge-pos']) {
@@ -3998,7 +3998,7 @@ const CARD_NAME = 'origami-weather';
 if (!customElements.get(CARD_NAME)) {
     customElements.define(CARD_NAME, WeatherCard);
     window.customCards = window.customCards || [];
-    window.customCards.push({ type: CARD_NAME, name: 'Origami Weather', description: 'A flexible weather card for Home Assistant.' });
+    window.customCards.push({ type: CARD_NAME, name: '折纸天气 Origami Weather', description: '适用于 Home Assistant 的灵活天气卡片。' });
 } else {
     console.info(`%c ${CARD_NAME} already defined`, 'color: orange; font-weight: bold;');
 }

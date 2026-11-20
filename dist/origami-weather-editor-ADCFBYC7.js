@@ -1,7 +1,7 @@
 import {
   LAYOUT_PRESETS,
   instantiatePreset
-} from "./chunk-5CNMYL65.js";
+} from "./chunk-GK4542XX.js";
 
 // node_modules/@lit/reactive-element/css-tag.js
 /**
@@ -583,44 +583,44 @@ o4?.({ LitElement: i4 });
 // src/origami-weather-editor.js
 var LABELS = Object.freeze({
   weather_entity: "",
-  sun_entity: "Sun entity",
-  sun_size: "Sun diameter",
-  moon_size: "Moon diameter",
-  sun_moon_x: "Horizontal position",
-  sun_moon_y: "Vertical position",
-  color_mode: "Light / dark mode",
-  card_height: "Card height",
-  background_mode: "Card background",
-  card_padding: "Card padding",
-  card_offset: "Card offset",
-  card_tap_action: "Tap action",
-  weather_image_path: "Light mode folder",
-  weather_image_path_dark: "Dark mode folder",
-  weather_image_type: "File type",
-  button_text_size: "Text size",
-  button_style: "Button style",
-  button_container_columns: "Columns",
-  button_padding: "Button padding",
-  button_container_padding: "Inner padding",
-  button_container_margin: "Outer offset",
-  button_container_gap: "Button gap",
-  button_gap: "Element gap",
-  button_icon_size: "Icon size",
-  button_container_grouped: "Shared background",
-  button_container_separator: "Divider",
-  button_icon_background: "Icon background",
-  button_icon_padding: "Icon padding",
-  content_align: "Content alignment",
-  content_direction: "Content direction",
-  button_container_width: "Container width",
-  icon_path: "SVG icon folder",
+  sun_entity: "\u592A\u9633\u5B9E\u4F53",
+  sun_size: "\u592A\u9633\u76F4\u5F84",
+  moon_size: "\u6708\u4EAE\u76F4\u5F84",
+  sun_moon_x: "\u6C34\u5E73\u4F4D\u7F6E",
+  sun_moon_y: "\u5782\u76F4\u4F4D\u7F6E",
+  color_mode: "\u660E\u6697\u6A21\u5F0F",
+  card_height: "\u5361\u7247\u9AD8\u5EA6",
+  background_mode: "\u5361\u7247\u80CC\u666F",
+  card_padding: "\u5361\u7247\u5185\u8FB9\u8DDD",
+  card_offset: "\u5361\u7247\u504F\u79FB",
+  card_tap_action: "\u70B9\u51FB\u52A8\u4F5C",
+  weather_image_path: "\u6D45\u8272\u6A21\u5F0F\u6587\u4EF6\u5939",
+  weather_image_path_dark: "\u6DF1\u8272\u6A21\u5F0F\u6587\u4EF6\u5939",
+  weather_image_type: "\u6587\u4EF6\u7C7B\u578B",
+  button_text_size: "\u6587\u5B57\u5927\u5C0F",
+  button_style: "\u6309\u94AE\u6837\u5F0F",
+  button_container_columns: "\u5217\u6570",
+  button_padding: "\u6309\u94AE\u5185\u8FB9\u8DDD",
+  button_container_padding: "\u5185\u8FB9\u8DDD",
+  button_container_margin: "\u5916\u8FB9\u8DDD",
+  button_container_gap: "\u6309\u94AE\u95F4\u8DDD",
+  button_gap: "\u5143\u7D20\u95F4\u8DDD",
+  button_icon_size: "\u56FE\u6807\u5927\u5C0F",
+  button_container_grouped: "\u5171\u4EAB\u80CC\u666F",
+  button_container_separator: "\u5206\u9694\u7EBF",
+  button_icon_background: "\u56FE\u6807\u80CC\u666F",
+  button_icon_padding: "\u56FE\u6807\u5185\u8FB9\u8DDD",
+  content_align: "\u5185\u5BB9\u5BF9\u9F50",
+  content_direction: "\u5185\u5BB9\u65B9\u5411",
+  button_container_width: "\u5BB9\u5668\u5BBD\u5EA6",
+  icon_path: "SVG \u56FE\u6807\u6587\u4EF6\u5939",
   css: "",
-  bg_brightness: "Background brightness",
-  bg_saturation: "Color intensity",
-  bg_blur: "Background blur",
-  bg_blend: "Blend with dashboard"
+  bg_brightness: "\u80CC\u666F\u4EAE\u5EA6",
+  bg_saturation: "\u8272\u5F69\u9971\u548C\u5EA6",
+  bg_blur: "\u80CC\u666F\u6A21\u7CCA",
+  bg_blend: "\u4E0E\u4EEA\u8868\u76D8\u878D\u5408"
 });
-var BUTTON_LABELS = Object.freeze({ entity: "", tap_action: "Tap action" });
+var BUTTON_LABELS = Object.freeze({ entity: "", tap_action: "\u70B9\u51FB\u52A8\u4F5C" });
 var KEY_ORDER = Object.freeze([
   "type",
   "name",
@@ -724,105 +724,105 @@ var DISPLAY_DEFAULTS = Object.freeze({
   weather_image_type: ""
 });
 var LAYER_STOPS = Object.freeze([
-  { value: "sky", label: "Behind the sun, the moon, the stars and the weather" },
-  { value: "back", label: "Behind clouds, mist, rain, snow, birds and planes" },
-  { value: "middle", label: "In front of planes, mist and clouds, behind birds, rain and snow" },
-  { value: "base", label: "In front of the weather, behind other containers" },
-  { value: "front", label: "In front of everything" }
+  { value: "sky", label: "\u5728\u592A\u9633\u3001\u6708\u4EAE\u3001\u661F\u661F\u548C\u5929\u6C14\u4E4B\u540E" },
+  { value: "back", label: "\u5728\u4E91\u3001\u96FE\u3001\u96E8\u3001\u96EA\u3001\u9E1F\u548C\u98DE\u673A\u4E4B\u540E" },
+  { value: "middle", label: "\u5728\u98DE\u673A\u3001\u96FE\u548C\u4E91\u4E4B\u524D\uFF0C\u5728\u9E1F\u3001\u96E8\u548C\u96EA\u4E4B\u540E" },
+  { value: "base", label: "\u5728\u5929\u6C14\u4E4B\u524D\uFF0C\u5728\u5176\u4ED6\u5BB9\u5668\u4E4B\u540E" },
+  { value: "front", label: "\u5728\u6700\u524D\u9762" }
 ]);
 var OPT = Object.freeze({
   visual_mode: [
-    { value: "images", label: "Custom images" },
-    { value: "default", label: "Default" },
-    { value: "card", label: "Home Assistant card" },
-    { value: "color", label: "Custom color" },
-    { value: "none", label: "No background" }
+    { value: "images", label: "\u81EA\u5B9A\u4E49\u56FE\u7247" },
+    { value: "default", label: "\u9ED8\u8BA4" },
+    { value: "card", label: "Home Assistant \u5361\u7247" },
+    { value: "color", label: "\u81EA\u5B9A\u4E49\u989C\u8272" },
+    { value: "none", label: "\u65E0\u80CC\u666F" }
   ],
-  weather_image_type: [{ value: "", label: "Automatic (default)" }, ...["webp", "png", "jpg", "jpeg", "gif", "svg", "mp4"].map((value) => ({ value, label: value.toUpperCase() }))],
+  weather_image_type: [{ value: "", label: "\u81EA\u52A8\uFF08\u9ED8\u8BA4\uFF09" }, ...["webp", "png", "jpg", "jpeg", "gif", "svg", "mp4"].map((value) => ({ value, label: value.toUpperCase() }))],
   color_mode: [
-    { value: "sun", label: "Follow the sun" },
-    { value: "theme", label: "Follow my theme" },
-    { value: "dark", label: "Always dark" },
-    { value: "light", label: "Always light" }
+    { value: "sun", label: "\u8DDF\u968F\u592A\u9633" },
+    { value: "theme", label: "\u8DDF\u968F\u4E3B\u9898" },
+    { value: "dark", label: "\u59CB\u7EC8\u6DF1\u8272" },
+    { value: "light", label: "\u59CB\u7EC8\u6D45\u8272" }
   ],
   button_overflow: [
-    { value: "ellipsis", label: "Ellipsis (\u2026)" },
-    { value: "marquee", label: "Scrolling text" },
-    { value: "clip", label: "Clip" },
-    { value: "wrap", label: "Wrap" }
+    { value: "ellipsis", label: "\u7701\u7565\u53F7\uFF08\u2026\uFF09" },
+    { value: "marquee", label: "\u6EDA\u52A8\u6587\u5B57" },
+    { value: "clip", label: "\u88C1\u526A" },
+    { value: "wrap", label: "\u6362\u884C" }
   ],
   button_container_layout: [
-    { value: "wrap", label: "Flex" },
-    { value: "grid", label: "Grid" },
-    { value: "horizontal-scroll", label: "Scroll X" },
-    { value: "vertical-scroll", label: "Scroll Y" }
+    { value: "wrap", label: "\u6D41\u5F0F" },
+    { value: "grid", label: "\u7F51\u683C" },
+    { value: "horizontal-scroll", label: "\u6A2A\u5411\u6EDA\u52A8" },
+    { value: "vertical-scroll", label: "\u7EB5\u5411\u6EDA\u52A8" }
   ],
   button_container_flow: [
-    { value: "flow", label: "Flow" },
-    { value: "fixed", label: "Fixed" }
+    { value: "flow", label: "\u81EA\u52A8" },
+    { value: "fixed", label: "\u56FA\u5B9A" }
   ],
   button_container_align: [
-    { value: "start", label: "Left" },
-    { value: "center", label: "Center" },
-    { value: "end", label: "Right" },
-    { value: "spread", label: "Spread" }
+    { value: "start", label: "\u9760\u5DE6" },
+    { value: "center", label: "\u5C45\u4E2D" },
+    { value: "end", label: "\u9760\u53F3" },
+    { value: "spread", label: "\u5206\u6563" }
   ],
   justify_content: [
-    { value: "", label: "Left (default)" },
-    { value: "center", label: "Center" },
-    { value: "end", label: "Right" },
-    { value: "between", label: "Space between" },
-    { value: "around", label: "Space around" },
-    { value: "evenly", label: "Space evenly" }
+    { value: "", label: "\u9760\u5DE6\uFF08\u9ED8\u8BA4\uFF09" },
+    { value: "center", label: "\u5C45\u4E2D" },
+    { value: "end", label: "\u9760\u53F3" },
+    { value: "between", label: "\u4E24\u7AEF\u5BF9\u9F50" },
+    { value: "around", label: "\u5468\u56F4\u7B49\u8DDD" },
+    { value: "evenly", label: "\u5747\u5300\u5206\u5E03" }
   ],
   justify_content_column: [
-    { value: "", label: "Top (default)" },
-    { value: "center", label: "Center" },
-    { value: "end", label: "Bottom" },
-    { value: "between", label: "Space between" },
-    { value: "around", label: "Space around" },
-    { value: "evenly", label: "Space evenly" }
+    { value: "", label: "\u9760\u4E0A\uFF08\u9ED8\u8BA4\uFF09" },
+    { value: "center", label: "\u5C45\u4E2D" },
+    { value: "end", label: "\u9760\u4E0B" },
+    { value: "between", label: "\u4E24\u7AEF\u5BF9\u9F50" },
+    { value: "around", label: "\u5468\u56F4\u7B49\u8DDD" },
+    { value: "evenly", label: "\u5747\u5300\u5206\u5E03" }
   ],
   align_items_row: [
-    { value: "", label: "Full width (default)" },
-    { value: "start", label: "Left" },
-    { value: "center", label: "Center" },
-    { value: "end", label: "Right" }
+    { value: "", label: "\u6491\u6EE1\u5BBD\u5EA6\uFF08\u9ED8\u8BA4\uFF09" },
+    { value: "start", label: "\u9760\u5DE6" },
+    { value: "center", label: "\u5C45\u4E2D" },
+    { value: "end", label: "\u9760\u53F3" }
   ],
   align_items: [
-    { value: "", label: "Center (default)" },
-    { value: "start", label: "Top" },
-    { value: "end", label: "Bottom" },
-    { value: "stretch", label: "Stretch" },
-    { value: "baseline", label: "Baseline" }
+    { value: "", label: "\u5C45\u4E2D\uFF08\u9ED8\u8BA4\uFF09" },
+    { value: "start", label: "\u9760\u4E0A" },
+    { value: "end", label: "\u9760\u4E0B" },
+    { value: "stretch", label: "\u62C9\u4F38" },
+    { value: "baseline", label: "\u57FA\u7EBF" }
   ],
   content_align: [
-    { value: "", label: "Top (default)" },
-    { value: "end", label: "Bottom" },
-    { value: "center", label: "Center" },
-    { value: "between", label: "Space between" },
-    { value: "around", label: "Space around" },
-    { value: "evenly", label: "Space evenly" }
+    { value: "", label: "\u9760\u4E0A\uFF08\u9ED8\u8BA4\uFF09" },
+    { value: "end", label: "\u9760\u4E0B" },
+    { value: "center", label: "\u5C45\u4E2D" },
+    { value: "between", label: "\u4E24\u7AEF\u5BF9\u9F50" },
+    { value: "around", label: "\u5468\u56F4\u7B49\u8DDD" },
+    { value: "evenly", label: "\u5747\u5300\u5206\u5E03" }
   ],
   content_direction: [
-    { value: "column", label: "Column (stacked)" },
-    { value: "row", label: "Row (side by side)" }
+    { value: "column", label: "\u7EB5\u5411\uFF08\u5806\u53E0\uFF09" },
+    { value: "row", label: "\u6A2A\u5411\uFF08\u5E76\u6392\uFF09" }
   ]
 });
 var FC_ATTRIBUTES = Object.freeze([
-  { value: "condition", label: "Condition" },
-  { value: "temperature", label: "Temperature (high)" },
-  { value: "templow", label: "Temperature (low)" },
-  { value: "precipitation_probability", label: "Rain probability" },
-  { value: "precipitation", label: "Precipitation" },
-  { value: "humidity", label: "Humidity" },
-  { value: "wind_speed", label: "Wind speed" },
-  { value: "wind_bearing", label: "Wind bearing" },
-  { value: "pressure", label: "Pressure" },
-  { value: "cloud_coverage", label: "Cloud coverage" },
-  { value: "uv_index", label: "UV index" }
+  { value: "condition", label: "\u5929\u6C14" },
+  { value: "temperature", label: "\u6700\u9AD8\u6C14\u6E29" },
+  { value: "templow", label: "\u6700\u4F4E\u6C14\u6E29" },
+  { value: "precipitation_probability", label: "\u964D\u6C34\u6982\u7387" },
+  { value: "precipitation", label: "\u964D\u6C34\u91CF" },
+  { value: "humidity", label: "\u6E7F\u5EA6" },
+  { value: "wind_speed", label: "\u98CE\u901F" },
+  { value: "wind_bearing", label: "\u98CE\u5411" },
+  { value: "pressure", label: "\u6C14\u538B" },
+  { value: "cloud_coverage", label: "\u4E91\u91CF" },
+  { value: "uv_index", label: "\u7D2B\u5916\u7EBF\u6307\u6570" }
 ]);
-var FC_TEXT_ATTRIBUTES = Object.freeze([{ value: "datetime", label: "Time label" }, ...FC_ATTRIBUTES]);
+var FC_TEXT_ATTRIBUTES = Object.freeze([{ value: "datetime", label: "\u65F6\u95F4\u6807\u7B7E" }, ...FC_ATTRIBUTES]);
 var WeatherCardEditor = class extends i4 {
   static get properties() {
     return {
@@ -1418,11 +1418,11 @@ var WeatherCardEditor = class extends i4 {
     const val = (this._formData || {})[name];
     return b2`<div class="clearable-field">
             ${this._renderForm([{ name, selector: { text: {} } }])}
-            ${val ? b2`<button type="button" class="clear-btn" title="Clear" @click=${() => this._updateField(name, "")}><ha-icon icon="mdi:close"></ha-icon></button>` : ""}
+            ${val ? b2`<button type="button" class="clear-btn" title="清除" @click=${() => this._updateField(name, "")}><ha-icon icon="mdi:close"></ha-icon></button>` : ""}
         </div>`;
   }
   _renderDisclosure(label, content) {
-    const isAdvanced = label === "Advanced options";
+    const isAdvanced = label === "\u9AD8\u7EA7\u9009\u9879";
     return b2`<details class="disclosure" @toggle=${this._onDisclosureToggle}>
                 <summary>
                     <ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon>
@@ -1548,7 +1548,7 @@ var WeatherCardEditor = class extends i4 {
   _renderCardStyleSegmented() {
     return b2`<div class="compact-fields">
                     ${this._renderCardHeightControl()}
-                    ${this._renderCompactField("card_padding", "e.g. 16px")}</div>`;
+                    ${this._renderCompactField("card_padding", "\u4F8B\u5982 16px")}</div>`;
   }
   _renderCardHeightControl() {
     const raw = this._formData.card_height;
@@ -1556,13 +1556,13 @@ var WeatherCardEditor = class extends i4 {
     const mode = ["content", "auto", "square"].includes(rawStr) ? rawStr : "fixed";
     const fixedVal = mode === "fixed" ? String(raw == null ? "" : raw) : "";
     const setMode = (m2) => this._updateField("card_height", m2 === "fixed" ? fixedVal || "220" : m2);
-    const modes = [{ v: "content", l: "Content" }, { v: "auto", l: "Fill" }, { v: "fixed", l: "Fixed" }, { v: "square", l: "Square" }];
+    const modes = [{ v: "content", l: "\u968F\u5185\u5BB9" }, { v: "auto", l: "\u586B\u6EE1" }, { v: "fixed", l: "\u56FA\u5B9A" }, { v: "square", l: "\u6B63\u65B9\u5F62" }];
     return b2`<div class="compact-field">
                 <span class="compact-field-label">${LABELS.card_height}</span>
                 <div class="segmented segmented-compact">
                     ${modes.map((o5) => b2`<button type="button" class=${mode === o5.v ? "active" : ""}
                         @click=${() => setMode(o5.v)}>${o5.l}</button>`)}</div>
-                ${mode === "fixed" ? b2`<input class="card-height-value" type="text" placeholder="e.g. 220"
+                ${mode === "fixed" ? b2`<input class="card-height-value" type="text" placeholder="例如 220"
                         .value=${fixedVal}
                         @change=${(e4) => this._updateField("card_height", e4.target.value || "220")}
                     >` : ""}</div>`;
@@ -1593,7 +1593,7 @@ var WeatherCardEditor = class extends i4 {
     this._updateField("card_offset", this._serializeOffset(parts));
   }
   _renderOffsetPicker() {
-    const parts = this._parseOffset(this._formData.card_offset), edges = ["Top", "Right", "Bottom", "Left"];
+    const parts = this._parseOffset(this._formData.card_offset), edges = ["\u9760\u4E0A", "\u9760\u53F3", "\u9760\u4E0B", "\u9760\u5DE6"];
     return b2`<div class="settings-group-label">${LABELS.card_offset}</div>
                 <div class="composite-grid-4">
                     ${edges.map((label, i5) => b2`<label> <span>${label}</span> <input
@@ -1618,10 +1618,10 @@ var WeatherCardEditor = class extends i4 {
                     ${badge ? badge : ""}
                     <span class="card-row-title">${title}</span>
                     <div class="card-row-actions" @click=${(e4) => e4.stopPropagation()}>
-                        <button type="button" title="Move up" ?disabled=${idx === 0} @click=${onMoveUp}><ha-icon icon="mdi:arrow-up"></ha-icon></button>
-                        <button type="button" title="Move down" ?disabled=${idx === total - 1} @click=${onMoveDown}><ha-icon icon="mdi:arrow-down"></ha-icon></button>
-                        ${onDuplicate ? b2`<button type="button" title="Duplicate" @click=${onDuplicate}><ha-icon icon="mdi:content-copy"></ha-icon></button>` : ""}
-                        <button type="button" title="Delete" @click=${onRemove}><ha-icon icon="mdi:delete-outline"></ha-icon></button></div></div>
+                        <button type="button" title="上移" ?disabled=${idx === 0} @click=${onMoveUp}><ha-icon icon="mdi:arrow-up"></ha-icon></button>
+                        <button type="button" title="下移" ?disabled=${idx === total - 1} @click=${onMoveDown}><ha-icon icon="mdi:arrow-down"></ha-icon></button>
+                        ${onDuplicate ? b2`<button type="button" title="复制" @click=${onDuplicate}><ha-icon icon="mdi:content-copy"></ha-icon></button>` : ""}
+                        <button type="button" title="删除" @click=${onRemove}><ha-icon icon="mdi:delete-outline"></ha-icon></button></div></div>
                 ${expanded ? b2`<div class="card-row-body">${body}</div>` : ""}</div>`;
   }
   _renderContainerCardRow(card, idx, total, containerIdx) {
@@ -1631,7 +1631,7 @@ var WeatherCardEditor = class extends i4 {
                 <div class="offset-field">
                     <span class="offset-field-label">Custom width</span>
                     <input type="text"
-                        placeholder="e.g. 140px or 60%"
+                        placeholder="例如 140px 或 60%"
                         .value=${card.custom_width || ""}
                         @change=${(e4) => {
       const v2 = e4.target.value.trim();
@@ -1644,7 +1644,7 @@ var WeatherCardEditor = class extends i4 {
                 <div class="offset-field">
                     <span class="offset-field-label">Custom height</span>
                     <input type="text"
-                        placeholder="e.g. 110px"
+                        placeholder="例如 110px"
                         .value=${card.custom_height || ""}
                         @change=${(e4) => {
       const v2 = e4.target.value.trim();
@@ -1721,14 +1721,14 @@ var WeatherCardEditor = class extends i4 {
     const attribute = (button && button.attribute || "").toString().trim();
     const own = (button && typeof button.name === "string" ? button.name : "").trim();
     const two = (main, meta) => own ? b2`<span class="row-title-main">${own}</span><span class="row-title-meta">${[main, meta].filter(Boolean).join(" \xB7 ")}</span>` : b2`<span class="row-title-main">${main}</span>${meta ? b2`<span class="row-title-meta">${meta}</span>` : ""}`;
-    if (!entity) return two(name || "Choose an entity", name ? "no entity" : "");
+    if (!entity) return two(name || "\u8BF7\u9009\u62E9\u5B9E\u4F53", name ? "\u672A\u9009\u62E9\u5B9E\u4F53" : "");
     const st = this.hass && this.hass.states && this.hass.states[entity], friendly = st && st.attributes && st.attributes.friendly_name;
     const label = friendly || entity;
     if (button.forecast) {
-      const type = button.forecast === "hourly" ? "Hourly" : "Daily", offset = parseInt(button.forecast_offset, 10) || 0;
-      const offsetLabel = button.forecast === "hourly" ? offset === 0 ? "next hour" : `+${offset + 1}h` : offset === 0 ? "today" : offset === 1 ? "tomorrow" : `+${offset}d`;
+      const type = button.forecast === "hourly" ? "\u9010\u5C0F\u65F6" : "\u6BCF\u65E5", offset = parseInt(button.forecast_offset, 10) || 0;
+      const offsetLabel = button.forecast === "hourly" ? offset === 0 ? "next hour" : `+${offset + 1}h` : offset === 0 ? "\u4ECA\u5929" : offset === 1 ? "\u660E\u5929" : `+${offset}d`;
       const firstFcAttr = (els.find((e4) => e4 && e4.type === "text" && !e4.entity && e4.attribute) || {}).attribute;
-      return two(name || label, `${type} \xB7 ${offsetLabel} \xB7 ${firstFcAttr || "condition"}`);
+      return two(name || label, `${type} \xB7 ${offsetLabel} \xB7 ${firstFcAttr || "\u5929\u6C14\u73B0\u8C61"}`);
     }
     return two(name || label, name ? attribute ? `${label} \xB7 ${attribute}` : label : attribute);
   }
@@ -1740,9 +1740,9 @@ var WeatherCardEditor = class extends i4 {
       return t3.attribute ? `${label} [${t3.attribute}]` : label;
     }
     if (typeof t3.text === "string" && t3.text.trim()) return `\u201C${t3.text.trim()}\u201D`;
-    if (t3.attribute) return button.forecast && t3.attribute === "datetime" ? "Time label" : `[${t3.attribute}]`;
-    if (button.forecast) return "Forecast [condition]";
-    return button.attribute ? `[${button.attribute}]` : "Entity value";
+    if (t3.attribute) return button.forecast && t3.attribute === "datetime" ? "\u65F6\u95F4\u6807\u7B7E" : `[${t3.attribute}]`;
+    if (button.forecast) return "\u9884\u62A5 [\u5929\u6C14\u73B0\u8C61]";
+    return button.attribute ? `[${button.attribute}]` : "\u5B9E\u4F53\u6570\u503C";
   }
   _cleanButton(button) {
     const out = { ...button };
@@ -1895,7 +1895,7 @@ var WeatherCardEditor = class extends i4 {
     const ph = inherited || placeholder;
     return b2`<div class="css-field ${has && inherited ? "overridden" : ""}">
                 <span class="css-field-label">${label}${has && inherited ? b2`<button type="button" class="revert-dot"
-                    title="Back to ${inherited}" @click=${() => onCommit("")}></button>` : ""}</span>
+                    title="恢复为 ${inherited}" @click=${() => onCommit("")}></button>` : ""}</span>
                 <input type="text" placeholder=${ph}
                     .value=${has ? String(value) : ""}
                     @change=${(e4) => onCommit(trim ? e4.target.value.trim() : e4.target.value)}></div>`;
@@ -1958,10 +1958,10 @@ var WeatherCardEditor = class extends i4 {
                     @change=${(e4) => setAt(ti, { [key]: e4.target.value })}>`;
     return b2`
             ${list.map((t3, ti) => b2`<div class="ring-threshold-row"><span class="threshold-label">≥</span>
-                <input type="text" placeholder="value" .value=${String(t3.value != null ? t3.value : "")}
+                <input type="text" placeholder="数值" .value=${String(t3.value != null ? t3.value : "")}
                     @change=${(e4) => setAt(ti, { value: e4.target.value.trim() })}>
                 ${swatch(t3, ti, "color")}${opts.dark ? swatch(t3, ti, "color_dark") : ""}
-                <button type="button" class="ring-threshold-del" title="Remove" @click=${() => removeAt(ti)}><ha-icon icon="mdi:close" style="--mdc-icon-size:14px"></ha-icon></button></div>`)}
+                <button type="button" class="ring-threshold-del" title="移除" @click=${() => removeAt(ti)}><ha-icon icon="mdi:close" style="--mdc-icon-size:14px"></ha-icon></button></div>`)}
             <button type="button" class="ring-threshold-add" @click=${add}><ha-icon icon="mdi:plus" style="--mdc-icon-size:14px"></ha-icon> ${addLabel}</button>`;
   }
   _renderButtonRow(button, idx, total, containerIdx) {
@@ -2059,9 +2059,9 @@ var WeatherCardEditor = class extends i4 {
       commitElements([...elements, seed]);
     };
     const elReorder = (ei) => b2`<span class="vcb-reorder" @click=${(e4) => e4.stopPropagation()}>
-            <button type="button" ?disabled=${ei === 0} @click=${() => moveEl(ei, -1)} title="Move up"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
-            <button type="button" ?disabled=${ei === elements.length - 1} @click=${() => moveEl(ei, 1)} title="Move down"><ha-icon icon="mdi:chevron-down"></ha-icon></button>
-            <button type="button" @click=${() => removeEl(ei)} title="Remove"><ha-icon icon="mdi:close"></ha-icon></button></span>`;
+            <button type="button" ?disabled=${ei === 0} @click=${() => moveEl(ei, -1)} title="上移"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
+            <button type="button" ?disabled=${ei === elements.length - 1} @click=${() => moveEl(ei, 1)} title="下移"><ha-icon icon="mdi:chevron-down"></ha-icon></button>
+            <button type="button" @click=${() => removeEl(ei)} title="移除"><ha-icon icon="mdi:close"></ha-icon></button></span>`;
     const iconElContent = (el, ei, spacing) => {
       const isWeatherIcon = (el.icon || "").toString().trim().toLowerCase() === "weather";
       const iconSourceEntity = (el.entity || "").toString().trim() || entityId;
@@ -2090,7 +2090,7 @@ var WeatherCardEditor = class extends i4 {
       };
       return b2`${isWeatherIcon ? b2`<div class="weather-icon-active">
                     <ha-icon icon="mdi:weather-partly-cloudy" style="--mdc-icon-size:20px;color:var(--primary-color)"></ha-icon>
-                    <div class="weather-icon-active-text"><span>Weather icon</span><span class="weather-icon-active-sub">${isFc ? "Matches forecast" : "Matches weather"}</span></div>
+                    <div class="weather-icon-active-text"><span>Weather icon</span><span class="weather-icon-active-sub">${isFc ? "\u968F\u9884\u62A5\u53D8\u5316" : "\u968F\u5929\u6C14\u53D8\u5316"}</span></div>
                     <button type="button" class="icon-weather-btn" @click=${() => patchEl({}, ["icon"])}>Remove</button></div>` : b2`<div class="icon-combo">
                     <ha-form style="flex:1;min-width:0" .hass=${this.hass} .data=${{ icon: el.icon || "" }}
                         .schema=${[{ name: "icon", selector: { icon: {} } }]} .computeLabel=${() => ""}
@@ -2102,9 +2102,9 @@ var WeatherCardEditor = class extends i4 {
         else delete n4.icon;
         updateEl(ei, n4);
       }}></ha-form>
-                    <button type="button" class="icon-weather-btn" title="Weather icon" @click=${() => patchEl({ icon: "weather" }, ["entity", "attribute"])}><ha-icon icon="mdi:weather-partly-cloudy" style="--mdc-icon-size:18px"></ha-icon></button></div>`}
-                ${!isWeatherIcon ? b2`${txtForm(el, ei, "entity", [{ name: "entity", selector: { entity: {} } }], "Entity")}
-                    ${iconSourceEntity ? txtForm(el, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: iconSourceEntity } } }], "Attribute") : ""}` : ""}
+                    <button type="button" class="icon-weather-btn" title="天气图标" @click=${() => patchEl({ icon: "weather" }, ["entity", "attribute"])}><ha-icon icon="mdi:weather-partly-cloudy" style="--mdc-icon-size:18px"></ha-icon></button></div>`}
+                ${!isWeatherIcon ? b2`${txtForm(el, ei, "entity", [{ name: "entity", selector: { entity: {} } }], "\u5B9E\u4F53")}
+                    ${iconSourceEntity ? txtForm(el, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: iconSourceEntity } } }], "\u5C5E\u6027") : ""}` : ""}
                 <div class="clearable-field">
                     <ha-form .hass=${this.hass} .data=${{ icon_path: el.icon_path || "" }} .schema=${[{ name: "icon_path", selector: { text: {} } }]} .computeLabel=${() => LABELS.icon_path || "Icon folder"}
                         @value-changed=${(e4) => {
@@ -2115,8 +2115,8 @@ var WeatherCardEditor = class extends i4 {
         else delete n4.icon_path;
         updateEl(ei, n4);
       }}></ha-form>
-                    ${el.icon_path ? b2`<button type="button" class="clear-btn" title="Clear" @click=${() => patchEl({}, ["icon_path"])}><ha-icon icon="mdi:close"></ha-icon></button>` : ""}</div>
-                <div class="vcb-grid">${elCss("icon_size", "Size", "auto")}${elCss("icon_padding", "Padding", "auto")}</div>
+                    ${el.icon_path ? b2`<button type="button" class="clear-btn" title="清除" @click=${() => patchEl({}, ["icon_path"])}><ha-icon icon="mdi:close"></ha-icon></button>` : ""}</div>
+                <div class="vcb-grid">${elCss("icon_size", "\u5927\u5C0F", "auto")}${elCss("icon_padding", "\u5185\u8FB9\u8DDD", "auto")}</div>
                 ${spacing || ""}
                 <div class="toggle-group"><label class="toggle-row"><span>Background</span>
                     <ha-switch .checked=${el.icon_background === true}
@@ -2129,17 +2129,17 @@ var WeatherCardEditor = class extends i4 {
         }
         updateEl(ei, n4);
       }}></ha-switch></label></div>
-                ${el.icon_background === true ? this._renderColorPicker("Color", el.icon_background_color || "", (h3, o5) => {
+                ${el.icon_background === true ? this._renderColorPicker("\u989C\u8272", el.icon_background_color || "", (h3, o5) => {
         const n4 = { ...el };
         if (!h3) delete n4.icon_background_color;
         else n4.icon_background_color = this._serializeColor(h3, o5);
         updateEl(ei, n4);
       }) : ""}
-                ${this._renderColorPicker("Icon color", el.color || "", (h3, o5) => patchEl({ color: h3 && this._serializeColor(h3, o5) }))}
+                ${this._renderColorPicker("\u56FE\u6807\u989C\u8272", el.color || "", (h3, o5) => patchEl({ color: h3 && this._serializeColor(h3, o5) }))}
                 <div class="toggle-group"><label class="toggle-row"><span>Color thresholds</span>
                     <ha-switch .checked=${!!el.color_thresholds} @change=${(e4) => patchEl({ color_thresholds: e4.target.checked && [{ value: "", color: "#ff9800" }] })}></ha-switch></label></div>
                 ${el.color_thresholds ? b2`<div class="field-group">
-                    ${this._renderThresholdList({ list: el.color_thresholds, swatchDefault: "#ff9800", addColor: "#ff9800", addLabel: "Add threshold", commit: (arr) => patchEl({ color_thresholds: arr }) })}
+                    ${this._renderThresholdList({ list: el.color_thresholds, swatchDefault: "#ff9800", addColor: "#ff9800", addLabel: "\u6DFB\u52A0\u9608\u503C", commit: (arr) => patchEl({ color_thresholds: arr }) })}
                     <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>Compares the icon's entity or attribute, else the button value.</span></div></div>` : ""}`;
     };
     const entitySection = isFc ? "" : buttonForm([{ name: "entity", selector: { entity: {} } }]);
@@ -2195,7 +2195,7 @@ var WeatherCardEditor = class extends i4 {
     };
     const textElContent = (txt, ei, spacing) => {
       const txtEntityId = (txt.entity || "").toString().trim();
-      const fcNumeric = isFc && !txtEntityId && txt.attribute && txt.attribute !== "condition" && txt.attribute !== "datetime";
+      const fcNumeric = isFc && !txtEntityId && txt.attribute && txt.attribute !== "\u5929\u6C14\u73B0\u8C61" && txt.attribute !== "datetime";
       let showPrecision = fcNumeric;
       if (!showPrecision && txtEntityId) {
         showPrecision = txt.attribute ? _isNumericAttr(txtEntityId, txt.attribute) : _isNumericEntity(txtEntityId);
@@ -2205,7 +2205,7 @@ var WeatherCardEditor = class extends i4 {
       const wantsEntity = txtEntityId || txt.source === "entity";
       const dateAttr = !txtEntityId && txt.attribute === "datetime" && (isFc || entityId.startsWith("weather."));
       const isDate = txtEntityId ? _isTimestamp(txtEntityId, txt.attribute) : (txt.text == null || txt.text === "") && (dateAttr || !isFc && _isTimestamp(entityId, txt.attribute || button.attribute));
-      return b2`${txtField(txt, ei, "text", "Text", "Static text")}
+      return b2`${txtField(txt, ei, "text", "\u6587\u672C", "\u56FA\u5B9A\u6587\u672C")}
                 ${isFc ? b2`<div class="segmented segmented-compact">
                     <button type="button" class=${!wantsEntity ? "active" : ""}
                         @click=${() => {
@@ -2222,8 +2222,8 @@ var WeatherCardEditor = class extends i4 {
         delete n4.attribute;
         updateEl(ei, n4);
       }}>Entity</button></div>` : ""}
-                ${!isFc || wantsEntity ? txtForm(txt, ei, "entity", [{ name: "entity", selector: { entity: {} } }], "Entity") : ""}
-                ${txtEntityId ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: txtEntityId } } }], "Attribute") : isFc && !wantsEntity ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { select: { mode: "dropdown", options: FC_TEXT_ATTRIBUTES } } }], "Show") : !isFc && hasEntity ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: entityId } } }], "Attribute") : ""}
+                ${!isFc || wantsEntity ? txtForm(txt, ei, "entity", [{ name: "entity", selector: { entity: {} } }], "\u5B9E\u4F53") : ""}
+                ${txtEntityId ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: txtEntityId } } }], "\u5C5E\u6027") : isFc && !wantsEntity ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { select: { mode: "dropdown", options: FC_TEXT_ATTRIBUTES } } }], "\u663E\u793A\u5185\u5BB9") : !isFc && hasEntity ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: entityId } } }], "\u5C5E\u6027") : ""}
                 ${showPrecision ? (() => {
         const prec = txt.precision !== void 0 ? txt.precision : 0;
         const setPrec = (v2) => {
@@ -2232,9 +2232,9 @@ var WeatherCardEditor = class extends i4 {
           else delete n4.precision;
           updateEl(ei, n4);
         };
-        return this._slider({ value: prec, fallback: 0, min: 0, max: 2, step: 1, int: true, label: "Decimals", onCommit: setPrec });
+        return this._slider({ value: prec, fallback: 0, min: 0, max: 2, step: 1, int: true, label: "\u5C0F\u6570\u4F4D\u6570", onCommit: setPrec });
       })() : ""}
-                <div class="vcb-grid">${isDate ? txtField(txt, ei, "format", "Date format", dateAttr && button.forecast !== "hourly" ? "%a, %d" : "%H:%M", true) : txtField(txt, ei, "format", "Custom unit", "", true)}${txtField(txt, ei, "size", "Size", "auto")}</div>
+                <div class="vcb-grid">${isDate ? txtField(txt, ei, "format", "Date format", dateAttr && button.forecast !== "hourly" ? "%a, %d" : "%H:%M", true) : txtField(txt, ei, "format", "\u81EA\u5B9A\u4E49\u5355\u4F4D", "", true)}${txtField(txt, ei, "size", "\u5927\u5C0F", "auto")}</div>
                 <div class="segmented segmented-compact">
                     ${[{ v: "", l: "Normal" }, { v: "500", l: "Medium" }, { v: "600", l: "Semibold" }, { v: "700", l: "Bold" }].map((o5) => b2`<button type="button" class=${(txt.weight || "") === o5.v ? "active" : ""}
                         @click=${() => {
@@ -2243,13 +2243,13 @@ var WeatherCardEditor = class extends i4 {
         else delete n4.weight;
         updateEl(ei, n4);
       }}>${o5.l}</button>`)}</div>
-                ${this._renderColorPicker("Text color", txt.color || "", (h3, o5) => {
+                ${this._renderColorPicker("\u6587\u5B57\u989C\u8272", txt.color || "", (h3, o5) => {
         const n4 = { ...txt };
         if (h3) n4.color = this._serializeColor(h3, o5);
         else delete n4.color;
         updateEl(ei, n4);
       })}
-                ${txtForm(txt, ei, "overflow", [{ name: "overflow", selector: { select: { mode: "dropdown", options: OPT.button_overflow } } }], "Overflow")}
+                ${txtForm(txt, ei, "overflow", [{ name: "overflow", selector: { select: { mode: "dropdown", options: OPT.button_overflow } } }], "\u6EA2\u51FA\u65B9\u5F0F")}
                 ${spacing || ""}
                 <div class="toggle-group"><label class="toggle-row"><span>Fancy unit</span>
                     <ha-switch .checked=${txt.fancy_unit === true} @change=${(e4) => {
@@ -2270,9 +2270,9 @@ var WeatherCardEditor = class extends i4 {
     };
     const elTypeIcon = (k2) => k2 === "icon" ? "mdi:image-outline" : k2 === "bar" ? "mdi:chart-bar" : "mdi:text-short";
     const elTitle = (el) => {
-      if (el.type === "icon") return (el.icon || "").toString().trim().toLowerCase() === "weather" ? "Weather icon" : el.attribute || el.icon || "Icon";
+      if (el.type === "icon") return (el.icon || "").toString().trim().toLowerCase() === "weather" ? "\u5929\u6C14\u56FE\u6807" : el.attribute || el.icon || "Icon";
       if (el.type === "bar") {
-        const n4 = Array.isArray(el.bar_values) ? el.bar_values.length : 0, t3 = { curve: "Curve", sun: "Sun path" }[el.bar_shape] || "Bar";
+        const n4 = Array.isArray(el.bar_values) ? el.bar_values.length : 0, t3 = { curve: "Curve", sun: "Sun path" }[el.bar_shape] || "\u6761\u5F62";
         return n4 > 1 ? `${t3} (${n4} values)` : t3;
       }
       return this._textTitle(button, el);
@@ -2302,10 +2302,10 @@ var WeatherCardEditor = class extends i4 {
             ><ha-icon class="button-type-icon ${isFc ? "active-icon" : ""}" icon="mdi:calendar-clock"></ha-icon>
                 <div class="button-type-text"><span class="button-type-name">Forecast</span><span class="button-type-desc">Weather</span></div></button></div>`;
     const fcSettings = isFc && !fcEntityMissing ? b2`<div class="segmented">
-                    ${[{ v: "daily", l: "Daily" }, { v: "hourly", l: "Hourly" }].map((o5) => b2`<button type="button" class=${button.forecast === o5.v ? "active" : ""}
+                    ${[{ v: "daily", l: "\u6BCF\u65E5" }, { v: "hourly", l: "\u9010\u5C0F\u65F6" }].map((o5) => b2`<button type="button" class=${button.forecast === o5.v ? "active" : ""}
                         @click=${() => update({ ...button, forecast: o5.v, forecast_offset: 0 })}>${o5.l}</button>`)}</div>
                 ${(() => {
-      const mx = button.forecast === "hourly" ? 23 : 14, lb = button.forecast === "hourly" ? "Hours ahead" : "Days ahead", hp = button.forecast === "hourly" ? fcOff === 0 ? "Next hour" : `+${fcOff + 1}h` : fcOff === 0 ? "Today" : fcOff === 1 ? "Tomorrow" : `+${fcOff} days`;
+      const mx = button.forecast === "hourly" ? 23 : 14, lb = button.forecast === "hourly" ? "\u672A\u6765\u5C0F\u65F6\u6570" : "\u672A\u6765\u5929\u6570", hp = button.forecast === "hourly" ? fcOff === 0 ? "\u4E0B\u4E00\u5C0F\u65F6" : `+${fcOff + 1}h` : fcOff === 0 ? "\u4ECA\u5929" : fcOff === 1 ? "\u660E\u5929" : `+${fcOff} days`;
       return this._slider({
         value: fcOff,
         fallback: 0,
@@ -2341,14 +2341,14 @@ var WeatherCardEditor = class extends i4 {
         max: 100,
         step: 5,
         int: true,
-        label: "Speed",
+        label: "\u901F\u5EA6",
         onCommit: (v2) => update({ ...button, marquee_speed: v2 })
       });
     })()}` : null;
     const containerAlign = (container.align || "start").toString().toLowerCase();
     const appearContent = b2`${formatPicker}
             <div class="segmented">
-                ${[{ v: "start", l: "Left" }, { v: "center", l: "Center" }, { v: "end", l: "Right" }, { v: "spread", l: "Spread" }].map((o5) => b2`<button type="button" class=${(button.align || containerAlign) === o5.v ? "active" : ""}
+                ${[{ v: "start", l: "\u9760\u5DE6" }, { v: "center", l: "\u5C45\u4E2D" }, { v: "end", l: "\u9760\u53F3" }, { v: "spread", l: "\u5206\u6563" }].map((o5) => b2`<button type="button" class=${(button.align || containerAlign) === o5.v ? "active" : ""}
                     @click=${() => {
       const n4 = { ...button };
       if (o5.v === containerAlign) delete n4.align;
@@ -2401,7 +2401,7 @@ var WeatherCardEditor = class extends i4 {
       else delete n4.text_shadow;
       update(n4);
     }}></ha-switch></label></div>
-            ${button.background !== false ? this._renderColorPicker("Button color", button.background_color || "", (h3, o5) => {
+            ${button.background !== false ? this._renderColorPicker("\u6309\u94AE\u989C\u8272", button.background_color || "", (h3, o5) => {
       const next = { ...button };
       if (!h3) delete next.background_color;
       else next.background_color = this._serializeColor(h3, o5);
@@ -2409,7 +2409,7 @@ var WeatherCardEditor = class extends i4 {
     }) : ""}
             ${button.background_image === true ? this._cssTextField({
       value: button.background_image_path,
-      label: "Image path",
+      label: "\u56FE\u7247\u8DEF\u5F84",
       placeholder: "/local/my-image.jpg",
       trim: true,
       onCommit: (v2) => {
@@ -2420,9 +2420,9 @@ var WeatherCardEditor = class extends i4 {
       }
     }) : ""}
             <div class="vcb-grid">
-                ${cssField("width", "Width", "auto")}${cssField("height", "Height", "auto")}
-                ${cssField("text_size", "Text size", "auto")}${cssField("padding", "Padding", "auto")}
-                ${cssField("inner_gap", "Element gap", "auto")}</div>
+                ${cssField("width", "\u5BBD\u5EA6", "auto")}${cssField("height", "\u9AD8\u5EA6", "auto")}
+                ${cssField("text_size", "\u6587\u5B57\u5927\u5C0F", "auto")}${cssField("padding", "\u5185\u8FB9\u8DDD", "auto")}
+                ${cssField("inner_gap", "\u5143\u7D20\u95F4\u8DDD", "auto")}</div>
             <div class="toggle-group"><label class="toggle-row"><span>Color thresholds</span>
                 <ha-switch .checked=${Array.isArray(button.color_thresholds) && button.color_thresholds.length > 0}
                     @change=${(e4) => {
@@ -2438,7 +2438,7 @@ var WeatherCardEditor = class extends i4 {
             ${Array.isArray(button.color_thresholds) && button.color_thresholds.length > 0 ? b2`<div class="field-group">
                 <details class="disclosure" @toggle=${this._onDisclosureToggle}><summary><ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon><ha-icon icon="mdi:cog-outline"></ha-icon><span>Threshold entity</span></summary>
                     <div class="disclosure-body">
-                        <ha-form .hass=${this.hass} .data=${{ color_threshold_entity: button.color_threshold_entity || "" }} .schema=${[{ name: "color_threshold_entity", selector: { entity: {} } }]} .computeLabel=${() => "Entity"}
+                        <ha-form .hass=${this.hass} .data=${{ color_threshold_entity: button.color_threshold_entity || "" }} .schema=${[{ name: "color_threshold_entity", selector: { entity: {} } }]} .computeLabel=${() => "\u5B9E\u4F53"}
                             @value-changed=${(e4) => {
       e4.stopPropagation();
       const v2 = e4.detail && e4.detail.value && e4.detail.value.color_threshold_entity;
@@ -2447,7 +2447,7 @@ var WeatherCardEditor = class extends i4 {
       else delete n4.color_threshold_entity;
       update(n4);
     }}></ha-form>
-                        ${(button.color_threshold_entity || "").trim() ? b2`<ha-form .hass=${this.hass} .data=${{ color_threshold_attribute: button.color_threshold_attribute || "" }} .schema=${[{ name: "color_threshold_attribute", selector: { attribute: { entity_id: button.color_threshold_entity } } }]} .computeLabel=${() => "Attribute"}
+                        ${(button.color_threshold_entity || "").trim() ? b2`<ha-form .hass=${this.hass} .data=${{ color_threshold_attribute: button.color_threshold_attribute || "" }} .schema=${[{ name: "color_threshold_attribute", selector: { attribute: { entity_id: button.color_threshold_entity } } }]} .computeLabel=${() => "\u5C5E\u6027"}
                             @value-changed=${(e4) => {
       e4.stopPropagation();
       const v2 = e4.detail && e4.detail.value && e4.detail.value.color_threshold_attribute;
@@ -2460,11 +2460,11 @@ var WeatherCardEditor = class extends i4 {
       list: button.color_thresholds,
       swatchDefault: "#ff9800",
       addColor: "#ff9800",
-      addLabel: "Add threshold",
+      addLabel: "\u6DFB\u52A0\u9608\u503C",
       commit: (arr) => update({ ...button, color_thresholds: arr })
     })}</div>` : ""}`;
     const gaugeFields = (prefix, obj, commit, extra) => {
-      const p3 = prefix + "_", label = prefix === "ring" ? "Ring" : "Bar";
+      const p3 = prefix + "_", label = prefix === "ring" ? "\u5706\u73AF" : "\u6761\u5F62";
       const thresholds = Array.isArray(obj[p3 + "thresholds"]) ? obj[p3 + "thresholds"] : [];
       const write = (key, value) => {
         const n4 = { ...obj };
@@ -2479,20 +2479,20 @@ var WeatherCardEditor = class extends i4 {
       return b2`${prefix === "bar" ? b2`<div class="field-group"><div class="field-group-label">Shape</div>
                 <div class="segmented">${[{ v: "", l: "Straight" }, { v: "curve", l: "Curve" }, { v: "sun", l: "Sun path" }].map((o5) => b2`<button type="button" class=${shape === o5.v ? "active" : ""} @click=${() => write("bar_shape", o5.v)}>${o5.l}</button>`)}</div>
                 ${shape ? b2`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${shape === "curve" ? "Curve bars in neighboring buttons are joined into one line, with each value as a point. All curves in a row share one scale unless Min and Max are set." : "For the sun entity: its path from midnight to midnight, with the horizon as a dashed line. The marker is the sun, and the fill is the part of the day that has passed."}</span></div>` : ""}</div>` : ""}
-                <div class="vcb-grid">${cssFor(p3 + "min", "Min", "0")}${cssFor(p3 + "max", "Max", "100")}</div>
-                <div class="vcb-grid">${prefix === "ring" ? b2`${cssFor("ring_width", "Thickness", "4")}${cssFor("ring_gap", "Gap", "3")}${cssFor("ring_start", "Start angle", "0")}${cssFor("ring_arc", "Arc", "360")}` : b2`${cssFor("bar_height", "Thickness", "4")}${cssFor("bar_width", "Length", "Full width")}`}</div>
+                <div class="vcb-grid">${cssFor(p3 + "min", "\u6700\u5C0F\u503C", "0")}${cssFor(p3 + "max", "\u6700\u5927\u503C", "100")}</div>
+                <div class="vcb-grid">${prefix === "ring" ? b2`${cssFor("ring_width", "\u7C97\u7EC6", "4")}${cssFor("ring_gap", "\u95F4\u9699", "3")}${cssFor("ring_start", "\u8D77\u59CB\u89D2\u5EA6", "0")}${cssFor("ring_arc", "\u65E5\u5F27", "360")}` : b2`${cssFor("bar_height", "\u7C97\u7EC6", "4")}${cssFor("bar_width", "Length", "Full width")}`}</div>
                 ${extra || ""}
                 ${this._renderColorPicker(`${label} color`, obj[p3 + "color"] || "", (h3, o5) => {
         write(p3 + "color", h3 ? this._serializeColor(h3, o5) : "");
       })}
                 <div class="field-group">
                     <div class="field-group-label">Range</div>
-                    <div class="vcb-grid">${cssFor(p3 + "range_from", "From", "start")}${cssFor(p3 + "range_to", "To", "end")}</div>
-                    ${hasRange ? this._renderColorPicker("Range color", obj[p3 + "range_color"] || "", (h3, o5) => write(p3 + "range_color", h3 ? this._serializeColor(h3, o5) : "")) : ""}</div>
+                    <div class="vcb-grid">${cssFor(p3 + "range_from", "\u8D77\u70B9", "start")}${cssFor(p3 + "range_to", "\u7EC8\u70B9", "end")}</div>
+                    ${hasRange ? this._renderColorPicker("\u533A\u95F4\u989C\u8272", obj[p3 + "range_color"] || "", (h3, o5) => write(p3 + "range_color", h3 ? this._serializeColor(h3, o5) : "")) : ""}</div>
                 ${gaugeValues(p3, obj, write, cssFor)}
                 <details class="disclosure" @toggle=${this._onDisclosureToggle}><summary><ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon><ha-icon icon="mdi:cog-outline"></ha-icon><span>Thresholds</span></summary>
                     <div class="disclosure-body">
-                        <div class="segmented">${[{ v: "solid", l: "Solid" }, { v: "segments", l: "Segments" }, { v: "gradient", l: "Gradient" }].map((o5) => b2`<button type="button" class=${(obj[p3 + "threshold_mode"] || "solid") === o5.v ? "active" : ""}
+                        <div class="segmented">${[{ v: "solid", l: "\u5B9E\u8272" }, { v: "segments", l: "\u5206\u6BB5" }, { v: "gradient", l: "\u6E10\u53D8" }].map((o5) => b2`<button type="button" class=${(obj[p3 + "threshold_mode"] || "solid") === o5.v ? "active" : ""}
                             @click=${() => {
         write(p3 + "threshold_mode", o5.v === "solid" ? "" : o5.v);
       }}>${o5.l}</button>`)}</div>
@@ -2500,7 +2500,7 @@ var WeatherCardEditor = class extends i4 {
         list: thresholds,
         swatchDefault: "#ff0000",
         addColor: "#ff9800",
-        addLabel: "Add",
+        addLabel: "\u6DFB\u52A0",
         commit: (arr) => write(p3 + "thresholds", arr)
       })}</div></details>`;
     };
@@ -2532,7 +2532,7 @@ var WeatherCardEditor = class extends i4 {
           return v2.attribute ? `${name} [${v2.attribute}]` : name;
         }
         if (v2.attribute) return `[${v2.attribute}]`;
-        return vi === 0 ? isFc ? "Forecast value" : "Button value" : "New value";
+        return vi === 0 ? isFc ? "\u9884\u62A5\u6570\u503C" : "\u6309\u94AE\u6570\u503C" : "\u65B0\u6570\u503C";
       };
       const valueForm = (v2, vi, key, schema, label) => b2`<ha-form .hass=${this.hass} .data=${{ [key]: v2[key] || "" }}
                 .schema=${schema} .computeLabel=${() => label}
@@ -2543,9 +2543,9 @@ var WeatherCardEditor = class extends i4 {
       }}></ha-form>`;
       const valueAttr = (v2, vi) => {
         const vid = (v2.entity || "").toString().trim();
-        if (vid) return valueForm(v2, vi, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: vid } } }], "Attribute");
-        if (isFc) return valueForm(v2, vi, "attribute", [{ name: "attribute", selector: { select: { mode: "dropdown", options: FC_ATTRIBUTES } } }], "Forecast attribute");
-        if (hasEntity) return valueForm(v2, vi, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: entityId } } }], "Attribute");
+        if (vid) return valueForm(v2, vi, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: vid } } }], "\u5C5E\u6027");
+        if (isFc) return valueForm(v2, vi, "attribute", [{ name: "attribute", selector: { select: { mode: "dropdown", options: FC_ATTRIBUTES } } }], "\u9884\u62A5\u5C5E\u6027");
+        if (hasEntity) return valueForm(v2, vi, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: entityId } } }], "\u5C5E\u6027");
         return "";
       };
       return b2`<div class="field-group">
@@ -2558,17 +2558,17 @@ var WeatherCardEditor = class extends i4 {
         e4.preventDefault();
         e4.stopPropagation();
       }}>
-                            <button type="button" ?disabled=${vi === 0} @click=${() => moveValue(vi, -1)} title="Move up"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
-                            <button type="button" ?disabled=${vi === values.length - 1} @click=${() => moveValue(vi, 1)} title="Move down"><ha-icon icon="mdi:chevron-down"></ha-icon></button>
-                            <button type="button" @click=${() => removeValue(vi)} title="Remove"><ha-icon icon="mdi:close"></ha-icon></button></span>` : ""}</summary>
+                            <button type="button" ?disabled=${vi === 0} @click=${() => moveValue(vi, -1)} title="上移"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
+                            <button type="button" ?disabled=${vi === values.length - 1} @click=${() => moveValue(vi, 1)} title="下移"><ha-icon icon="mdi:chevron-down"></ha-icon></button>
+                            <button type="button" @click=${() => removeValue(vi)} title="移除"><ha-icon icon="mdi:close"></ha-icon></button></span>` : ""}</summary>
                     <div class="disclosure-body">
-                        ${valueForm(v2, vi, "entity", [{ name: "entity", selector: { entity: {} } }], "Value entity")}
+                        ${valueForm(v2, vi, "entity", [{ name: "entity", selector: { entity: {} } }], "\u6570\u503C\u5B9E\u4F53")}
                         ${valueAttr(v2, vi)}
-                        ${this._cssTextField({ value: v2.value, label: "Fixed value", placeholder: "e.g. 0", trim: true, onCommit: (s4) => setValue(vi, { value: s4 }) })}
-                        ${markersOn ? b2`${this._renderColorPicker("Marker color", v2.marker_color || "", (h3, o5) => setValue(vi, { marker_color: h3 ? this._serializeColor(h3, o5) : "" }))}
-                            ${this._cssTextField({ value: v2.marker_size, label: "Marker size", placeholder: obj[p3 + "marker_size"] || "thickness", trim: true, onCommit: (s4) => setValue(vi, { marker_size: s4 }) })}
-                            ${valueForm(v2, vi, "marker_icon", [{ name: "marker_icon", selector: { icon: {} } }], "Marker icon")}
-                            ${v2.marker_icon ? this._renderColorPicker("Icon color", v2.marker_icon_color || "", (h3, o5) => setValue(vi, { marker_icon_color: h3 ? this._serializeColor(h3, o5) : "" })) : ""}
+                        ${this._cssTextField({ value: v2.value, label: "\u56FA\u5B9A\u503C", placeholder: "\u4F8B\u5982 0", trim: true, onCommit: (s4) => setValue(vi, { value: s4 }) })}
+                        ${markersOn ? b2`${this._renderColorPicker("\u6807\u8BB0\u989C\u8272", v2.marker_color || "", (h3, o5) => setValue(vi, { marker_color: h3 ? this._serializeColor(h3, o5) : "" }))}
+                            ${this._cssTextField({ value: v2.marker_size, label: "\u6807\u8BB0\u5927\u5C0F", placeholder: obj[p3 + "marker_size"] || "\u7C97\u7EC6", trim: true, onCommit: (s4) => setValue(vi, { marker_size: s4 }) })}
+                            ${valueForm(v2, vi, "marker_icon", [{ name: "marker_icon", selector: { icon: {} } }], "\u6807\u8BB0\u56FE\u6807")}
+                            ${v2.marker_icon ? this._renderColorPicker("\u56FE\u6807\u989C\u8272", v2.marker_icon_color || "", (h3, o5) => setValue(vi, { marker_icon_color: h3 ? this._serializeColor(h3, o5) : "" })) : ""}
                             ${p3 === "ring_" || shape === "curve" ? b2`<div class="toggle-group"><label class="toggle-row"><span>${p3 === "ring_" ? "Gap in the ring" : "Gap in the line"}</span>
                                 <ha-switch .checked=${v2.marker_gap === true} @change=${(e4) => setValue(vi, { marker_gap: e4.target.checked })}></ha-switch></label></div>` : ""}` : ""}</div></details>`)}
                 <button type="button" class="ring-threshold-add" @click=${addValue}><ha-icon icon="mdi:plus" style="--mdc-icon-size:14px"></ha-icon> Add value</button>
@@ -2581,8 +2581,8 @@ var WeatherCardEditor = class extends i4 {
                     <ha-switch .checked=${needle} @change=${(e4) => write(p3 + "needle", e4.target.checked || "")}></ha-switch></label>` : ""}</div>
                 ${fill && values.length > 1 ? b2`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>Fill uses the first value; each value gets a marker.</span></div>` : ""}
                 ${markersOn ? b2`<div class="vcb-grid">
-                    ${cssFor(p3 + "marker_size", "Marker size", "thickness")}
-                    ${cssFor(p3 + "marker_icon_size", "Icon size", "auto")}</div>` : ""}</div>`;
+                    ${cssFor(p3 + "marker_size", "\u6807\u8BB0\u5927\u5C0F", "\u7C97\u7EC6")}
+                    ${cssFor(p3 + "marker_icon_size", "\u56FE\u6807\u5927\u5C0F", "auto")}</div>` : ""}</div>`;
     };
     const barElContent = (el, ei, spacing) => gaugeFields("bar", el, (n4) => updateEl(ei, n4), spacing);
     const isRingType = buttonType === "ring";
@@ -2618,7 +2618,7 @@ var WeatherCardEditor = class extends i4 {
           updateEl(ei, n4);
         }
       });
-      return b2`<div class="vcb-grid">${box("margin", "Margin")}${box("padding", "Padding")}</div>`;
+      return b2`<div class="vcb-grid">${box("margin", "Margin")}${box("padding", "\u5185\u8FB9\u8DDD")}</div>`;
     };
     const elementSection = (el, ei) => {
       const key = `el-${ei}`;
@@ -2643,8 +2643,8 @@ var WeatherCardEditor = class extends i4 {
     const body = b2`<div class="vcb">
             ${this._cssTextField({
       value: button.name,
-      label: "Name",
-      placeholder: "Optional, shown in this list",
+      label: "\u540D\u79F0",
+      placeholder: "\u53EF\u9009\uFF0C\u663E\u793A\u5728\u6B64\u5217\u8868\u4E2D",
       trim: true,
       onCommit: (v2) => {
         const n4 = { ...button };
@@ -2656,15 +2656,15 @@ var WeatherCardEditor = class extends i4 {
             ${typePicker}
             ${entitySection}
             ${emptyNudge}
-            ${isFc && forecastContent ? section("forecast", "mdi:calendar-clock", "Forecast", forecastContent) : ""}
-            ${section("elements", "mdi:view-agenda-outline", "Elements", elementsContent)}
-            ${section("ring", "mdi:circle-outline", "Ring", ringContent, !isRingType)}
-            ${this._renderDisclosure("Settings", b2`<div class="vcb">
-                ${section("appear", "mdi:palette-outline", "Appearance", appearContent)}
-                ${marqueeContent ? section("marquee", "mdi:motion-play-outline", "Scrolling", marqueeContent) : ""}
-                ${section("pos", "mdi:arrow-all", "Position", this._renderPosition(button, update))}
-                ${section("tap", "mdi:gesture-tap", "Tap Action", tapContent)}
-                ${section("vis", "mdi:eye-outline", "Visibility", this._renderButtonVisibility(button, containerIdx, idx, update))}
+            ${isFc && forecastContent ? section("forecast", "mdi:calendar-clock", "\u9884\u62A5", forecastContent) : ""}
+            ${section("elements", "mdi:view-agenda-outline", "\u5143\u7D20", elementsContent)}
+            ${section("ring", "mdi:circle-outline", "\u5706\u73AF", ringContent, !isRingType)}
+            ${this._renderDisclosure("\u8BBE\u7F6E", b2`<div class="vcb">
+                ${section("appear", "mdi:palette-outline", "\u5916\u89C2", appearContent)}
+                ${marqueeContent ? section("marquee", "mdi:motion-play-outline", "\u6EDA\u52A8", marqueeContent) : ""}
+                ${section("pos", "mdi:arrow-all", "\u4F4D\u7F6E", this._renderPosition(button, update))}
+                ${section("tap", "mdi:gesture-tap", "\u70B9\u51FB\u52A8\u4F5C", tapContent)}
+                ${section("vis", "mdi:eye-outline", "\u53EF\u89C1\u6027", this._renderButtonVisibility(button, containerIdx, idx, update))}
                 ${hasStyleOverrides ? b2`<button type="button" class="add-card-btn" style="border-style:solid;border-color:rgba(var(--rgb-error-color,211,47,47),0.35);color:var(--error-color);margin-top:var(--origami-e-s3)"
                     @click=${() => {
       const n4 = { ...button };
@@ -2718,7 +2718,7 @@ var WeatherCardEditor = class extends i4 {
                         @input=${(e4) => onWrite(e4.target.value, opacity || 1)}
                         @change=${(e4) => onWrite(e4.target.value, opacity || 1)}
                     >
-                    ${hasColor ? b2`<button type="button" class="button-color-clear" title="Clear color" @click=${() => onWrite("", 1)}
+                    ${hasColor ? b2`<button type="button" class="button-color-clear" title="清除颜色" @click=${() => onWrite("", 1)}
                     ><ha-icon icon="mdi:close" style="--mdc-icon-size:14px"></ha-icon></button>` : ""}</div>
                 ${hasColor ? b2`<div class="button-color-opacity-row"> <span class="button-color-opacity-label">Opacity</span> <input type="range" min="0" max="1" step="0.05" class="button-color-opacity"
                             .value=${String(opacity)}
@@ -2818,7 +2818,7 @@ var WeatherCardEditor = class extends i4 {
     const bgActive = !!container.background;
     return b2`<div class="vcb">
             <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>Defaults for all buttons; each button can override.</span></div>
-            ${this._renderSubDisclosure("Background", b2`<div class="vcb">
+            ${this._renderSubDisclosure("\u80CC\u666F", b2`<div class="vcb">
                 <div class="toggle-group">
                     <label class="toggle-row"><span>Background</span>
                         <ha-switch .checked=${bgActive}
@@ -2845,39 +2845,39 @@ var WeatherCardEditor = class extends i4 {
                             @change=${(e4) => uf("button_icon_background", e4.target.checked ? true : "")}
                         ></ha-switch></label>
                     </div>
-                ${bgActive ? this._renderContainerColorPicker(containerIdx, "button_background_color", "Button color") : ""}
-                ${container.button_icon_background === true ? this._renderContainerColorPicker(containerIdx, "button_icon_background_color", "Icon color") : ""}</div>`)}
-            ${this._renderSubDisclosure("Size & spacing", b2`<div class="vcb">
+                ${bgActive ? this._renderContainerColorPicker(containerIdx, "button_background_color", "\u6309\u94AE\u989C\u8272") : ""}
+                ${container.button_icon_background === true ? this._renderContainerColorPicker(containerIdx, "button_icon_background_color", "\u56FE\u6807\u989C\u8272") : ""}</div>`)}
+            ${this._renderSubDisclosure("\u5927\u5C0F\u4E0E\u95F4\u8DDD", b2`<div class="vcb">
                 <div class="vcb-grid">
-                    ${sf("button_text_size", "Text size", "auto")}
-                    ${sf("button_icon_size", "Icon size", "auto")}
-                    ${sf("button_padding", "Button padding", "auto")}
-                    ${sf("button_icon_padding", "Icon padding", "auto")}
-                    ${sf("button_gap", "Element gap", "auto")}</div></div>`)}</div>`;
+                    ${sf("button_text_size", "\u6587\u5B57\u5927\u5C0F", "auto")}
+                    ${sf("button_icon_size", "\u56FE\u6807\u5927\u5C0F", "auto")}
+                    ${sf("button_padding", "\u6309\u94AE\u5185\u8FB9\u8DDD", "auto")}
+                    ${sf("button_icon_padding", "\u56FE\u6807\u5185\u8FB9\u8DDD", "auto")}
+                    ${sf("button_gap", "\u5143\u7D20\u95F4\u8DDD", "auto")}</div></div>`)}</div>`;
   }
   _renderContentLayoutDisclosure() {
     const isRow = ((this._formData || {}).content_direction || "column") === "row";
     const alignOpts = isRow ? [
-      { value: "", label: "Left (default)" },
-      { value: "end", label: "Right" },
-      { value: "center", label: "Center" },
-      { value: "between", label: "Space between" },
-      { value: "around", label: "Space around" },
-      { value: "evenly", label: "Space evenly" }
+      { value: "", label: "\u9760\u5DE6\uFF08\u9ED8\u8BA4\uFF09" },
+      { value: "end", label: "\u9760\u53F3" },
+      { value: "center", label: "\u5C45\u4E2D" },
+      { value: "between", label: "\u4E24\u7AEF\u5BF9\u9F50" },
+      { value: "around", label: "\u5468\u56F4\u7B49\u8DDD" },
+      { value: "evenly", label: "\u5747\u5300\u5206\u5E03" }
     ] : OPT.content_align;
     const crossOpts = isRow ? [
-      { value: "", label: "Top (default)" },
-      { value: "center", label: "Center" },
-      { value: "end", label: "Bottom" },
-      { value: "stretch", label: "Stretch" },
-      { value: "baseline", label: "Baseline" }
+      { value: "", label: "\u9760\u4E0A\uFF08\u9ED8\u8BA4\uFF09" },
+      { value: "center", label: "\u5C45\u4E2D" },
+      { value: "end", label: "\u9760\u4E0B" },
+      { value: "stretch", label: "\u62C9\u4F38" },
+      { value: "baseline", label: "\u57FA\u7EBF" }
     ] : [
-      { value: "", label: "Stretch (default)" },
-      { value: "start", label: "Left" },
-      { value: "center", label: "Center" },
-      { value: "end", label: "Right" }
+      { value: "", label: "\u62C9\u4F38\uFF08\u9ED8\u8BA4\uFF09" },
+      { value: "start", label: "\u9760\u5DE6" },
+      { value: "center", label: "\u5C45\u4E2D" },
+      { value: "end", label: "\u9760\u53F3" }
     ];
-    return this._renderDisclosure("Content layout", b2`<div class="settings-group">
+    return this._renderDisclosure("\u5185\u5BB9\u5E03\u5C40", b2`<div class="settings-group">
             <ha-form .hass=${this.hass}
                 .data=${{ content_direction: (this._formData || {}).content_direction || "column" }}
                 .schema=${[{ name: "content_direction", selector: { select: { mode: "dropdown", options: OPT.content_direction } } }]}
@@ -2891,7 +2891,7 @@ var WeatherCardEditor = class extends i4 {
             <ha-form .hass=${this.hass}
                 .data=${{ content_align: (this._formData || {}).content_align || "" }}
                 .schema=${[{ name: "content_align", selector: { select: { mode: "dropdown", options: alignOpts } } }]}
-                .computeLabel=${() => isRow ? "Horizontal alignment" : "Vertical alignment"}
+                .computeLabel=${() => isRow ? "\u6C34\u5E73\u5BF9\u9F50" : "\u5782\u76F4\u5BF9\u9F50"}
                 @value-changed=${(e4) => {
       e4.stopPropagation();
       const v2 = e4.detail && e4.detail.value && e4.detail.value.content_align;
@@ -2901,7 +2901,7 @@ var WeatherCardEditor = class extends i4 {
             <ha-form .hass=${this.hass}
                 .data=${{ content_align_items: (this._formData || {}).content_align_items || "" }}
                 .schema=${[{ name: "content_align_items", selector: { select: { mode: "dropdown", options: crossOpts } } }]}
-                .computeLabel=${() => isRow ? "Vertical alignment" : "Horizontal alignment"}
+                .computeLabel=${() => isRow ? "\u5782\u76F4\u5BF9\u9F50" : "\u6C34\u5E73\u5BF9\u9F50"}
                 @value-changed=${(e4) => {
       e4.stopPropagation();
       const v2 = e4.detail && e4.detail.value && e4.detail.value.content_align_items;
@@ -2917,7 +2917,7 @@ var WeatherCardEditor = class extends i4 {
       const expanded = this._expandedContainer === ai;
       const isCard = !!container.custom_cards;
       const title = this._containerTitle(container, ai);
-      const label = (container.name || "").toString().trim() || (isCard ? "Card" : "Buttons");
+      const label = (container.name || "").toString().trim() || (isCard ? "\u5361\u7247" : "\u6309\u94AE");
       const body = expanded ? isCard ? this._renderCardContainerBody(container, ai) : this._renderButtonContainerBody(container, ai) : "";
       return this._renderListRow({
         idx: ai,
@@ -2960,14 +2960,14 @@ var WeatherCardEditor = class extends i4 {
     this._commitContainers(areas);
   }
   _renderContainerName(container, containerIdx) {
-    return this._cssTextField({ value: container.name, label: "Name", placeholder: "Optional, shown in this list", trim: true, onCommit: (v2) => this._updateContainerField(containerIdx, "name", v2 || "") });
+    return this._cssTextField({ value: container.name, label: "\u540D\u79F0", placeholder: "\u53EF\u9009\uFF0C\u663E\u793A\u5728\u6B64\u5217\u8868\u4E2D", trim: true, onCommit: (v2) => this._updateContainerField(containerIdx, "name", v2 || "") });
   }
   _renderCardContainerBody(container, containerIdx) {
     return b2`
             ${this._renderContainerName(container, containerIdx)}
             ${this._renderContainerCustomCardsEditor(containerIdx)}
-            ${this._renderDisclosure("Layer", this._renderLayer(container, containerIdx))}
-            ${this._renderDisclosure("Visibility", this._renderContainerVisibility(container, containerIdx))}`;
+            ${this._renderDisclosure("\u56FE\u5C42", this._renderLayer(container, containerIdx))}
+            ${this._renderDisclosure("\u53EF\u89C1\u6027", this._renderContainerVisibility(container, containerIdx))}`;
   }
   _renderLayer(container, containerIdx) {
     const v2 = String(container.layer || "").toLowerCase(), i5 = LAYER_STOPS.findIndex((l3) => l3.value === v2);
@@ -2977,7 +2977,7 @@ var WeatherCardEditor = class extends i4 {
       max: LAYER_STOPS.length,
       step: 1,
       int: true,
-      label: "Layer",
+      label: "\u56FE\u5C42",
       noNumber: true,
       statusFn: (n4) => LAYER_STOPS[n4 - 1].label,
       helper: "Further left is further back. On the same layer, containers lower in the list are in front, and containers with a free position are in front of the rest.",
@@ -3067,7 +3067,7 @@ var WeatherCardEditor = class extends i4 {
     }}
             ></ha-form>`;
     const containerContent = b2`<div class="vcb">
-            ${this._renderSubDisclosure("Arrangement", b2`<div class="vcb">
+            ${this._renderSubDisclosure("\u6392\u5217\u65B9\u5F0F", b2`<div class="vcb">
                 <div class="segmented">
                     ${OPT.button_container_layout.map((o5) => b2`<button type="button" class=${layout === o5.value ? "active" : ""}
                             @click=${() => uf("layout", o5.value)}
@@ -3077,7 +3077,7 @@ var WeatherCardEditor = class extends i4 {
                     ${OPT.button_container_flow.map((o5) => b2`<button type="button" class=${(fixedSlots ? "fixed" : "flow") === o5.value ? "active" : ""}
                             @click=${() => uf("scroll_count", o5.value === "fixed" ? fixedSlots || 3 : "")}
                         >${o5.label}</button>`)}</div>
-                ${fixedSlots ? containerSlider("scroll_count", isVScroll ? "Rows visible" : "Columns visible", 1, 10, 1) : ""}
+                ${fixedSlots ? containerSlider("scroll_count", isVScroll ? "\u53EF\u89C1\u884C\u6570" : "\u53EF\u89C1\u5217\u6570", 1, 10, 1) : ""}
                 ${isVScroll && fixedSlots ? "" : b2`<div class="compact-fields">
                     <div class="compact-field"><span class="compact-field-label">Height</span>
                         <input type="text" placeholder=${isVScroll ? "200px" : "auto"} .value=${container.row_height || ""}
@@ -3093,15 +3093,15 @@ var WeatherCardEditor = class extends i4 {
 
                 <div class="settings-group-label">Button style</div>
                 ${this._renderLayoutPicker(cFmt, (f3) => uf("button_style", f3 === "inline" ? "" : f3))}</div>`)}
-            ${this._renderSubDisclosure("Alignment", b2`<div class="vcb">
-                ${alignDropdown("justify_content", isVScroll ? "Buttons vertical" : "Buttons horizontal", isVScroll ? OPT.justify_content_column : OPT.justify_content)}
-                ${alignDropdown("align_items", isVScroll ? "Buttons horizontal" : "Buttons vertical", isVScroll ? OPT.align_items_row : OPT.align_items)}
+            ${this._renderSubDisclosure("\u5BF9\u9F50", b2`<div class="vcb">
+                ${alignDropdown("justify_content", isVScroll ? "\u6309\u94AE\u7EB5\u5411" : "\u6309\u94AE\u6A2A\u5411", isVScroll ? OPT.justify_content_column : OPT.justify_content)}
+                ${alignDropdown("align_items", isVScroll ? "\u6309\u94AE\u6A2A\u5411" : "\u6309\u94AE\u7EB5\u5411", isVScroll ? OPT.align_items_row : OPT.align_items)}
                 <div class="settings-group-label">Content</div>
                 <div class="segmented" style="flex-wrap:nowrap">
                     ${OPT.button_container_align.map((o5) => b2`<button type="button" class=${align === o5.value ? "active" : ""}
                             @click=${() => uf("align", o5.value)}
                         >${o5.label}</button>`)}</div></div>`)}
-            ${this._renderSubDisclosure("Grouping", b2`<div class="vcb">
+            ${this._renderSubDisclosure("\u5206\u7EC4", b2`<div class="vcb">
                 <div class="toggle-group">
                     <label class="toggle-row"> <span>${LABELS.button_container_grouped}</span> <ha-switch .checked=${container.grouped === true}
                             @change=${(e4) => {
@@ -3127,16 +3127,16 @@ var WeatherCardEditor = class extends i4 {
       max: 40,
       step: 1,
       int: true,
-      label: "Blur",
+      label: "\u6A21\u7CCA",
       onCommit: (v2) => uf("background_blur", v2 === 10 ? "" : v2)
     }) : ""}
-                ${container.grouped === true ? this._renderContainerColorPicker(containerIdx, "background_color", "Group color") : ""}</div>`)}
-            ${this._renderSubDisclosure("Background image", b2`<div class="vcb">
-                ${sf("image", "Image path", "/local/floorplan.png, home or old-home")}
-                ${sf("image_dark", "Dark mode image", "/local/home-dark.png")}
+                ${container.grouped === true ? this._renderContainerColorPicker(containerIdx, "background_color", "\u5206\u7EC4\u989C\u8272") : ""}</div>`)}
+            ${this._renderSubDisclosure("\u80CC\u666F\u56FE\u7247", b2`<div class="vcb">
+                ${sf("image", "\u56FE\u7247\u8DEF\u5F84", "/local/floorplan.png, home or old-home")}
+                ${sf("image_dark", "\u6DF1\u8272\u6A21\u5F0F\u56FE\u7247", "/local/home-dark.png")}
                 <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>The picture is as wide as the container, and buttons with a free position sit on top of it. For weather in front of the picture, move the container's Layer further back.</span></div></div>`)}
             ${this._renderSubDisclosure("Position and layer", b2`${this._renderPosition(container, (n4) => this._updateContainerAt(containerIdx, n4))}${this._renderLayer(container, containerIdx)}`)}
-            ${this._renderSubDisclosure("Spacing", b2`<div class="vcb">
+            ${this._renderSubDisclosure("\u95F4\u8DDD", b2`<div class="vcb">
                 <div class="vcb-grid">
                     ${sf("gap", LABELS.button_container_gap, "auto")}
                     ${sf("padding", LABELS.button_container_padding, "auto")}
@@ -3149,9 +3149,9 @@ var WeatherCardEditor = class extends i4 {
             <button type="button" class="add-button-btn" @click=${() => this._addButton(containerIdx)}>
                 <ha-icon icon="mdi:plus"></ha-icon>
                 <span>Add button</span></button>
-            ${this._renderDisclosure("Container", containerContent)}
-            ${this._renderDisclosure("Button styles", this._renderContainerButtonSettings(container, containerIdx))}
-            ${this._renderDisclosure("Visibility", this._renderContainerVisibility(container, containerIdx))}`;
+            ${this._renderDisclosure("\u5BB9\u5668", containerContent)}
+            ${this._renderDisclosure("\u6309\u94AE\u6837\u5F0F", this._renderContainerButtonSettings(container, containerIdx))}
+            ${this._renderDisclosure("\u53EF\u89C1\u6027", this._renderContainerVisibility(container, containerIdx))}`;
   }
   _renderPosition(o5, commit) {
     const isFree = (o5.position || "").toString().toLowerCase() === "custom", anchor = o5.position_anchor || "top-left";
@@ -3173,11 +3173,11 @@ var WeatherCardEditor = class extends i4 {
   }
   _renderVisibilityConditions(conditions, commitList) {
     const CONDITION_TYPES = [
-      { value: "state", label: "State" },
-      { value: "numeric_state", label: "Numeric state" },
-      { value: "screen", label: "Screen size" },
-      { value: "user", label: "User" },
-      { value: "switch", label: "Switch" }
+      { value: "state", label: "\u72B6\u6001" },
+      { value: "numeric_state", label: "\u6570\u503C\u72B6\u6001" },
+      { value: "screen", label: "\u5C4F\u5E55\u5C3A\u5BF8" },
+      { value: "user", label: "\u7528\u6237" },
+      { value: "switch", label: "\u5F00\u5173" }
     ];
     const removeCondition = (ci) => {
       const arr = [...conditions];
@@ -3204,7 +3204,7 @@ var WeatherCardEditor = class extends i4 {
       return b2`<div class="css-field">
                 <span class="css-field-label">${label}
                     <button type="button" class="bound-mode ${isRef ? "active" : ""}"
-                        title=${isRef ? "Compare to a number" : "Compare to a forecast value"}
+                        title=${isRef ? "\u4E0E\u6570\u503C\u6BD4\u8F83" : "\u4E0E\u9884\u62A5\u503C\u6BD4\u8F83"}
                         @click=${() => setBound(ci, key, isRef ? void 0 : { forecast: "daily", attribute: "templow" })}>
                         <ha-icon icon="mdi:link-variant" style="--mdc-icon-size:12px"></ha-icon></button></span>
                 ${isRef ? b2`<div class="bound-ref">
@@ -3244,7 +3244,7 @@ var WeatherCardEditor = class extends i4 {
       return b2`<div class="field-group" style="position:relative">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--origami-e-s2)">
                         <span class="field-group-label" style="margin:0">Condition ${ci + 1}</span>
-                        <button type="button" class="ring-threshold-del" title="Remove" @click=${() => removeCondition(ci)}>
+                        <button type="button" class="ring-threshold-del" title="移除" @click=${() => removeCondition(ci)}>
                             <ha-icon icon="mdi:close" style="--mdc-icon-size:14px"></ha-icon></button></div>
                     <div class="segmented segmented-compact">
                         ${CONDITION_TYPES.map((o5) => b2`<button type="button"
@@ -3254,7 +3254,7 @@ var WeatherCardEditor = class extends i4 {
                     ${cType === "state" ? b2`<ha-form .hass=${this.hass}
                             .data=${{ entity: c4.entity || "" }}
                             .schema=${[{ name: "entity", selector: { entity: {} } }]}
-                            .computeLabel=${() => "Entity"}
+                            .computeLabel=${() => "\u5B9E\u4F53"}
                             @value-changed=${(e4) => {
         e4.stopPropagation();
         updateCondition(ci, { entity: e4.detail && e4.detail.value && e4.detail.value.entity || "" });
@@ -3300,15 +3300,15 @@ var WeatherCardEditor = class extends i4 {
                     ${cType === "numeric_state" ? b2`<ha-form .hass=${this.hass}
                             .data=${{ entity: c4.entity || "" }}
                             .schema=${[{ name: "entity", selector: { entity: {} } }]}
-                            .computeLabel=${() => "Entity"}
+                            .computeLabel=${() => "\u5B9E\u4F53"}
                             @value-changed=${(e4) => {
         e4.stopPropagation();
         updateCondition(ci, { entity: e4.detail && e4.detail.value && e4.detail.value.entity || "" });
       }}
                         ></ha-form>
                         <div class="css-field-row cols-2">
-                            ${boundField(c4, ci, "above", "Above")}
-                            ${boundField(c4, ci, "below", "Below")}</div>` : ""}
+                            ${boundField(c4, ci, "above", "\u9AD8\u4E8E")}
+                            ${boundField(c4, ci, "below", "\u4F4E\u4E8E")}</div>` : ""}
                     ${cType === "screen" ? b2`<div class="css-field">
                             <span class="css-field-label">Media query</span>
                             <input type="text" placeholder="(min-width: 768px)"
@@ -3371,23 +3371,23 @@ var WeatherCardEditor = class extends i4 {
       if (v2 < 0.5) return `${pct}% \u2014 Very dark`;
       if (v2 < 0.8) return `${pct}% \u2014 Dimmed`;
       if (v2 < 0.95) return `${pct}% \u2014 Slightly dimmed`;
-      if (v2 >= 0.95 && v2 <= 1.05) return "Default brightness";
+      if (v2 >= 0.95 && v2 <= 1.05) return "\u9ED8\u8BA4\u4EAE\u5EA6";
       if (v2 < 1.2) return `${pct}% \u2014 Slightly brighter`;
       if (v2 < 1.5) return `${pct}% \u2014 Bright`;
       return `${pct}% \u2014 Very bright`;
     };
     const saturationStatus = (v2) => {
       const pct = Math.round(v2 * 100);
-      if (v2 === 0) return "Grayscale";
+      if (v2 === 0) return "\u7070\u5EA6";
       if (v2 < 0.4) return `${pct}% \u2014 Desaturated`;
       if (v2 < 0.8) return `${pct}% \u2014 Muted colors`;
-      if (v2 >= 0.95 && v2 <= 1.05) return "Default intensity";
+      if (v2 >= 0.95 && v2 <= 1.05) return "\u9ED8\u8BA4\u9971\u548C\u5EA6";
       if (v2 < 1.4) return `${pct}% \u2014 Vivid colors`;
       if (v2 < 1.8) return `${pct}% \u2014 Very vivid`;
       return `${pct}% \u2014 Maximum saturation`;
     };
     const blurStatus = (v2) => {
-      if (v2 === 0) return "No blur";
+      if (v2 === 0) return "\u65E0\u6A21\u7CCA";
       if (v2 <= 2) return `${v2}px \u2014 Subtle`;
       if (v2 <= 6) return `${v2}px \u2014 Soft`;
       if (v2 <= 12) return `${v2}px \u2014 Strong`;
@@ -3413,8 +3413,8 @@ var WeatherCardEditor = class extends i4 {
                 ></ha-form>
             </div>
             ${mode === "color" || mode === "images" ? b2`<div class="fc-box">
-                ${this._renderColorPicker("Card color", c4.background_color || "", (h3, o5) => this._updateField("background_color", h3 ? this._serializeColor(h3, o5) : ""))}
-                ${this._renderColorPicker(c4.color_mode === "dark" || c4.color_mode === "light" ? "Night color" : "Dark mode color", c4.background_color_dark || "", (h3, o5) => this._updateField("background_color_dark", h3 ? this._serializeColor(h3, o5) : ""))}
+                ${this._renderColorPicker("\u5361\u7247\u989C\u8272", c4.background_color || "", (h3, o5) => this._updateField("background_color", h3 ? this._serializeColor(h3, o5) : ""))}
+                ${this._renderColorPicker(c4.color_mode === "dark" || c4.color_mode === "light" ? "Night color" : "\u6DF1\u8272\u6A21\u5F0F\u989C\u8272", c4.background_color_dark || "", (h3, o5) => this._updateField("background_color_dark", h3 ? this._serializeColor(h3, o5) : ""))}
                 <div class="toggle-group"><label class="toggle-row"><span>Color thresholds</span>
                     <ha-switch .checked=${cardThresholds.length > 0}
                         @change=${(e4) => {
@@ -3423,13 +3423,13 @@ var WeatherCardEditor = class extends i4 {
     }}></ha-switch></label></div>
                 ${cardThresholds.length ? b2`
                     <ha-form .hass=${this.hass} .data=${{ background_threshold_entity: c4.background_threshold_entity || "" }}
-                        .schema=${[{ name: "background_threshold_entity", selector: { entity: {} } }]} .computeLabel=${() => "Entity"} .computeHelper=${() => "Leave empty to follow the card's weather"}
+                        .schema=${[{ name: "background_threshold_entity", selector: { entity: {} } }]} .computeLabel=${() => "\u5B9E\u4F53"} .computeHelper=${() => "Leave empty to follow the card's weather"}
                         @value-changed=${(e4) => {
       e4.stopPropagation();
       this._updateField("background_threshold_entity", e4.detail && e4.detail.value && e4.detail.value.background_threshold_entity || "");
     }}></ha-form>
                     ${(c4.background_threshold_entity || "").trim() ? b2`<ha-form .hass=${this.hass} .data=${{ background_threshold_attribute: c4.background_threshold_attribute || "" }}
-                        .schema=${[{ name: "background_threshold_attribute", selector: { attribute: { entity_id: c4.background_threshold_entity } } }]} .computeLabel=${() => "Attribute"}
+                        .schema=${[{ name: "background_threshold_attribute", selector: { attribute: { entity_id: c4.background_threshold_entity } } }]} .computeLabel=${() => "\u5C5E\u6027"}
                         @value-changed=${(e4) => {
       e4.stopPropagation();
       this._updateField("background_threshold_attribute", e4.detail && e4.detail.value && e4.detail.value.background_threshold_attribute || "");
@@ -3438,14 +3438,14 @@ var WeatherCardEditor = class extends i4 {
       list: cardThresholds,
       swatchDefault: "#ff9800",
       addColor: "#ff9800",
-      addLabel: "Add threshold",
+      addLabel: "\u6DFB\u52A0\u9608\u503C",
       dark: true,
       commit: (arr) => {
         if (arr && arr.length) this._patch({ background_thresholds: arr });
         else this._patch({}, { strip: ["background_thresholds"] });
       }
     })}` : ""}</div>` : ""}
-            ${mode === "images" ? this._renderDisclosure("Weather images", b2`
+            ${mode === "images" ? this._renderDisclosure("\u5929\u6C14\u56FE\u7247", b2`
                 <div class="settings-group">
                     ${this._renderClearableText("weather_image_path")}
                     ${this._renderClearableText("weather_image_path_dark")}
@@ -3456,7 +3456,7 @@ var WeatherCardEditor = class extends i4 {
                 <div style="display:flex;flex-direction:column;gap:var(--origami-e-s2);margin-top:var(--origami-e-s3)">
                     ${this._renderSlider("bg_blur", LABELS.bg_blur, 0, 20, 1, null, blurStatus)}
                 </div>`) : ""}
-            ${this._renderDisclosure("Gradient layer", b2`<div class="settings-group">
+            ${this._renderDisclosure("\u6E10\u53D8\u5C42", b2`<div class="settings-group">
                 <div class="toggle-group"><label class="toggle-row"><span>Show gradient</span>
                     <ha-switch .checked=${c4.gradient === true}
                         @change=${(e4) => e4.target.checked ? this._patch({ gradient: true, gradient_color_2: c4.gradient_color_2 || "rgba(0,0,0,0.6)" }) : this._updateField("gradient", "")}></ha-switch></label></div>
@@ -3466,12 +3466,12 @@ var WeatherCardEditor = class extends i4 {
                         <button type="button" class=${c4.gradient_type !== "radial" ? "active" : ""} @click=${() => this._updateField("gradient_type", "")}>Linear</button>
                         <button type="button" class=${c4.gradient_type === "radial" ? "active" : ""} @click=${() => this._updateField("gradient_type", "radial")}>Radial</button>
                     </div></div>
-                ${c4.gradient_type === "radial" ? b2`${this._renderSlider("gradient_x", "Center X", 0, 100, 1)}${this._renderSlider("gradient_y", "Center Y", 0, 100, 1)}` : this._renderSlider("gradient_angle", "Angle", 0, 360, 1)}
-                ${this._renderColorPicker("Start color", c4.gradient_color_1 || "", (h3, o5) => this._updateField("gradient_color_1", h3 ? this._serializeColor(h3, o5) : ""))}
-                ${this._renderSlider("gradient_stop_1", "Start position", 0, 100, 1)}
-                ${this._renderColorPicker("End color", c4.gradient_color_2 || "", (h3, o5) => this._updateField("gradient_color_2", h3 ? this._serializeColor(h3, o5) : ""))}
-                ${this._renderSlider("gradient_stop_2", "End position", 0, 100, 1)}` : ""}</div>`)}
-            ${this._renderDisclosure("Color settings", b2`
+                ${c4.gradient_type === "radial" ? b2`${this._renderSlider("gradient_x", "\u4E2D\u5FC3 X", 0, 100, 1)}${this._renderSlider("gradient_y", "\u4E2D\u5FC3 Y", 0, 100, 1)}` : this._renderSlider("gradient_angle", "\u89D2\u5EA6", 0, 360, 1)}
+                ${this._renderColorPicker("\u8D77\u59CB\u989C\u8272", c4.gradient_color_1 || "", (h3, o5) => this._updateField("gradient_color_1", h3 ? this._serializeColor(h3, o5) : ""))}
+                ${this._renderSlider("gradient_stop_1", "\u8D77\u59CB\u4F4D\u7F6E", 0, 100, 1)}
+                ${this._renderColorPicker("\u7ED3\u675F\u989C\u8272", c4.gradient_color_2 || "", (h3, o5) => this._updateField("gradient_color_2", h3 ? this._serializeColor(h3, o5) : ""))}
+                ${this._renderSlider("gradient_stop_2", "\u7ED3\u675F\u4F4D\u7F6E", 0, 100, 1)}` : ""}</div>`)}
+            ${this._renderDisclosure("\u989C\u8272\u8BBE\u7F6E", b2`
                 <div class="fc-box" style="margin-top:0">
                     ${this._renderForm([{ name: "color_mode", selector: { select: { mode: "dropdown", options: OPT.color_mode } } }])}
                     ${showBgFilters && c4.color_mode !== "theme" && c4.color_mode !== "dark" ? b2`<div class="toggle-group"><label class="toggle-row"><span>Adapt to dark theme</span>
@@ -3482,12 +3482,12 @@ var WeatherCardEditor = class extends i4 {
                 ${this._renderSlider("bg_brightness", LABELS.bg_brightness, 0.3, 1.7, 0.05, null, brightnessStatus)}
                 ${this._renderSlider("bg_saturation", LABELS.bg_saturation, 0, 2, 0.05, null, saturationStatus)}
                 ${this._renderSlider("bg_blend", LABELS.bg_blend, 0, 100, 1)}</div>` : ""}`)}
-            ${this._renderDisclosure("Animation effects", b2`<div class="settings-group">
+            ${this._renderDisclosure("\u52A8\u753B\u6548\u679C", b2`<div class="settings-group">
                 <div class="toggle-group">
                 ${fx("background_haze", "Background haze", null, mode === "default")}
-                ${fx("precipitation_effects", "Precipitation", this._renderSlider("precipitation_speed", "Speed", 0.25, 4, 0.05))}
-                ${fx("cloud_effects", "Clouds", this._cssTextField({ value: c4.cloud_image_path, label: "Cloud image", placeholder: "/local/cloud.png", onCommit: (v2) => this._updateField("cloud_image_path", v2) }))}
-                ${fx("mist_effects", "Mist", b2`<div style="display:flex;flex-direction:column;gap:var(--origami-e-s2)">${this._renderSlider("mist_density", "Thickness", 0.25, 2, 0.05)}${this._renderSlider("mist_size", "Size", 0.25, 2, 0.05)}</div>`, c4.cloud_effects !== false)}
+                ${fx("precipitation_effects", "\u964D\u6C34\u91CF", this._renderSlider("precipitation_speed", "\u901F\u5EA6", 0.25, 4, 0.05))}
+                ${fx("cloud_effects", "\u4E91", this._cssTextField({ value: c4.cloud_image_path, label: "\u4E91\u56FE\u7247", placeholder: "/local/cloud.png", onCommit: (v2) => this._updateField("cloud_image_path", v2) }))}
+                ${fx("mist_effects", "Mist", b2`<div style="display:flex;flex-direction:column;gap:var(--origami-e-s2)">${this._renderSlider("mist_density", "\u7C97\u7EC6", 0.25, 2, 0.05)}${this._renderSlider("mist_size", "\u5927\u5C0F", 0.25, 2, 0.05)}</div>`, c4.cloud_effects !== false)}
                 ${fx("night_sky_effects", "Stars")}
                 ${fx("bird_effects", "Birds", this._renderSlider("bird_density", "Frequency", 0.25, 4, 0.25))}
                 ${fx("balloon_effects", "Balloon", this._renderSlider("balloon_density", "Frequency", 0.25, 4, 0.25))}
@@ -3525,7 +3525,7 @@ var WeatherCardEditor = class extends i4 {
   }
   render() {
     if (!this.hass || !this._config) return b2``;
-    return b2`${this._renderEntityField("weather_entity", { domain: "weather", label: "Weather entity" })}
+    return b2`${this._renderEntityField("weather_entity", { domain: "weather", label: "\u5929\u6C14\u5B9E\u4F53" })}
             <ha-expansion-panel
                 outlined
                 .expanded=${this._openPanel === "layouts"}
@@ -3543,14 +3543,14 @@ var WeatherCardEditor = class extends i4 {
                 <div slot="header" class="panel-header">
                     <ha-icon icon="mdi:cog-outline"></ha-icon>
                     <span>General</span></div>
-                ${this._renderDisclosure("Layout", b2`<div class="settings-group">
+                ${this._renderDisclosure("\u5E03\u5C40", b2`<div class="settings-group">
                     ${this._renderCardStyleSegmented()}
                     ${this._renderOffsetPicker()}
                     ${this._renderCardFrameToggle()}</div>`)}
-                ${this._renderDisclosure("Sun & Moon", this._renderSunMoonPanel())}
-                ${this._renderDisclosure("Custom icons", b2`<div class="settings-group">
+                ${this._renderDisclosure("\u592A\u9633\u4E0E\u6708\u4EAE", this._renderSunMoonPanel())}
+                ${this._renderDisclosure("\u81EA\u5B9A\u4E49\u56FE\u6807", b2`<div class="settings-group">
                     ${this._renderClearableText("icon_path")}</div>`)}
-                ${this._renderDisclosure("Tap action", b2`<div class="settings-group">
+                ${this._renderDisclosure("\u70B9\u51FB\u52A8\u4F5C", b2`<div class="settings-group">
                     ${this._renderForm([{ name: "card_tap_action", selector: { ui_action: {} } }])}
                     ${this._renderSwitchTap(this._formData.card_tap_action, (a3) => this._updateField("card_tap_action", a3 || ""))}
                     <div class="toggle-group">

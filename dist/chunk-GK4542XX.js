@@ -4,7 +4,7 @@ var text = (extra) => ({ type: "text", ...extra });
 var icon = (name, extra) => ({ type: "icon", icon: name, ...extra });
 var CARD_COLOR = "var(--origami-card-bg-color, var(--ha-card-background, var(--card-background-color, #fff)))";
 var CARD_TINT = (percent, color = CARD_COLOR) => `color-mix(in srgb, ${color} ${percent}%, transparent)`;
-var dayName = (offset) => offset === 0 ? "Today" : offset === 1 ? "Tomorrow" : `In ${offset} days`;
+var dayName = (offset) => offset === 0 ? "\u4ECA\u5929" : offset === 1 ? "\u660E\u5929" : `In ${offset} days`;
 var days = (first, build) => Array.from({ length: 10 - first }, (_, i) => build(first + i));
 var cardSwitch = (name) => ({ tap: { action: "toggle", entity: `origami.${name}` }, tab: (state) => ({ action: "toggle", entity: `origami.${name}`, state }), shown: (state) => [{ condition: "state", entity: `origami.${name}`, state }] });
 var nextSun = (rising) => ({ entity: "sun.sun", attribute: rising ? "next_rising" : "next_setting", visibility: [{ condition: "state", entity: "sun.sun", state: rising ? "below_horizon" : "above_horizon" }] });
@@ -43,7 +43,7 @@ var DIORAMA_CONFIG = Object.freeze({
   css: "#weather-bg > img { object-position: right bottom; }",
   button_containers: [
     {
-      name: "Now",
+      name: "\u5F53\u524D",
       padding: "var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-4, 16px) calc(var(--ha-space-4, 16px) + 4px)",
       buttons: [
         {
@@ -121,12 +121,12 @@ var CLASSIC_CONFIG = Object.freeze({
   card_padding: "var(--ha-space-4, 16px)",
   button_containers: [
     {
-      name: "Today",
+      name: "\u4ECA\u5929",
       padding: "3.5px 8px 0",
       justify_content: "between",
       buttons: [
         {
-          name: "Day",
+          name: "\u767D\u5929",
           entity: PRESET_ENTITY_TOKEN,
           style: "vertical",
           inner_gap: "7px",
@@ -136,7 +136,7 @@ var CLASSIC_CONFIG = Object.freeze({
           ]
         },
         {
-          name: "Weather and temperature",
+          name: "\u5929\u6C14\u4E0E\u6C14\u6E29",
           entity: PRESET_ENTITY_TOKEN,
           inner_gap: "10px",
           elements: [
@@ -147,7 +147,7 @@ var CLASSIC_CONFIG = Object.freeze({
       ]
     },
     {
-      name: "Details",
+      name: "\u8BE6\u60C5",
       padding: "0 8px",
       margin: "10px 0 0",
       justify_content: "between",
@@ -156,7 +156,7 @@ var CLASSIC_CONFIG = Object.freeze({
       button_icon_size: "14px",
       buttons: [
         {
-          name: "High, low and humidity",
+          name: "\u6700\u9AD8\u3001\u6700\u4F4E\u6C14\u6E29\u4E0E\u6E7F\u5EA6",
           entity: PRESET_ENTITY_TOKEN,
           forecast: "daily",
           elements: [
@@ -165,11 +165,11 @@ var CLASSIC_CONFIG = Object.freeze({
             ...classicStat("mdi:water-outline", { entity: PRESET_ENTITY_TOKEN, attribute: "humidity" })
           ]
         },
-        { name: "Condition", entity: PRESET_ENTITY_TOKEN, elements: [text({ weight: "500", color: WHITE })] }
+        { name: "\u5929\u6C14", entity: PRESET_ENTITY_TOKEN, elements: [text({ weight: "500", color: WHITE })] }
       ]
     },
     {
-      name: "Forecast",
+      name: "\u9884\u62A5",
       layout: "horizontal-scroll",
       scroll_count: 6,
       row_height: "134px",
@@ -213,10 +213,10 @@ var homeText = (extra) => text({ weight: "500", color: "var(--primary-text-color
 var homeLabel = (extra) => homeText({ color: "var(--secondary-text-color)", ...extra });
 var homeTemp = (extra) => homeText({ precision: 0, format: "\xB0", weight: "700", ...extra });
 var sunTime = (rising) => ({
-  name: rising ? "Sunrise (at night)" : "Sunset (by day)",
+  name: rising ? "\u65E5\u51FA\uFF08\u591C\u95F4\uFF09" : "\u65E5\u843D\uFF08\u767D\u5929\uFF09",
   ...nextSun(rising),
   inner_gap: "6px",
-  elements: [homeLabel({ text: rising ? "Sunrise" : "Sunset" }), homeText({ weight: "700" })]
+  elements: [homeLabel({ text: rising ? "\u65E5\u51FA" : "\u65E5\u843D" }), homeText({ weight: "700" })]
 });
 var room = (label) => ({
   name: `Room: ${label}`,
@@ -227,7 +227,7 @@ var room = (label) => ({
   elements: [homeLabel({ text: label }), homeTemp({ size: "16px" })]
 });
 var windCompass = () => ({
-  name: "Wind compass",
+  name: "\u98CE\u7F57\u76D8",
   entity: PRESET_ENTITY_TOKEN,
   type: "ring",
   style: "vertical",
@@ -262,14 +262,14 @@ var HOME_CONFIG = Object.freeze({
   content_align: "between",
   button_containers: [
     {
-      name: "Sun and wind",
+      name: "\u592A\u9633\u548C\u98CE",
       justify_content: "between",
       align_items: "start",
       button_text_size: "12px",
       buttons: [sunTime(false), sunTime(true), windCompass()]
     },
     {
-      name: "House",
+      name: "\u623F\u5C4B",
       layer: "middle",
       position: "custom",
       position_anchor: "top-right",
@@ -279,7 +279,7 @@ var HOME_CONFIG = Object.freeze({
       custom_width: "min(178px, 75% - 49px)"
     },
     {
-      name: "Temperature and rooms",
+      name: "\u6C14\u6E29\u4E0E\u623F\u95F4",
       align: "spread",
       align_items: "end",
       gap: "clamp(14px, 6cqw, 22px)",
@@ -287,14 +287,14 @@ var HOME_CONFIG = Object.freeze({
       button_text_size: "12px",
       buttons: [
         {
-          name: "Outside",
+          name: "\u5BA4\u5916",
           entity: PRESET_ENTITY_TOKEN,
           style: "split",
           elements: [homeTemp({ attribute: "temperature", size: "clamp(40px, 17cqw, 52px)" }), homeLabel({ overflow: "wrap" })]
         },
-        room("Living"),
+        room("\u5BA2\u5385"),
         room("Office"),
-        room("Bath")
+        room("\u6D74\u5BA4")
       ]
     }
   ]
@@ -326,13 +326,13 @@ var SKY_CONFIG = Object.freeze({
   card_tap_action: SKY_SWITCH.tap,
   button_containers: [
     {
-      name: "Now",
+      name: "\u5F53\u524D",
       layer: "middle",
       padding: "22px 22px 0",
       visibility: SKY_SWITCH.shown("off"),
       buttons: [
         {
-          name: "Condition and temperature",
+          name: "\u5929\u6C14\u4E0E\u6C14\u6E29",
           entity: PRESET_ENTITY_TOKEN,
           style: "vertical",
           inner_gap: "10px",
@@ -344,7 +344,7 @@ var SKY_CONFIG = Object.freeze({
       ]
     },
     {
-      name: "Today",
+      name: "\u4ECA\u5929",
       padding: "0 18px 18px",
       background: true,
       button_padding: "7px 11px 7px 10px",
@@ -357,20 +357,20 @@ var SKY_CONFIG = Object.freeze({
       visibility: SKY_SWITCH.shown("off"),
       buttons: [
         {
-          name: "Today",
+          name: "\u4ECA\u5929",
           entity: PRESET_ENTITY_TOKEN,
           forecast: "daily",
           tap_action: SKY_SWITCH.tap,
           elements: [
             icon("weather"),
-            text({ text: "Today", weight: "500" }),
+            text({ text: "\u4ECA\u5929", weight: "500" }),
             text({ attribute: "temperature", format: "\xB0", weight: "700", color: "currentColor" })
           ]
         }
       ]
     },
     {
-      name: "Days",
+      name: "\u672A\u6765\u51E0\u5929",
       position: "custom",
       position_anchor: "top-left",
       position_x: "0",
@@ -419,7 +419,7 @@ var panelTile = (name, iconName, label, value, top) => ({
   ]
 });
 var panelHour = (offset) => ({
-  name: offset === 0 ? "Next hour" : `In ${offset + 1} hours`,
+  name: offset === 0 ? "\u4E0B\u4E00\u5C0F\u65F6" : `In ${offset + 1} hours`,
   entity: PRESET_ENTITY_TOKEN,
   forecast: "hourly",
   forecast_offset: offset,
@@ -451,19 +451,19 @@ var PANEL_CONFIG = Object.freeze({
   card_tap_action: { action: "more-info" },
   button_containers: [
     {
-      name: "Now",
+      name: "\u5F53\u524D",
       custom_width: "60%",
       padding: "4px",
       gap: "8px",
       buttons: [
         {
-          name: "Condition",
+          name: "\u5929\u6C14",
           entity: PRESET_ENTITY_TOKEN,
           width: "100%",
           elements: [text({ size: "22px", weight: "700", color: PRIMARY, overflow: "wrap" })]
         },
         {
-          name: "High and low",
+          name: "\u6700\u9AD8\u4E0E\u6700\u4F4E",
           entity: PRESET_ENTITY_TOKEN,
           forecast: "daily",
           inner_gap: "2px",
@@ -478,13 +478,13 @@ var PANEL_CONFIG = Object.freeze({
       ]
     },
     {
-      name: "Temperature",
+      name: "\u6C14\u6E29",
       custom_width: "40%",
       padding: "4px",
       justify_content: "end",
       buttons: [
         {
-          name: "Temperature",
+          name: "\u6C14\u6E29",
           entity: PRESET_ENTITY_TOKEN,
           attribute: "temperature",
           elements: [text({ size: "56px", weight: "700", precision: 0, format: "\xB0", color: PRIMARY, margin: "-0.216em -0.09em -0.164em 0" })]
@@ -492,13 +492,13 @@ var PANEL_CONFIG = Object.freeze({
       ]
     },
     panelTile("Wind", "mdi:weather-windy", "Wind", { text: { attribute: "wind_speed", precision: 0 } }, 23),
-    panelTile("Humidity", "mdi:water-percent", "Humidity", { text: { attribute: "humidity" } }, 23),
-    panelTile("UV index", "mdi:sun-wireless-outline", "UV index", { text: { attribute: "uv_index" } }, 8),
+    panelTile("\u6E7F\u5EA6", "mdi:water-percent", "\u6E7F\u5EA6", { text: { attribute: "humidity" } }, 23),
+    panelTile("\u7D2B\u5916\u7EBF\u6307\u6570", "mdi:sun-wireless-outline", "\u7D2B\u5916\u7EBF\u6307\u6570", { text: { attribute: "uv_index" } }, 8),
     panelTile("Rain", "mdi:umbrella-outline", "Rain", { forecast: "daily", text: { attribute: "precipitation_probability", format: "%" } }, 8),
-    panelTile("Pressure", "mdi:gauge", "Pressure", { text: { attribute: "pressure", precision: 0 } }, 8),
+    panelTile("\u6C14\u538B", "mdi:gauge", "\u6C14\u538B", { text: { attribute: "pressure", precision: 0 } }, 8),
     panelTile("Updated", "mdi:update", "Updated", { text: { attribute: "last_updated" } }, 8),
     {
-      name: "Forecast",
+      name: "\u9884\u62A5",
       custom_width: "100%",
       layout: "horizontal-scroll",
       scroll_count: 5,
@@ -515,36 +515,36 @@ var PANEL_CONFIG = Object.freeze({
 var LAYOUT_PRESETS = Object.freeze([
   {
     id: "diorama",
-    name: "Diorama",
-    description: "A landscape that changes with the weather and the time of day",
+    name: "\u7ACB\u4F53\u666F",
+    description: "\u968F\u5929\u6C14\u548C\u65F6\u95F4\u53D8\u5316\u7684\u98CE\u666F",
     icon: "mdi:image-filter-hdr",
     config: DIORAMA_CONFIG
   },
   {
     id: "classic",
-    name: "Classic",
+    name: "\u7ECF\u5178",
     description: "Today's weather with high, low and humidity, and the next days",
     icon: "mdi:view-dashboard-variant-outline",
     config: CLASSIC_CONFIG
   },
   {
     id: "sky",
-    name: "Sky",
-    description: "Animated sky with the current weather, tap shows a forecast",
+    name: "\u5929\u7A7A",
+    description: "\u52A8\u6001\u5929\u7A7A\u4E0E\u5F53\u524D\u5929\u6C14\uFF0C\u70B9\u51FB\u67E5\u770B\u9884\u62A5",
     icon: "mdi:view-compact-outline",
     config: SKY_CONFIG
   },
   {
     id: "home",
-    name: "Home",
-    description: "A house with the weather outside, room temperatures and wind",
+    name: "\u5BB6\u5C45",
+    description: "\u5E26\u5BA4\u5916\u5929\u6C14\u3001\u5BA4\u5185\u6E29\u5EA6\u548C\u98CE\u7684\u623F\u5C4B",
     icon: "mdi:home-outline",
     config: HOME_CONFIG
   },
   {
     id: "panel",
-    name: "Panel",
-    description: "Current weather with wind, rain and UV in tiles, and the next hours",
+    name: "\u9762\u677F",
+    description: "\u5F53\u524D\u5929\u6C14\uFF1A\u98CE\u3001\u96E8\u3001\u7D2B\u5916\u7EBF\u78C1\u8D34\uFF0C\u4EE5\u53CA\u672A\u6765\u51E0\u5C0F\u65F6",
     icon: "mdi:view-grid-outline",
     config: PANEL_CONFIG
   }
