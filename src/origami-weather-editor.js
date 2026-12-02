@@ -1,23 +1,24 @@
 import { LitElement, html, css } from "lit";
 import { LAYOUT_PRESETS, instantiatePreset } from "./layout-presets.js";
+import { localize, localizeTemplate } from "./localize.js";
 const LABELS = Object.freeze({
-    weather_entity: "", sun_entity: "太阳实体",
-    sun_size: "太阳直径", moon_size: "月亮直径", sun_moon_x: "水平位置", sun_moon_y: "垂直位置",
-    color_mode: "明暗模式", card_height: "卡片高度",
-    background_mode: "卡片背景",
-    card_padding: "卡片内边距", card_offset: "卡片偏移", card_tap_action: "点击动作",
-    weather_image_path: "浅色模式文件夹", weather_image_path_dark: "深色模式文件夹", weather_image_type: "文件类型",
-    button_text_size: "文字大小",
-    button_style: "按钮样式", button_container_columns: "列数",
-    button_padding: "按钮内边距",
-    button_container_padding: "内边距", button_container_margin: "外边距", button_container_gap: "按钮间距", button_gap: "元素间距", button_icon_size: "图标大小",
-    button_container_grouped: "共享背景", button_container_separator: "分隔线",
-    button_icon_background: "图标背景", button_icon_padding: "图标内边距",
-    content_align: "内容对齐", content_direction: "内容方向", button_container_width: "容器宽度",
-    icon_path: "SVG 图标文件夹", css: "",
-    bg_brightness: "背景亮度", bg_saturation: "色彩饱和度", bg_blur: "背景模糊", bg_blend: "与仪表盘融合",
+    weather_entity: "", sun_entity: "Sun entity",
+    sun_size: "Sun diameter", moon_size: "Moon diameter", sun_moon_x: "Horizontal position", sun_moon_y: "Vertical position",
+    color_mode: "Light / dark mode", card_height: "Card height",
+    background_mode: "Card background",
+    card_padding: "Card padding", card_offset: "Card offset", card_tap_action: "Tap action",
+    weather_image_path: "Light mode folder", weather_image_path_dark: "Dark mode folder", weather_image_type: "File type",
+    button_text_size: "Text size",
+    button_style: "Button style", button_container_columns: "Columns",
+    button_padding: "Button padding",
+    button_container_padding: "Inner padding", button_container_margin: "Outer offset", button_container_gap: "Button gap", button_gap: "Element gap", button_icon_size: "Icon size",
+    button_container_grouped: "Shared background", button_container_separator: "Divider",
+    button_icon_background: "Icon background", button_icon_padding: "Icon padding",
+    content_align: "Content alignment", content_direction: "Content direction", button_container_width: "Container width",
+    icon_path: "SVG icon folder", css: "",
+    bg_brightness: "Background brightness", bg_saturation: "Color intensity", bg_blur: "Background blur", bg_blend: "Blend with dashboard",
 });
-const BUTTON_LABELS = Object.freeze({ entity: "", tap_action: "点击动作" });
+const BUTTON_LABELS = Object.freeze({ entity: "", tap_action: "Tap action" });
 const KEY_ORDER = Object.freeze([
     "type", "name", "entity", "weather_entity",
     "sun_entity", "sun_enabled", "moon_enabled", "sun_size", "moon_size", "sun_moon_x", "sun_moon_y",
@@ -40,50 +41,50 @@ const DISPLAY_DEFAULTS = Object.freeze({
     bg_brightness: 1.0, bg_saturation: 1.0, bg_blur: 0, bg_blend: 0, gradient_angle: 180, gradient_x: 50, gradient_y: 50, gradient_stop_1: 0, gradient_stop_2: 100,
     precipitation_speed: 1, mist_density: 1, mist_size: 1, bird_density: 1, balloon_density: 1, plane_density: 1, weather_image_type: ""});
 const LAYER_STOPS = Object.freeze([
-    { value: "sky", label: "在太阳、月亮、星星和天气之后" },
-    { value: "back", label: "在云、雾、雨、雪、鸟和飞机之后" },
-    { value: "middle", label: "在飞机、雾和云之前，在鸟、雨和雪之后" },
-    { value: "base", label: "在天气之前，在其他容器之后" },
-    { value: "front", label: "在最前面" }]);
+    { value: "sky", label: "Behind the sun, the moon, the stars and the weather" },
+    { value: "back", label: "Behind clouds, mist, rain, snow, birds and planes" },
+    { value: "middle", label: "In front of planes, mist and clouds, behind birds, rain and snow" },
+    { value: "base", label: "In front of the weather, behind other containers" },
+    { value: "front", label: "In front of everything" }]);
 const OPT = Object.freeze({
     visual_mode: [
-        { value: "images", label: "自定义图片" },
-        { value: "default", label: "默认" }, { value: "card", label: "Home Assistant 卡片" },
-        { value: "color", label: "自定义颜色" }, { value: "none", label: "无背景" }],
-    weather_image_type: [{ value: "", label: "自动（默认）" }, ...["webp", "png", "jpg", "jpeg", "gif", "svg", "mp4"].map(value => ({ value, label: value.toUpperCase() }))],
+        { value: "images", label: "Custom images" },
+        { value: "default", label: "Default" }, { value: "card", label: "Home Assistant card" },
+        { value: "color", label: "Custom color" }, { value: "none", label: "No background" }],
+    weather_image_type: [{ value: "", label: "Automatic (default)" }, ...["webp", "png", "jpg", "jpeg", "gif", "svg", "mp4"].map(value => ({ value, label: value.toUpperCase() }))],
     color_mode: [
-        { value: "sun",   label: "跟随太阳" }, { value: "theme", label: "跟随主题" },
-        { value: "dark",  label: "始终深色" }, { value: "light", label: "始终浅色" }], button_overflow: [
-        { value: "ellipsis", label: "省略号（…）" }, { value: "marquee", label: "滚动文字" }, { value: "clip", label: "裁剪" }, { value: "wrap", label: "换行" }], button_container_layout: [
-        { value: "wrap",              label: "流式" }, { value: "grid",              label: "网格" },
-        { value: "horizontal-scroll", label: "横向滚动" }, { value: "vertical-scroll",   label: "纵向滚动" }], button_container_flow: [
-        { value: "flow",  label: "自动" }, { value: "fixed", label: "固定" }], button_container_align: [
-        { value: "start",  label: "靠左" }, { value: "center", label: "居中" }, { value: "end",    label: "靠右" }, { value: "spread", label: "分散" }],
+        { value: "sun",   label: "Follow the sun" }, { value: "theme", label: "Follow my theme" },
+        { value: "dark",  label: "Always dark" }, { value: "light", label: "Always light" }], button_overflow: [
+        { value: "ellipsis", label: "Ellipsis (…)" }, { value: "marquee", label: "Scrolling text" }, { value: "clip", label: "Clip" }, { value: "wrap", label: "Wrap" }], button_container_layout: [
+        { value: "wrap",              label: "Flex" }, { value: "grid",              label: "Grid" },
+        { value: "horizontal-scroll", label: "Scroll X" }, { value: "vertical-scroll",   label: "Scroll Y" }], button_container_flow: [
+        { value: "flow",  label: "Flow" }, { value: "fixed", label: "Fixed" }], button_container_align: [
+        { value: "start",  label: "Left|start" }, { value: "center", label: "Center" }, { value: "end",    label: "Right|end" }, { value: "spread", label: "Spread" }],
     justify_content: [
-        { value: "", label: "靠左（默认）" }, { value: "center", label: "居中" }, { value: "end", label: "靠右" },
-        { value: "between", label: "两端对齐" }, { value: "around", label: "周围等距" }, { value: "evenly", label: "均匀分布" }],
+        { value: "", label: "Left (default)|start" }, { value: "center", label: "Center" }, { value: "end", label: "Right|end" },
+        { value: "between", label: "Space between" }, { value: "around", label: "Space around" }, { value: "evenly", label: "Space evenly" }],
     justify_content_column: [
-        { value: "", label: "靠上（默认）" }, { value: "center", label: "居中" }, { value: "end", label: "靠下" },
-        { value: "between", label: "两端对齐" }, { value: "around", label: "周围等距" }, { value: "evenly", label: "均匀分布" }],
+        { value: "", label: "Top (default)" }, { value: "center", label: "Center" }, { value: "end", label: "Bottom" },
+        { value: "between", label: "Space between" }, { value: "around", label: "Space around" }, { value: "evenly", label: "Space evenly" }],
     align_items_row: [
-        { value: "", label: "撑满宽度（默认）" }, { value: "start", label: "靠左" },
-        { value: "center", label: "居中" }, { value: "end", label: "靠右" }],
+        { value: "", label: "Full width (default)" }, { value: "start", label: "Left|start" },
+        { value: "center", label: "Center" }, { value: "end", label: "Right|end" }],
     align_items: [
-        { value: "", label: "居中（默认）" }, { value: "start", label: "靠上" }, { value: "end", label: "靠下" },
-        { value: "stretch", label: "拉伸" }, { value: "baseline", label: "基线" }],
+        { value: "", label: "Center (default)" }, { value: "start", label: "Top" }, { value: "end", label: "Bottom" },
+        { value: "stretch", label: "Stretch" }, { value: "baseline", label: "Baseline" }],
     content_align: [
-        { value: "", label: "靠上（默认）" }, { value: "end", label: "靠下" },
-        { value: "center", label: "居中" }, { value: "between", label: "两端对齐" },
-        { value: "around", label: "周围等距" }, { value: "evenly", label: "均匀分布" }],
+        { value: "", label: "Top (default)" }, { value: "end", label: "Bottom" },
+        { value: "center", label: "Center" }, { value: "between", label: "Space between" },
+        { value: "around", label: "Space around" }, { value: "evenly", label: "Space evenly" }],
     content_direction: [
-        { value: "column", label: "纵向（堆叠）" }, { value: "row", label: "横向（并排）" }]});
+        { value: "column", label: "Column (stacked)" }, { value: "row", label: "Row (side by side)" }]});
 const FC_ATTRIBUTES = Object.freeze([
-    { value: "condition",                  label: "天气" }, { value: "temperature",                label: "最高气温" },
-    { value: "templow",                    label: "最低气温" }, { value: "precipitation_probability",  label: "降水概率" },
-    { value: "precipitation",              label: "降水量" }, { value: "humidity",                   label: "湿度" },
-    { value: "wind_speed",                 label: "风速" }, { value: "wind_bearing",               label: "风向" },
-    { value: "pressure",                   label: "气压" }, { value: "cloud_coverage",             label: "云量" }, { value: "uv_index",                   label: "紫外线指数" }]);
-const FC_TEXT_ATTRIBUTES = Object.freeze([{ value: "datetime", label: "时间标签" }, ...FC_ATTRIBUTES]);
+    { value: "condition",                  label: "Condition" }, { value: "temperature",                label: "Temperature (high)" },
+    { value: "templow",                    label: "Temperature (low)" }, { value: "precipitation_probability",  label: "Rain probability" },
+    { value: "precipitation",              label: "Precipitation" }, { value: "humidity",                   label: "Humidity" },
+    { value: "wind_speed",                 label: "Wind speed" }, { value: "wind_bearing",               label: "Wind bearing" },
+    { value: "pressure",                   label: "Pressure" }, { value: "cloud_coverage",             label: "Cloud coverage" }, { value: "uv_index",                   label: "UV index" }]);
+const FC_TEXT_ATTRIBUTES = Object.freeze([{ value: "datetime", label: "Time label" }, ...FC_ATTRIBUTES]);
 class WeatherCardEditor extends LitElement {
     static get properties() {
         return {
@@ -115,6 +116,14 @@ class WeatherCardEditor extends LitElement {
         if (!this._isEditing()) this.requestUpdate();
     }
     get hass() { return this._hass; }
+    _t(key, vars) { return localize(this._hass, key, vars); }
+    _options(list) { return list.map((o) => ({ ...o, label: this._t(o.label) })); }
+    _attrName(entityId, attribute, forecast) {
+        const fc = forecast && FC_TEXT_ATTRIBUTES.find((o) => o.value === attribute);
+        if (fc) return this._t(fc.label);
+        const st = this._hass && this._hass.states[entityId];
+        return (st && this._hass.formatEntityAttributeName(st, attribute)) || attribute;
+    }
     static get styles() {
         return css`
             :host {
@@ -159,9 +168,9 @@ class WeatherCardEditor extends LitElement {
                 display: flex; flex-direction: column; gap: var(--origami-e-s2);}
             .preset-card {
                 display: flex; align-items: center; gap: var(--origami-e-s3); width: 100%; box-sizing: border-box;
-                padding: var(--origami-e-s3) var(--origami-e-s4) var(--origami-e-s3) var(--origami-e-s3); border: 1px solid transparent;
+                padding-block: var(--origami-e-s3); padding-inline: var(--origami-e-s3) var(--origami-e-s4); border: 1px solid transparent;
                 background: rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.07); border-radius: var(--origami-e-r-box);
-                cursor: pointer; text-align: left; font: inherit; transition: border-color var(--origami-e-t), background var(--origami-e-t);
+                cursor: pointer; text-align: start; font: inherit; transition: border-color var(--origami-e-t), background var(--origami-e-t);
                 &:hover { border-color: var(--primary-color); background: rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.1); }
                 & .preset-icon {
                     flex: none; display: grid; place-items: center; width: 40px; height: 40px;
@@ -196,7 +205,7 @@ class WeatherCardEditor extends LitElement {
             .composite-grid-4 {
                 display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--origami-e-s2);
                 & label { display: flex; flex-direction: column; gap: var(--origami-e-s1); }
-                & > label > span { margin-bottom: 0; padding-left: 2px; }
+                & > label > span { margin-bottom: 0; padding-inline-start: 2px; }
                 & input { flex: none; min-width: 0; width: 100%; }}
             /* Segmented controls */
             .segmented {
@@ -337,7 +346,7 @@ class WeatherCardEditor extends LitElement {
                 &:hover { background: rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.16); }}
             /* Button type picker */
             .button-type-picker { display: grid; grid-template-columns: 1fr 1fr; gap: var(--origami-e-s2); margin: 0 0 var(--origami-e-s3) 0; }
-            .button-type-btn { display: flex; align-items: center; gap: var(--origami-e-s2); padding: var(--origami-e-s2) var(--origami-e-s3); border: 1.5px solid rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.12); border-radius: var(--origami-e-r-box); background: transparent; color: var(--primary-text-color); text-align: left; cursor: pointer; transition: border-color var(--origami-e-t), background var(--origami-e-t); &:hover { border-color: var(--primary-color); background: rgba(var(--rgb-primary-color, 0, 120, 212), 0.05); } &.active { border-color: var(--primary-color); background: rgba(var(--rgb-primary-color, 0, 120, 212), 0.08); } & .button-type-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color); flex-shrink: 0; } & .button-type-icon.active-icon { color: var(--primary-color); } & .button-type-text { display: flex; flex-direction: column; gap: 1px; } & .button-type-name { font-size: var(--origami-e-f-label); font-weight: 500; line-height: 1.2; } & .button-type-desc { font-size: var(--origami-e-f-meta); color: var(--secondary-text-color); line-height: 1.2; } }
+            .button-type-btn { display: flex; align-items: center; gap: var(--origami-e-s2); padding: var(--origami-e-s2) var(--origami-e-s3); border: 1.5px solid rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.12); border-radius: var(--origami-e-r-box); background: transparent; color: var(--primary-text-color); text-align: start; cursor: pointer; transition: border-color var(--origami-e-t), background var(--origami-e-t); &:hover { border-color: var(--primary-color); background: rgba(var(--rgb-primary-color, 0, 120, 212), 0.05); } &.active { border-color: var(--primary-color); background: rgba(var(--rgb-primary-color, 0, 120, 212), 0.08); } & .button-type-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color); flex-shrink: 0; } & .button-type-icon.active-icon { color: var(--primary-color); } & .button-type-text { display: flex; flex-direction: column; gap: 1px; } & .button-type-name { font-size: var(--origami-e-f-label); font-weight: 500; line-height: 1.2; } & .button-type-desc { font-size: var(--origami-e-f-meta); color: var(--secondary-text-color); line-height: 1.2; } }
             /* CSS value fields */
             .css-field-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: var(--origami-e-s2); margin-top: var(--origami-e-s2); }
             .css-field-row.cols-2 { grid-template-columns: 1fr 1fr; }
@@ -374,7 +383,7 @@ class WeatherCardEditor extends LitElement {
             .composite-grid-4 > label > span {
                 font-size: var(--origami-e-f-label); font-weight: 500; text-transform: none; letter-spacing: normal;
                 color: var(--primary-text-color); line-height: 1.3;
-                margin: 0 0 var(--origami-e-s1) 0; padding-left: 2px;}
+                margin: 0 0 var(--origami-e-s1) 0; padding-inline-start: 2px;}
             .field-group {
                 background: rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.05);
                 border-radius: var(--origami-e-r-box); padding: var(--origami-e-s3);
@@ -395,7 +404,7 @@ class WeatherCardEditor extends LitElement {
             .button-color-opacity-row { display: flex; align-items: center; gap: var(--origami-e-s2); margin-top: var(--origami-e-s2); }
             .button-color-opacity-label { white-space: nowrap; margin-bottom: 0; }
             .button-color-opacity { flex: 1; height: 4px; accent-color: var(--primary-color); cursor: pointer; }
-            .button-color-opacity-val { font-size: 11px; color: var(--secondary-text-color); width: 32px; text-align: right; flex-shrink: 0; }
+            .button-color-opacity-val { font-size: 11px; color: var(--secondary-text-color); width: 32px; text-align: end; flex-shrink: 0; }
             /* Sliders */
             .wbk-slider {
                 display: flex; flex-direction: column; gap: var(--origami-e-s1); padding: var(--origami-e-s3);
@@ -404,14 +413,14 @@ class WeatherCardEditor extends LitElement {
             .wbk-slider-head { display: flex; align-items: center; justify-content: space-between; gap: var(--origami-e-s2); margin-bottom: var(--origami-e-s1); }
             .wbk-slider-label { flex: 1; margin-bottom: 0; }
             .wbk-slider-num {
-                width: 48px; flex-shrink: 0; text-align: right; border: none; background: none;
+                width: 48px; flex-shrink: 0; text-align: end; border: none; background: none;
                 color: var(--primary-color); font-size: var(--origami-e-f-label); font-weight: 600;
                 font-family: inherit; padding: 0; outline: none; -moz-appearance: textfield;
                 &::-webkit-inner-spin-button, &::-webkit-outer-spin-button { -webkit-appearance: none; }}
             .wbk-slider-range {
                 width: 100%; height: 4px; accent-color: var(--primary-color); cursor: pointer;
                 appearance: none; -webkit-appearance: none; display: block;
-                background: linear-gradient(to right, var(--primary-color) 0%, var(--primary-color) var(--origami-slider-pct, 50%), rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.18) var(--origami-slider-pct, 50%));
+                background: linear-gradient(calc(90deg * var(--scale-direction, 1)), var(--primary-color) 0%, var(--primary-color) var(--origami-slider-pct, 50%), rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.18) var(--origami-slider-pct, 50%));
                 border-radius: 2px; border: none; outline: none;
                 &::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--primary-color); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
                 &::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--primary-color); cursor: pointer; border: none; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }}
@@ -421,9 +430,9 @@ class WeatherCardEditor extends LitElement {
             .free-pos-layout { display: grid; grid-template-columns: auto 1fr; gap: var(--origami-e-s3); align-items: start; }
             .offset-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--origami-e-s2); }
             .offset-field { display: flex; flex-direction: column; gap: var(--origami-e-s1); & .offset-field-label { margin-bottom: 0; } & input { width: 100%; box-sizing: border-box; height: 36px; padding: 0 10px; border: 1px solid rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.18); background: var(--mdc-text-field-fill-color, rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.06)); color: var(--primary-text-color); border-radius: var(--origami-e-r-ctrl); font-size: var(--origami-e-f-body); font-family: inherit; &:focus { outline: none; border-color: var(--primary-color); } &::placeholder { color: var(--secondary-text-color); opacity: 0.7; } } }
-            .anchor-grid { display: grid; grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(3, 30px); gap: 4px; }
+            .anchor-grid { direction: ltr; display: grid; grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(3, 30px); gap: 4px; }
             .anchor-cell { width: 30px; height: 30px; border: 1.5px solid rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.15); border-radius: var(--origami-e-r-ctrl); background: transparent; cursor: pointer; transition: border-color var(--origami-e-t), background var(--origami-e-t); &:hover:not(.active) { border-color: var(--primary-color); background: rgba(var(--rgb-primary-color, 0, 120, 212), 0.07); } &.active { border-color: var(--primary-color); background: var(--primary-color); } }
-            .clearable-field { position: relative; & ha-form { padding-right: 0; } & .clear-btn { position: absolute; top: 8px; right: 4px; width: 24px; height: 24px; padding: 0; margin: 0; border: none; background: transparent; color: var(--secondary-text-color); cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 50%; opacity: 0.6; transition: opacity var(--origami-e-t), color var(--origami-e-t); z-index: 1; &:hover { opacity: 1; color: var(--error-color); } & ha-icon { --mdc-icon-size: 16px; } } }
+            .clearable-field { position: relative; & ha-form { padding-inline-end: 0; } & .clear-btn { position: absolute; top: 8px; inset-inline-end: 4px; width: 24px; height: 24px; padding: 0; margin: 0; border: none; background: transparent; color: var(--secondary-text-color); cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 50%; opacity: 0.6; transition: opacity var(--origami-e-t), color var(--origami-e-t); z-index: 1; &:hover { opacity: 1; color: var(--error-color); } & ha-icon { --mdc-icon-size: 16px; } } }
             /* Ring threshold rows */
             .ring-threshold-row {
                 display: flex; align-items: center; gap: var(--origami-e-s2); padding: var(--origami-e-s2) 0;
@@ -434,7 +443,7 @@ class WeatherCardEditor extends LitElement {
                 background: rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.07); color: var(--primary-text-color);
                 border-radius: var(--origami-e-r-ctrl); font-size: var(--origami-e-f-body); font-family: inherit;
                 &:focus { outline: none; border-color: var(--primary-color); } }
-            .ring-threshold-row .threshold-label { white-space: nowrap; margin-bottom: 0; padding-left: 0; }
+            .ring-threshold-row .threshold-label { white-space: nowrap; margin-bottom: 0; padding-inline-start: 0; }
             .ring-threshold-del {
                 width: 22px; height: 22px; border: 0; border-radius: 50%; padding: 0;
                 background: transparent; color: var(--secondary-text-color); cursor: pointer;
@@ -473,19 +482,22 @@ class WeatherCardEditor extends LitElement {
             .vcb-section-head ha-icon { --mdc-icon-size: 16px; color: var(--secondary-text-color); }
             .vcb-section-head ha-icon.chevron { transition: transform 0.12s; }
             .vcb-section-head.open ha-icon.chevron { transform: rotate(90deg); }
-            .vcb-section-title { flex: 1; margin-bottom: 0; padding-left: 0; }
+            .vcb-section-title { flex: 1; margin-bottom: 0; padding-inline-start: 0; }
             .vcb-section-body { padding: var(--origami-e-s2) 0 var(--origami-e-s3); }
             .vcb-section-body > * + * { margin-top: 6px; }
-            .vcb-reorder { display: flex; gap: 2px; margin-left: auto; }
+            .vcb-reorder { display: flex; gap: 2px; margin-inline-start: auto; }
             .vcb-reorder button { width: 22px; height: 20px; border: 1px solid rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.10); border-radius: 4px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--secondary-text-color); padding: 0; transition: background 0.12s, color 0.12s; }
             .vcb-reorder button:hover { background: rgba(var(--rgb-primary-color, 0, 120, 212), 0.12); color: var(--primary-color); }
             .vcb-reorder button:disabled { opacity: 0.15; cursor: default; pointer-events: none; }
             .vcb-reorder button ha-icon { --mdc-icon-size: 13px; }
             .vcb-section.dimmed > .vcb-section-head { opacity: 0.45; }
             .vcb-section.dimmed > .vcb-section-head:hover { opacity: 0.7; }
-            .vcb-nested-group { margin-left: 12px; padding-left: 10px; border-left: 2px solid rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.06); }
+            .vcb-nested-group { margin-inline-start: 12px; padding-inline-start: 10px; border-inline-start: 2px solid rgba(var(--rgb-primary-text-color, 0, 0, 0), 0.06); }
             .vcb-add-el { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--origami-e-s2); margin-top: var(--origami-e-s2); }
             .vcb-add-el .add-card-btn { margin-top: 0; }
+            /* Right-to-left languages */
+            .chevron { scale: var(--scale-direction, 1) 1; }
+            input[type="text"], input[type="text"]::placeholder, .row-title-main, .row-title-meta { unicode-bidi: plaintext; }
         `;}
     setConfig(config) {
         const migrated = this.migrate ? this.migrate(config || {}) : (config || {}), c = { ...migrated };
@@ -559,14 +571,14 @@ class WeatherCardEditor extends LitElement {
         const hasVis = Array.isArray(container.visibility) && container.visibility.length > 0;
         if (container.custom_cards) {
             const cards = Array.isArray(container.custom_cards) ? container.custom_cards : [];
-            return `${cards.length} card${cards.length !== 1 ? 's' : ''}${hasVis ? " · conditional" : ""}`;
+            return `${this._t(cards.length !== 1 ? "{n} cards" : "{n} card", { n: cards.length })}${hasVis ? ` · ${this._t("conditional")}` : ""}`;
         }
         const count = Array.isArray(container.buttons) ? container.buttons.length : 0;
-        return `${count} button${count !== 1 ? 's' : ''}${hasVis ? " · conditional" : ""}`;
+        return `${this._t(count !== 1 ? "{n} buttons" : "{n} button", { n: count })}${hasVis ? ` · ${this._t("conditional")}` : ""}`;
     }
     _computeLabel = (schema) => {
         if (!schema || !schema.name) return "";
-        if (schema.name in LABELS) return LABELS[schema.name];
+        if (schema.name in LABELS) return this._t(LABELS[schema.name]);
         return schema.name;};
     _valueChanged(ev) {
         ev.stopPropagation(); if (!this._config) return;
@@ -627,28 +639,28 @@ class WeatherCardEditor extends LitElement {
                 .hass=${this.hass}
                 .selector=${selector}
                 .value=${value}
-                .label=${o.label != null ? o.label : (LABELS[name] || "")}
+                .label=${this._t(o.label != null ? o.label : (LABELS[name] || ""))}
                 @value-changed=${(e) => { e.stopPropagation(); this._updateField(name, (e.detail && e.detail.value) || ""); }}
             ></ha-selector>`;}
     _renderClearableText(name) {
         const val = (this._formData || {})[name];
         return html`<div class="clearable-field">
             ${this._renderForm([{ name, selector: { text: {} } }])}
-            ${val ? html`<button type="button" class="clear-btn" title="清除" @click=${() => this._updateField(name, "")}><ha-icon icon="mdi:close"></ha-icon></button>` : ""}
+            ${val ? html`<button type="button" class="clear-btn" title=${this._t("Clear")} @click=${() => this._updateField(name, "")}><ha-icon icon="mdi:close"></ha-icon></button>` : ""}
         </div>`;}
     _renderDisclosure(label, content) {
-        const isAdvanced = label === "高级选项";
+        const isAdvanced = label === "Advanced options";
         return html`<details class="disclosure" @toggle=${this._onDisclosureToggle}>
                 <summary>
                     <ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon>
                     ${isAdvanced ? html`<ha-icon icon="mdi:cog-outline"></ha-icon>` : ""}
-                    <span>${label}</span></summary>
+                    <span>${this._t(label)}</span></summary>
                 <div class="disclosure-body">${content}</div></details>`;}
     _renderSubDisclosure(label, content) {
         return html`<details class="sub-disclosure" @toggle=${this._onSubDisclosureToggle}>
                 <summary>
                     <ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon>
-                    <span>${label}</span></summary>
+                    <span>${this._t(label)}</span></summary>
                 <div class="disclosure-body">${content}</div></details>`;}
     _onSubDisclosureToggle(e) {
         const el = e.currentTarget; if (!el.open) return; const parent = el.parentElement;
@@ -670,7 +682,7 @@ class WeatherCardEditor extends LitElement {
     _applyPreset(preset) {
         const current = this._config || {};
         const entity = current.weather_entity || "";
-        const next = instantiatePreset(preset, entity);
+        const next = instantiatePreset(preset, entity, this.hass);
         if (entity) next.weather_entity = entity;
         for (const key of ["type", "name", "sun_entity", "icon_path"]) {
             if (current[key] != null && current[key] !== "") next[key] = current[key];
@@ -681,32 +693,36 @@ class WeatherCardEditor extends LitElement {
         this._expandedCard = null;}
     _imagesHint(c) {
         const path = `${c.weather_image_path || ""} ${c.weather_image_path_dark || ""}`;
-        const text = /hazymorning\/origami@/.test(path) ? "These pictures are loaded from the internet. Picking the Diorama layout switches to the copies that come with the card."
-            : /(^|\s)diorama\//.test(path) ? "These pictures come with the card and work without internet."
-            : html`Put the pictures in a folder in <code>/config/www</code> and enter it here as <code>/local/…/</code>. <a href="https://github.com/hazymorning/origami_weather#pictures" target="_blank" rel="noreferrer">More</a>`;
+        const text = /hazymorning\/origami@/.test(path) ? this._t("These pictures are loaded from the internet. Picking the Diorama layout switches to the copies that come with the card.")
+            : /(^|\s)diorama\//.test(path) ? this._t("These pictures come with the card and work without internet.")
+            : localizeTemplate(this.hass, "Put the pictures in a folder in {folder} and enter it here as {path}. {more}", {
+                folder: html`<code dir="ltr">/config/www</code>`, path: html`<code dir="ltr">/local/…/</code>`,
+                more: html`<a href="https://github.com/hazymorning/origami_weather#pictures" target="_blank" rel="noreferrer">${this._t("More")}</a>` });
         return html`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${text}</span></div>`;
     }
     _renderLayoutsPanel() {
         return html`<div class="settings-group">
-            <div class="button-nudge info"><ha-icon icon="mdi:alert-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span><b>Careful:</b> Picking a layout replaces all current settings.</span></div>
+            <div class="button-nudge info"><ha-icon icon="mdi:alert-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${localizeTemplate(this.hass, "{careful} Picking a layout replaces all current settings.", { careful: html`<b>${this._t("Careful:")}</b>` })}</span></div>
             <div class="preset-grid">
                 ${LAYOUT_PRESETS.map((preset) => html`
                     <button type="button" class="preset-card" @click=${() => this._applyPreset(preset)}>
                         <span class="preset-icon"><ha-icon icon=${preset.icon}></ha-icon></span>
-                        <span class="preset-text"><span class="preset-name">${preset.name}</span><span class="preset-desc">${preset.description}</span></span>
+                        <span class="preset-text"><span class="preset-name">${this._t(preset.name)}</span><span class="preset-desc">${this._t(preset.description)}</span></span>
                     </button>`)}
             </div>
-            <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span><b>Tip:</b> All layouts use the same containers, buttons and elements, so parts can be copied from one layout to another in the code editor. Containers and buttons can also show up only when needed, with visibility conditions or with a <a href="https://github.com/hazymorning/origami_weather/blob/main/REFERENCE.md#buttons" target="_blank" rel="noreferrer">card switch</a> that a tap turns on, like the next days in Sky.</span></div></div>`;}
+            <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${localizeTemplate(this.hass, "{tip} All layouts use the same containers, buttons and elements, so parts can be copied from one layout to another in the code editor. Containers and buttons can also show up only when needed, with visibility conditions or with a {link} that a tap turns on, like the next days in Sky.", {
+                tip: html`<b>${this._t("Tip:")}</b>`,
+                link: html`<a href="https://github.com/hazymorning/origami_weather/blob/main/REFERENCE.md#buttons" target="_blank" rel="noreferrer">${this._t("card switch")}</a>` })}</span></div></div>`;}
     _renderSwitchTap(action, set) {
         const name = action && action.action === "toggle" && String(action.entity || "").startsWith("origami.") ? action.entity.slice(8) : "", value = name && action.state ? String(action.state) : "";
         const toggle = (n, v) => ({ action: "toggle", entity: `origami.${n}`, ...(v ? { state: v } : {}) });
-        return html`<div class="compact-fields"><div class="compact-field"><span class="compact-field-label">Switch</span>
-                <input type="text" placeholder="none" .value=${name}
+        return html`<div class="compact-fields"><div class="compact-field"><span class="compact-field-label">${this._t("Switch")}</span>
+                <input type="text" placeholder=${this._t("none")} .value=${name}
                     @change=${(e) => { const v = e.target.value.trim(); if (v || name) set(v ? toggle(v, value) : null); }}></div>
-            ${name ? html`<div class="compact-field"><span class="compact-field-label">Value</span>
+            ${name ? html`<div class="compact-field"><span class="compact-field-label">${this._t("Value")}</span>
                 <input type="text" placeholder="on" .value=${value}
                     @change=${(e) => set(toggle(name, e.target.value.trim()))}></div>` : ""}</div>
-            ${name ? html`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${!value ? "A tap turns this switch on or off." : value === "off" ? "A tap turns this switch off." : `A tap sets this switch to ${value}, or to off when it is already ${value}.`} Containers and buttons with a Switch condition for ${name} show or hide with it.</span></div>` : ""}`;}
+            ${name ? html`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${!value ? this._t("A tap turns this switch on or off.") : value === "off" ? this._t("A tap turns this switch off.") : this._t("A tap sets this switch to {value}, or to off when it is already {value}.", { value })} ${this._t("Containers and buttons with a Switch condition for {name} show or hide with it.", { name })}</span></div>` : ""}`;}
     _renderSunMoonPanel() {
         const c = this._formData || {};
         const sunEnabled = c.sun_enabled !== false, moonEnabled = c.moon_enabled !== false;
@@ -714,10 +730,10 @@ class WeatherCardEditor extends LitElement {
         const yRaw = c.sun_moon_y;
         const yFixed = yRaw != null && yRaw !== "", yCss = yFixed && isNaN(yRaw), yPath = yCss && /^\S+\s+\S+$/.test(String(yRaw).trim());
         return html`<div class="settings-group">
-            <div class="toggle-group"><label class="toggle-row"><span>Show Sun</span>
+            <div class="toggle-group"><label class="toggle-row"><span>${this._t("Show Sun")}</span>
                 <ha-switch .checked=${sunEnabled}
                     @change=${(e) => this._updateField("sun_enabled", e.target.checked ? "" : false)}></ha-switch></label>
-                <label class="toggle-row"><span>Show Moon</span>
+                <label class="toggle-row"><span>${this._t("Show Moon")}</span>
                 <ha-switch .checked=${moonEnabled}
                     @change=${(e) => this._updateField("moon_enabled", e.target.checked ? "" : false)}></ha-switch></label></div>
             ${sunEnabled || moonEnabled ? html`
@@ -725,38 +741,38 @@ class WeatherCardEditor extends LitElement {
                 ${sunEnabled ? this._renderSlider("sun_size", LABELS.sun_size, 20, 200, 2) : ""}
                 ${moonEnabled ? this._renderSlider("moon_size", LABELS.moon_size, 20, 200, 2) : ""}
                 <div class="compact-field">
-                    <span class="compact-field-label">${LABELS.sun_moon_x}</span>
+                    <span class="compact-field-label">${this._t(LABELS.sun_moon_x)}</span>
                     <div class="segmented segmented-compact">
-                        <button type="button" class=${xDynamic ? "active" : ""} @click=${() => this._updateField("sun_moon_x", "dynamic")}>Dynamic</button>
-                        <button type="button" class=${!xDynamic ? "active" : ""} @click=${() => this._updateField("sun_moon_x", 50)}>Fixed</button>
+                        <button type="button" class=${xDynamic ? "active" : ""} @click=${() => this._updateField("sun_moon_x", "dynamic")}>${this._t("Dynamic")}</button>
+                        <button type="button" class=${!xDynamic ? "active" : ""} @click=${() => this._updateField("sun_moon_x", 50)}>${this._t("Fixed")}</button>
                     </div></div>
                 ${xDynamic ? "" : xCss ? html`<div class="compact-field"><input type="text" .value=${String(c.sun_moon_x)}
                     @change=${(e) => this._updateField("sun_moon_x", e.target.value.trim() || 50)}></div>` : this._renderSlider("sun_moon_x", "", 0, 100, 1)}
                 <div class="compact-field">
-                    <span class="compact-field-label">${LABELS.sun_moon_y}</span>
+                    <span class="compact-field-label">${this._t(LABELS.sun_moon_y)}</span>
                     <div class="segmented segmented-compact">
-                        <button type="button" class=${!yFixed || yPath ? "active" : ""} @click=${() => this._updateField("sun_moon_y", "")}>Dynamic</button>
-                        <button type="button" class=${yFixed && !yPath ? "active" : ""} @click=${() => this._updateField("sun_moon_y", 50)}>Fixed</button>
+                        <button type="button" class=${!yFixed || yPath ? "active" : ""} @click=${() => this._updateField("sun_moon_y", "")}>${this._t("Dynamic")}</button>
+                        <button type="button" class=${yFixed && !yPath ? "active" : ""} @click=${() => this._updateField("sun_moon_y", 50)}>${this._t("Fixed")}</button>
                     </div></div>
                 ${!yFixed ? "" : yCss ? html`<div class="compact-field"><input type="text" .value=${String(yRaw)}
                     @change=${(e) => this._updateField("sun_moon_y", e.target.value.trim() || 50)}></div>` : this._renderSlider("sun_moon_y", "", 0, 100, 1)}` : ""}</div>`;}
     _renderCardStyleSegmented() {
         return html`<div class="compact-fields">
                     ${this._renderCardHeightControl()}
-                    ${this._renderCompactField("card_padding", "例如 16px")}</div>`;}
+                    ${this._renderCompactField("card_padding", "e.g. 16px")}</div>`;}
     _renderCardHeightControl() {
         const raw = this._formData.card_height;
         const rawStr = String(raw == null ? "" : raw).toLowerCase().trim();
         const mode = ["content", "auto", "square"].includes(rawStr) ? rawStr : "fixed";
         const fixedVal = mode === "fixed" ? String(raw == null ? "" : raw) : "";
         const setMode = (m) => this._updateField("card_height", m === "fixed" ? fixedVal || "220" : m);
-        const modes = [{ v: "content", l: "随内容" }, { v: "auto", l: "填满" }, { v: "fixed", l: "固定" }, { v: "square", l: "正方形" }];
+        const modes = [{ v: "content", l: "Content|height" }, { v: "auto", l: "Fill" }, { v: "fixed", l: "Fixed" }, { v: "square", l: "Square" }];
         return html`<div class="compact-field">
-                <span class="compact-field-label">${LABELS.card_height}</span>
+                <span class="compact-field-label">${this._t(LABELS.card_height)}</span>
                 <div class="segmented segmented-compact">
                     ${modes.map(o => html`<button type="button" class=${mode === o.v ? "active" : ""}
-                        @click=${() => setMode(o.v)}>${o.l}</button>`)}</div>
-                ${mode === "fixed" ? html`<input class="card-height-value" type="text" placeholder="例如 220"
+                        @click=${() => setMode(o.v)}>${this._t(o.l)}</button>`)}</div>
+                ${mode === "fixed" ? html`<input class="card-height-value" type="text" placeholder=${this._t("e.g. 220")}
                         .value=${fixedVal}
                         @change=${(e) => this._updateField("card_height", e.target.value || "220")}
                     >` : ""}</div>`;}
@@ -774,10 +790,10 @@ class WeatherCardEditor extends LitElement {
         const parts = this._parseOffset(this._formData.card_offset); parts[index] = parseInt(rawValue, 10) || 0;
         this._updateField("card_offset", this._serializeOffset(parts));}
     _renderOffsetPicker() {
-        const parts = this._parseOffset(this._formData.card_offset), edges = ["靠上", "靠右", "靠下", "靠左"];
-        return html`<div class="settings-group-label">${LABELS.card_offset}</div>
+        const parts = this._parseOffset(this._formData.card_offset), edges = ["Top", "Right", "Bottom", "Left"];
+        return html`<div class="settings-group-label">${this._t(LABELS.card_offset)}</div>
                 <div class="composite-grid-4">
-                    ${edges.map( (label, i) => html`<label> <span>${label}</span> <input
+                    ${edges.map( (label, i) => html`<label> <span>${this._t(label)}</span> <input
                                     type="number"
                                     step="1"
                                     .value=${String(parts[i])}
@@ -790,7 +806,7 @@ class WeatherCardEditor extends LitElement {
         return html`${cards.map((card, idx) => this._renderContainerCardRow(card, idx, cards.length, containerIdx))}
             <button type="button" class="add-card-btn" @click=${() => this._addContainerCard(containerIdx)}>
                 <ha-icon icon="mdi:plus"></ha-icon>
-                <span>Add card</span></button>`;}
+                <span>${this._t("Add card")}</span></button>`;}
     _renderListRow({ idx, total, expanded, title, badge, onToggle, onMoveUp, onMoveDown, onRemove, onDuplicate, body }) {
         return html`<div class="card-row ${expanded ? "expanded" : ""}">
                 <div class="card-row-head" @click=${onToggle}>
@@ -798,26 +814,26 @@ class WeatherCardEditor extends LitElement {
                     ${badge ? badge : ""}
                     <span class="card-row-title">${title}</span>
                     <div class="card-row-actions" @click=${(e) => e.stopPropagation()}>
-                        <button type="button" title="上移" ?disabled=${idx === 0} @click=${onMoveUp}><ha-icon icon="mdi:arrow-up"></ha-icon></button>
-                        <button type="button" title="下移" ?disabled=${idx === total - 1} @click=${onMoveDown}><ha-icon icon="mdi:arrow-down"></ha-icon></button>
-                        ${onDuplicate ? html`<button type="button" title="复制" @click=${onDuplicate}><ha-icon icon="mdi:content-copy"></ha-icon></button>` : ""}
-                        <button type="button" title="删除" @click=${onRemove}><ha-icon icon="mdi:delete-outline"></ha-icon></button></div></div>
+                        <button type="button" title=${this._t("Move up")} ?disabled=${idx === 0} @click=${onMoveUp}><ha-icon icon="mdi:arrow-up"></ha-icon></button>
+                        <button type="button" title=${this._t("Move down")} ?disabled=${idx === total - 1} @click=${onMoveDown}><ha-icon icon="mdi:arrow-down"></ha-icon></button>
+                        ${onDuplicate ? html`<button type="button" title=${this._t("Duplicate")} @click=${onDuplicate}><ha-icon icon="mdi:content-copy"></ha-icon></button>` : ""}
+                        <button type="button" title=${this._t("Delete")} @click=${onRemove}><ha-icon icon="mdi:delete-outline"></ha-icon></button></div></div>
                 ${expanded ? html`<div class="card-row-body">${body}</div>` : ""}</div>`;}
     _renderContainerCardRow(card, idx, total, containerIdx) {
         const expanded = this._expandedCard === idx;
-        const title = html`<span class="row-title-main">${(card && card.type) ? String(card.type).replace(/^custom:/, "") : "card"}</span>`;
+        const title = html`<span class="row-title-main">${(card && card.type) ? String(card.type).replace(/^custom:/, "") : this._t("card")}</span>`;
         const body = html`<div class="card-size-row">
                 <div class="offset-field">
-                    <span class="offset-field-label">Custom width</span>
+                    <span class="offset-field-label">${this._t("Custom width")}</span>
                     <input type="text"
-                        placeholder="例如 140px 或 60%"
+                        placeholder=${this._t("e.g. 140px or 60%")}
                         .value=${card.custom_width || ""}
                         @change=${(e)=>{const v=e.target.value.trim(); const nc={...card}; if(v) nc.custom_width=v; else delete nc.custom_width; this._updateContainerCardAt(containerIdx,idx,nc);}}
                     ></div>
                 <div class="offset-field">
-                    <span class="offset-field-label">Custom height</span>
+                    <span class="offset-field-label">${this._t("Custom height")}</span>
                     <input type="text"
-                        placeholder="例如 110px"
+                        placeholder=${this._t("e.g. 110px")}
                         .value=${card.custom_height || ""}
                         @change=${(e)=>{const v=e.target.value.trim(); const nc={...card}; if(v) nc.custom_height=v; else delete nc.custom_height; this._updateContainerCardAt(containerIdx,idx,nc);}}
                     ></div></div>
@@ -870,27 +886,28 @@ class WeatherCardEditor extends LitElement {
         const two = (main, meta) => own
             ? html`<span class="row-title-main">${own}</span><span class="row-title-meta">${[main, meta].filter(Boolean).join(" · ")}</span>`
             : html`<span class="row-title-main">${main}</span>${meta ? html`<span class="row-title-meta">${meta}</span>` : ""}`;
-        if (!entity) return two(name || "请选择实体", name ? "未选择实体" : "");
+        if (!entity) return two(name || this._t("Choose an entity"), name ? this._t("no entity") : "");
         const st = this.hass && this.hass.states && this.hass.states[entity], friendly = st && st.attributes && st.attributes.friendly_name;
         const label = friendly || entity;
         if (button.forecast) {
-            const type = button.forecast === "hourly" ? "逐小时" : "每日", offset = parseInt(button.forecast_offset, 10) || 0;
+            const type = this._t(button.forecast === "hourly" ? "Hourly" : "Daily"), offset = parseInt(button.forecast_offset, 10) || 0;
             const offsetLabel = button.forecast === "hourly"
-                ? (offset === 0 ? "next hour" : `+${offset + 1}h`)
-                : (offset === 0 ? "今天" : offset === 1 ? "明天" : `+${offset}d`);
+                ? this._t(offset === 0 ? "next hour" : "+{n}h", { n: offset + 1 })
+                : this._t(offset === 0 ? "today" : offset === 1 ? "tomorrow" : "+{n}d", { n: offset });
             const firstFcAttr = (els.find(e => e && e.type === "text" && !e.entity && e.attribute) || {}).attribute;
-            return two(name || label, `${type} · ${offsetLabel} · ${firstFcAttr || "天气现象"}`);}
-        return two(name || label, name ? (attribute ? `${label} · ${attribute}` : label) : attribute);}
+            return two(name || label, `${type} · ${offsetLabel} · ${this._attrName(entity, firstFcAttr || "condition", true)}`);}
+        const attrName = attribute && this._attrName(entity, attribute);
+        return two(name || label, name ? (attrName ? `${label} · ${attrName}` : label) : attrName);}
     _textTitle(button, txt) {
         const t = txt && typeof txt === "object" ? txt : {};
         if (t.entity) {
             const st = this.hass && this.hass.states && this.hass.states[t.entity];
             const label = (st && st.attributes && st.attributes.friendly_name) || t.entity;
-            return t.attribute ? `${label} [${t.attribute}]` : label;}
+            return t.attribute ? `${label} [${this._attrName(t.entity, t.attribute)}]` : label;}
         if (typeof t.text === "string" && t.text.trim()) return `“${t.text.trim()}”`;
-        if (t.attribute) return button.forecast && t.attribute === "datetime" ? "时间标签" : `[${t.attribute}]`;
-        if (button.forecast) return "预报 [天气现象]";
-        return button.attribute ? `[${button.attribute}]` : "实体数值";}
+        if (t.attribute) return button.forecast && t.attribute === "datetime" ? this._t("Time label") : `[${this._attrName(button.entity, t.attribute, button.forecast)}]`;
+        if (button.forecast) return this._t("Forecast [condition]");
+        return button.attribute ? `[${this._attrName(button.entity, button.attribute)}]` : this._t("Entity value");}
     _cleanButton(button) {
         const out = { ...button };
         if (!out.entity) { delete out.attribute; delete out.forecast; delete out.forecast_offset; }
@@ -988,10 +1005,10 @@ class WeatherCardEditor extends LitElement {
         this._expandedButton = this._expandedButton === idx ? null : idx; this.requestUpdate();}
     _buttonLabel = (schema) => {
         if (!schema || !schema.name) return "";
-        if (schema.name in BUTTON_LABELS) return BUTTON_LABELS[schema.name];
+        if (schema.name in BUTTON_LABELS) return this._t(BUTTON_LABELS[schema.name]);
         return schema.name;};
     _cssTextField(opts) {
-        const { value, label, placeholder, onCommit } = opts;
+        const { value, onCommit } = opts, label = this._t(opts.label), placeholder = this._t(opts.placeholder || "");
         const trim = opts.trim !== false;
         const has = value !== undefined && value !== null && String(value) !== "";
         const inherited = opts.inherit !== undefined && opts.inherit !== null && String(opts.inherit) !== ""
@@ -999,7 +1016,7 @@ class WeatherCardEditor extends LitElement {
         const ph = inherited || placeholder;
         return html`<div class="css-field ${has && inherited ? "overridden" : ""}">
                 <span class="css-field-label">${label}${has && inherited ? html`<button type="button" class="revert-dot"
-                    title="恢复为 ${inherited}" @click=${() => onCommit("")}></button>` : ""}</span>
+                    title=${this._t("Back to {value}", { value: inherited })} @click=${() => onCommit("")}></button>` : ""}</span>
                 <input type="text" placeholder=${ph}
                     .value=${has ? String(value) : ""}
                     @change=${(e) => onCommit(trim ? e.target.value.trim() : e.target.value)}></div>`;}
@@ -1038,17 +1055,17 @@ class WeatherCardEditor extends LitElement {
         const setAt = (ti, patch) => { const arr = [...list]; arr[ti] = { ...arr[ti], ...patch }; commit(arr); };
         const removeAt = (ti) => { const arr = [...list]; arr.splice(ti, 1); commit(arr.length ? arr : undefined); };
         const add = () => commit([...list, { value: "", color: addColor }]);
-        const swatch = (t, ti, key) => html`<input type="color" class="button-color-swatch" title=${key === "color" ? "" : "Dark mode"} .value=${t[key] || t.color || swatchDefault}
+        const swatch = (t, ti, key) => html`<input type="color" class="button-color-swatch" title=${key === "color" ? "" : this._t("Dark mode")} .value=${t[key] || t.color || swatchDefault}
                     @mousedown=${(e) => this._nudgeColorInput(e)}
                     @input=${(e) => setAt(ti, { [key]: e.target.value })}
                     @change=${(e) => setAt(ti, { [key]: e.target.value })}>`;
         return html`
             ${list.map((t, ti) => html`<div class="ring-threshold-row"><span class="threshold-label">≥</span>
-                <input type="text" placeholder="数值" .value=${String(t.value != null ? t.value : "")}
+                <input type="text" placeholder=${this._t("value")} .value=${String(t.value != null ? t.value : "")}
                     @change=${(e) => setAt(ti, { value: e.target.value.trim() })}>
                 ${swatch(t, ti, "color")}${opts.dark ? swatch(t, ti, "color_dark") : ""}
-                <button type="button" class="ring-threshold-del" title="移除" @click=${() => removeAt(ti)}><ha-icon icon="mdi:close" style="--mdc-icon-size:14px"></ha-icon></button></div>`)}
-            <button type="button" class="ring-threshold-add" @click=${add}><ha-icon icon="mdi:plus" style="--mdc-icon-size:14px"></ha-icon> ${addLabel}</button>`;
+                <button type="button" class="ring-threshold-del" title=${this._t("Remove")} @click=${() => removeAt(ti)}><ha-icon icon="mdi:close" style="--mdc-icon-size:14px"></ha-icon></button></div>`)}
+            <button type="button" class="ring-threshold-add" @click=${add}><ha-icon icon="mdi:plus" style="--mdc-icon-size:14px"></ha-icon> ${this._t(addLabel)}</button>`;
     }
     _renderButtonRow(button, idx, total, containerIdx) {
         const expanded = this._expandedButton === idx;
@@ -1120,9 +1137,9 @@ class WeatherCardEditor extends LitElement {
             commitElements([...elements, seed]);
         };
         const elReorder = (ei) => html`<span class="vcb-reorder" @click=${(e) => e.stopPropagation()}>
-            <button type="button" ?disabled=${ei === 0} @click=${() => moveEl(ei, -1)} title="上移"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
-            <button type="button" ?disabled=${ei === elements.length - 1} @click=${() => moveEl(ei, 1)} title="下移"><ha-icon icon="mdi:chevron-down"></ha-icon></button>
-            <button type="button" @click=${() => removeEl(ei)} title="移除"><ha-icon icon="mdi:close"></ha-icon></button></span>`;
+            <button type="button" ?disabled=${ei === 0} @click=${() => moveEl(ei, -1)} title=${this._t("Move up")}><ha-icon icon="mdi:chevron-up"></ha-icon></button>
+            <button type="button" ?disabled=${ei === elements.length - 1} @click=${() => moveEl(ei, 1)} title=${this._t("Move down")}><ha-icon icon="mdi:chevron-down"></ha-icon></button>
+            <button type="button" @click=${() => removeEl(ei)} title=${this._t("Remove")}><ha-icon icon="mdi:close"></ha-icon></button></span>`;
         const iconElContent = (el, ei, spacing) => {
             const isWeatherIcon = (el.icon || "").toString().trim().toLowerCase() === "weather";
             const iconSourceEntity = (el.entity || "").toString().trim() || entityId;
@@ -1137,34 +1154,34 @@ class WeatherCardEditor extends LitElement {
             };
             return html`${isWeatherIcon ? html`<div class="weather-icon-active">
                     <ha-icon icon="mdi:weather-partly-cloudy" style="--mdc-icon-size:20px;color:var(--primary-color)"></ha-icon>
-                    <div class="weather-icon-active-text"><span>Weather icon</span><span class="weather-icon-active-sub">${isFc ? "随预报变化" : "随天气变化"}</span></div>
-                    <button type="button" class="icon-weather-btn" @click=${() => patchEl({}, ["icon"])}>Remove</button></div>`
+                    <div class="weather-icon-active-text"><span>${this._t("Weather icon")}</span><span class="weather-icon-active-sub">${this._t(isFc ? "Matches forecast" : "Matches weather")}</span></div>
+                    <button type="button" class="icon-weather-btn" @click=${() => patchEl({}, ["icon"])}>${this._t("Remove")}</button></div>`
                 : html`<div class="icon-combo">
                     <ha-form style="flex:1;min-width:0" .hass=${this.hass} .data=${{ icon: el.icon || "" }}
                         .schema=${[{ name: "icon", selector: { icon: {} } }]} .computeLabel=${() => ""}
                         @value-changed=${(e) => { e.stopPropagation(); const v = (e.detail && e.detail.value && e.detail.value.icon) || ""; const n = { ...el }; if (v) n.icon = v; else delete n.icon; updateEl(ei, n); }}></ha-form>
-                    <button type="button" class="icon-weather-btn" title="天气图标" @click=${() => patchEl({ icon: "weather" }, ["entity", "attribute"])}><ha-icon icon="mdi:weather-partly-cloudy" style="--mdc-icon-size:18px"></ha-icon></button></div>`}
-                ${!isWeatherIcon ? html`${txtForm(el, ei, "entity", [{ name: "entity", selector: { entity: {} } }], "实体")}
-                    ${iconSourceEntity ? txtForm(el, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: iconSourceEntity } } }], "属性") : ""}` : ""}
+                    <button type="button" class="icon-weather-btn" title=${this._t("Weather icon")} @click=${() => patchEl({ icon: "weather" }, ["entity", "attribute"])}><ha-icon icon="mdi:weather-partly-cloudy" style="--mdc-icon-size:18px"></ha-icon></button></div>`}
+                ${!isWeatherIcon ? html`${txtForm(el, ei, "entity", [{ name: "entity", selector: { entity: {} } }], "Entity")}
+                    ${iconSourceEntity ? txtForm(el, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: iconSourceEntity } } }], "Attribute") : ""}` : ""}
                 <div class="clearable-field">
-                    <ha-form .hass=${this.hass} .data=${{ icon_path: el.icon_path || "" }} .schema=${[{ name: "icon_path", selector: { text: {} } }]} .computeLabel=${() => LABELS.icon_path || "Icon folder"}
+                    <ha-form .hass=${this.hass} .data=${{ icon_path: el.icon_path || "" }} .schema=${[{ name: "icon_path", selector: { text: {} } }]} .computeLabel=${() => this._t(LABELS.icon_path || "Icon folder")}
                         @value-changed=${(e) => { e.stopPropagation(); const v = (e.detail && e.detail.value && e.detail.value.icon_path) || ""; const n = { ...el }; if (v) n.icon_path = v; else delete n.icon_path; updateEl(ei, n); }}></ha-form>
-                    ${el.icon_path ? html`<button type="button" class="clear-btn" title="清除" @click=${() => patchEl({}, ["icon_path"])}><ha-icon icon="mdi:close"></ha-icon></button>` : ""}</div>
-                <div class="vcb-grid">${elCss("icon_size", "大小", "auto")}${elCss("icon_padding", "内边距", "auto")}</div>
+                    ${el.icon_path ? html`<button type="button" class="clear-btn" title=${this._t("Clear")} @click=${() => patchEl({}, ["icon_path"])}><ha-icon icon="mdi:close"></ha-icon></button>` : ""}</div>
+                <div class="vcb-grid">${elCss("icon_size", "Size", "auto")}${elCss("icon_padding", "Padding", "auto")}</div>
                 ${spacing || ""}
-                <div class="toggle-group"><label class="toggle-row"><span>Background</span>
+                <div class="toggle-group"><label class="toggle-row"><span>${this._t("Background")}</span>
                     <ha-switch .checked=${el.icon_background === true}
                         @change=${(e) => { const n = { ...el }; if (e.target.checked) n.icon_background = true; else { if (el.icon_background !== undefined) n.icon_background = false; else delete n.icon_background; } updateEl(ei, n); }}></ha-switch></label></div>
-                ${el.icon_background === true ? this._renderColorPicker("颜色", el.icon_background_color || "", (h, o) => { const n = { ...el }; if (!h) delete n.icon_background_color; else n.icon_background_color = this._serializeColor(h, o); updateEl(ei, n); }) : ""}
-                ${this._renderColorPicker("图标颜色", el.color || "", (h, o) => patchEl({ color: h && this._serializeColor(h, o) }))}
-                <div class="toggle-group"><label class="toggle-row"><span>Color thresholds</span>
+                ${el.icon_background === true ? this._renderColorPicker("Color", el.icon_background_color || "", (h, o) => { const n = { ...el }; if (!h) delete n.icon_background_color; else n.icon_background_color = this._serializeColor(h, o); updateEl(ei, n); }) : ""}
+                ${this._renderColorPicker("Icon color", el.color || "", (h, o) => patchEl({ color: h && this._serializeColor(h, o) }))}
+                <div class="toggle-group"><label class="toggle-row"><span>${this._t("Color thresholds")}</span>
                     <ha-switch .checked=${!!el.color_thresholds} @change=${(e) => patchEl({ color_thresholds: e.target.checked && [{ value: "", color: "#ff9800" }] })}></ha-switch></label></div>
                 ${el.color_thresholds ? html`<div class="field-group">
-                    ${this._renderThresholdList({ list: el.color_thresholds, swatchDefault: "#ff9800", addColor: "#ff9800", addLabel: "添加阈值", commit: (arr) => patchEl({ color_thresholds: arr }) })}
-                    <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>Compares the icon's entity or attribute, else the button value.</span></div></div>` : ""}`;
+                    ${this._renderThresholdList({ list: el.color_thresholds, swatchDefault: "#ff9800", addColor: "#ff9800", addLabel: "Add threshold", commit: (arr) => patchEl({ color_thresholds: arr }) })}
+                    <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${this._t("Compares the icon's entity or attribute, else the button value.")}</span></div></div>` : ""}`;
         };
         const entitySection = isFc ? "" : buttonForm([{ name: "entity", selector: { entity: {} } }]);
-        const emptyNudge = !hasEntity && !isFc ? html`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon> Pick an entity.</div>` : "";
+        const emptyNudge = !hasEntity && !isFc ? html`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon> ${this._t("Pick an entity.")}</div>` : "";
         const secOpen = this._getSecOpen(containerIdx, idx);
         const setSec = (v) => { this._setSecOpen(containerIdx, idx, v); this.requestUpdate(); };
         const txtField = (txt, ei, key, label, placeholder, keepSpaces) => this._cssTextField({
@@ -1177,7 +1194,7 @@ class WeatherCardEditor extends LitElement {
                 updateEl(ei, n); },
         });
         const txtForm = (txt, ei, key, schema, label) => html`<ha-form .hass=${this.hass} .data=${{ [key]: txt[key] || "" }}
-            .schema=${schema} .computeLabel=${() => label}
+            .schema=${schema} .computeLabel=${() => this._t(label)}
             @value-changed=${(e) => { e.stopPropagation(); const v = e.detail && e.detail.value && e.detail.value[key]; const n = { ...txt }; if (v) n[key] = v; else delete n[key]; updateEl(ei, n); }}></ha-form>`;
         const _isNumericEntity = (eid) => {
             const s = this.hass && this.hass.states && this.hass.states[eid];
@@ -1202,7 +1219,7 @@ class WeatherCardEditor extends LitElement {
         };
         const textElContent = (txt, ei, spacing) => {
             const txtEntityId = (txt.entity || "").toString().trim();
-            const fcNumeric = isFc && !txtEntityId && txt.attribute && txt.attribute !== "天气现象" && txt.attribute !== "datetime";
+            const fcNumeric = isFc && !txtEntityId && txt.attribute && txt.attribute !== "condition" && txt.attribute !== "datetime";
             let showPrecision = fcNumeric;
             if (!showPrecision && txtEntityId) {
                 showPrecision = txt.attribute ? _isNumericAttr(txtEntityId, txt.attribute) : _isNumericEntity(txtEntityId);
@@ -1213,28 +1230,28 @@ class WeatherCardEditor extends LitElement {
             const dateAttr = !txtEntityId && txt.attribute === "datetime" && (isFc || entityId.startsWith("weather."));
             const isDate = txtEntityId ? _isTimestamp(txtEntityId, txt.attribute)
                 : (txt.text == null || txt.text === "") && (dateAttr || (!isFc && _isTimestamp(entityId, txt.attribute || button.attribute)));
-            return html`${txtField(txt, ei, "text", "文本", "固定文本")}
+            return html`${txtField(txt, ei, "text", "Text", "Static text")}
                 ${isFc ? html`<div class="segmented segmented-compact">
                     <button type="button" class=${!wantsEntity ? "active" : ""}
-                        @click=${() => { const n = { ...txt }; delete n.entity; delete n.attribute; delete n.source; updateEl(ei, n); }}>Forecast</button>
+                        @click=${() => { const n = { ...txt }; delete n.entity; delete n.attribute; delete n.source; updateEl(ei, n); }}>${this._t("Forecast")}</button>
                     <button type="button" class=${wantsEntity ? "active" : ""}
-                        @click=${() => { const n = { ...txt }; n.source = "entity"; delete n.attribute; updateEl(ei, n); }}>Entity</button></div>` : ""}
-                ${!isFc || wantsEntity ? txtForm(txt, ei, "entity", [{ name: "entity", selector: { entity: {} } }], "实体") : ""}
-                ${txtEntityId ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: txtEntityId } } }], "属性")
-                    : isFc && !wantsEntity ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { select: { mode: "dropdown", options: FC_TEXT_ATTRIBUTES } } }], "显示内容")
-                    : !isFc && hasEntity ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: entityId } } }], "属性") : ""}
+                        @click=${() => { const n = { ...txt }; n.source = "entity"; delete n.attribute; updateEl(ei, n); }}>${this._t("Entity")}</button></div>` : ""}
+                ${!isFc || wantsEntity ? txtForm(txt, ei, "entity", [{ name: "entity", selector: { entity: {} } }], "Entity") : ""}
+                ${txtEntityId ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: txtEntityId } } }], "Attribute")
+                    : isFc && !wantsEntity ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { select: { mode: "dropdown", options: this._options(FC_TEXT_ATTRIBUTES) } } }], "Show")
+                    : !isFc && hasEntity ? txtForm(txt, ei, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: entityId } } }], "Attribute") : ""}
                 ${showPrecision ? (() => { const prec = txt.precision !== undefined ? txt.precision : 0;
                     const setPrec = (v) => { const n = { ...txt }; if (v >= 0) n.precision = v; else delete n.precision; updateEl(ei, n); };
-                    return this._slider({ value: prec, fallback: 0, min: 0, max: 2, step: 1, int: true, label: "小数位数", onCommit: setPrec });
+                    return this._slider({ value: prec, fallback: 0, min: 0, max: 2, step: 1, int: true, label: "Decimals", onCommit: setPrec });
                 })() : ""}
-                <div class="vcb-grid">${isDate ? txtField(txt, ei, "format", "Date format", dateAttr && button.forecast !== "hourly" ? "%a, %d" : "%H:%M", true) : txtField(txt, ei, "format", "自定义单位", "", true)}${txtField(txt, ei, "size", "大小", "auto")}</div>
+                <div class="vcb-grid">${isDate ? txtField(txt, ei, "format", "Date format", dateAttr && button.forecast !== "hourly" ? "%a, %d" : "%H:%M", true) : txtField(txt, ei, "format", "Custom unit", "", true)}${txtField(txt, ei, "size", "Size", "auto")}</div>
                 <div class="segmented segmented-compact">
                     ${[{v:"",l:"Normal"},{v:"500",l:"Medium"},{v:"600",l:"Semibold"},{v:"700",l:"Bold"}].map(o => html`<button type="button" class=${(txt.weight||"")===o.v?"active":""}
-                        @click=${()=>{const n={...txt};if(o.v)n.weight=o.v;else delete n.weight;updateEl(ei,n);}}>${o.l}</button>`)}</div>
-                ${this._renderColorPicker("文字颜色", txt.color || "", (h, o) => { const n = { ...txt }; if (h) n.color = this._serializeColor(h, o); else delete n.color; updateEl(ei, n); })}
-                ${txtForm(txt, ei, "overflow", [{ name: "overflow", selector: { select: { mode: "dropdown", options: OPT.button_overflow } } }], "溢出方式")}
+                        @click=${()=>{const n={...txt};if(o.v)n.weight=o.v;else delete n.weight;updateEl(ei,n);}}>${this._t(o.l)}</button>`)}</div>
+                ${this._renderColorPicker("Text color", txt.color || "", (h, o) => { const n = { ...txt }; if (h) n.color = this._serializeColor(h, o); else delete n.color; updateEl(ei, n); })}
+                ${txtForm(txt, ei, "overflow", [{ name: "overflow", selector: { select: { mode: "dropdown", options: this._options(OPT.button_overflow) } } }], "Overflow")}
                 ${spacing || ""}
-                <div class="toggle-group"><label class="toggle-row"><span>Fancy unit</span>
+                <div class="toggle-group"><label class="toggle-row"><span>${this._t("Fancy unit")}</span>
                     <ha-switch .checked=${txt.fancy_unit === true} @change=${(e) => { const n = { ...txt }; if (e.target.checked) n.fancy_unit = true; else delete n.fancy_unit; updateEl(ei, n); }}></ha-switch></label></div>`;
         };
         const section = (key, icon, title, content, hidden) => {
@@ -1243,19 +1260,19 @@ class WeatherCardEditor extends LitElement {
                 <div class="vcb-section-head ${isOpen ? 'open' : ''}" @click=${() => setSec(isOpen ? null : key)}>
                     <ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon>
                     <ha-icon icon=${icon}></ha-icon>
-                    <span class="vcb-section-title">${title}</span></div>
+                    <span class="vcb-section-title">${this._t(title)}</span></div>
                 ${isOpen ? html`<div class="vcb-section-body">${content}</div>` : ""}</div>`;};
         const elTypeIcon = (k) => k === "icon" ? "mdi:image-outline" : k === "bar" ? "mdi:chart-bar" : "mdi:text-short";
         const elTitle = (el) => {
-            if (el.type === "icon") return (el.icon || "").toString().trim().toLowerCase() === "weather" ? "天气图标" : (el.attribute || el.icon || "Icon");
-            if (el.type === "bar") { const n = Array.isArray(el.bar_values) ? el.bar_values.length : 0, t = { curve: "Curve", sun: "Sun path" }[el.bar_shape] || "条形"; return n > 1 ? `${t} (${n} values)` : t; }
+            if (el.type === "icon") return (el.icon || "").toString().trim().toLowerCase() === "weather" ? this._t("Weather icon") : ((el.attribute && this._attrName(el.entity || entityId, el.attribute)) || el.icon || this._t("Icon"));
+            if (el.type === "bar") { const n = Array.isArray(el.bar_values) ? el.bar_values.length : 0, t = this._t({ curve: "Curve", sun: "Sun path" }[el.bar_shape] || "Bar"); return n > 1 ? this._t("{type} ({n} values)", { type: t, n }) : t; }
             return this._textTitle(button, el);
         };
         const typePicker = html`<div class="button-type-picker">
             <button type="button" class="button-type-btn ${!isFc ? "active" : ""}"
                 @click=${() => { const n = { ...button }; delete n.forecast; delete n.forecast_offset; update(n); }}
             ><ha-icon class="button-type-icon ${!isFc ? "active-icon" : ""}" icon="mdi:gauge"></ha-icon>
-                <div class="button-type-text"><span class="button-type-name">Sensor</span><span class="button-type-desc">Live entity</span></div></button>
+                <div class="button-type-text"><span class="button-type-name">${this._t("Sensor")}</span><span class="button-type-desc">${this._t("Live entity")}</span></div></button>
             <button type="button" class="button-type-btn ${isFc ? "active" : ""}"
                 @click=${() => { const cur = entityId; const ent = (cur && cur.startsWith("weather.")) ? cur : (cardWeatherEntity || cur);
                     const n = { ...button, forecast: "daily", forecast_offset: 0 }; delete n.attribute;
@@ -1264,65 +1281,65 @@ class WeatherCardEditor extends LitElement {
                     }
                     if (ent) n.entity = ent; update(n); }}
             ><ha-icon class="button-type-icon ${isFc ? "active-icon" : ""}" icon="mdi:calendar-clock"></ha-icon>
-                <div class="button-type-text"><span class="button-type-name">Forecast</span><span class="button-type-desc">Weather</span></div></button></div>`;
+                <div class="button-type-text"><span class="button-type-name">${this._t("Forecast")}</span><span class="button-type-desc">${this._t("Weather")}</span></div></button></div>`;
         const fcSettings = isFc && !fcEntityMissing ? html`<div class="segmented">
-                    ${[{v:"daily",l:"每日"},{v:"hourly",l:"逐小时"}].map(o=>html`<button type="button" class=${button.forecast===o.v?"active":""}
-                        @click=${()=>update({...button,forecast:o.v,forecast_offset:0})}>${o.l}</button>`)}</div>
-                ${(()=>{const mx=button.forecast==="hourly"?23:14,lb=button.forecast==="hourly"?"未来小时数":"未来天数",
-                    hp=button.forecast==="hourly"?(fcOff===0?"下一小时":`+${fcOff + 1}h`):(fcOff===0?"今天":fcOff===1?"明天":`+${fcOff} days`);
+                    ${[{v:"daily",l:"Daily"},{v:"hourly",l:"Hourly"}].map(o=>html`<button type="button" class=${button.forecast===o.v?"active":""}
+                        @click=${()=>update({...button,forecast:o.v,forecast_offset:0})}>${this._t(o.l)}</button>`)}</div>
+                ${(()=>{const mx=button.forecast==="hourly"?23:14,lb=button.forecast==="hourly"?"Hours ahead":"Days ahead",
+                    hp=button.forecast==="hourly"?(fcOff===0?"Next hour":this._t("+{n}h",{n:fcOff + 1})):(fcOff===0?"Today":fcOff===1?"Tomorrow":this._t("+{n} days",{n:fcOff}));
                     return this._slider({ value: fcOff, fallback: 0, min: 0, max: mx, step: 1, int: true, label: lb, helper: hp,
                         onCommit: (v) => update({ ...button, forecast_offset: v }) });})()}` : null;
-        const fcMissingHint = isFc && fcEntityMissing ? html`<div class="button-nudge warning" style="margin-top:var(--origami-e-s2)"><ha-icon icon="mdi:alert-circle-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon> Forecast needs a weather entity.</div>` : null;
+        const fcMissingHint = isFc && fcEntityMissing ? html`<div class="button-nudge warning" style="margin-top:var(--origami-e-s2)"><ha-icon icon="mdi:alert-circle-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon> ${this._t("Forecast needs a weather entity.")}</div>` : null;
         let forecastContent = null;
         if (isFc) {
             const fcEntity = buttonForm([{ name: "entity", selector: { entity: { domain: "weather" } } }]);
             forecastContent = html`${fcEntity}${fcMissingHint}${fcSettings}`;
         }
         const hasMarqueeText = elements.some(t => t && t.type === "text" && ((t.overflow) || "").toString().toLowerCase() === "marquee");
-        const marqueeContent = hasMarqueeText ? html`<div class="toggle-group"><label class="toggle-row"><span>Right-to-left</span>
+        const marqueeContent = hasMarqueeText ? html`<div class="toggle-group"><label class="toggle-row"><span>${this._t("Right-to-left")}</span>
                 <ha-switch .checked=${button.marquee_rtl === true} @change=${(e) => { const n = { ...button }; if (e.target.checked) n.marquee_rtl = true; else delete n.marquee_rtl; update(n); }}></ha-switch></label></div>
             ${(() => { const spd = parseFloat(button.marquee_speed) || 30;
-                return this._slider({ value: spd, fallback: 30, min: 5, max: 100, step: 5, int: true, label: "速度",
+                return this._slider({ value: spd, fallback: 30, min: 5, max: 100, step: 5, int: true, label: "Speed",
                     onCommit: (v) => update({ ...button, marquee_speed: v }) });})()}` : null;
         const containerAlign = (container.align || "start").toString().toLowerCase();
         const appearContent = html`${formatPicker}
             <div class="segmented">
-                ${[{v:"start",l:"靠左"},{v:"center",l:"居中"},{v:"end",l:"靠右"},{v:"spread",l:"分散"}].map(o => html`<button type="button" class=${(button.align || containerAlign)===o.v?"active":""}
-                    @click=${()=>{const n={...button};if(o.v===containerAlign)delete n.align;else n.align=o.v;update(n);}}>${o.l}</button>`)}</div>
+                ${[{v:"start",l:"Left|start"},{v:"center",l:"Center"},{v:"end",l:"Right|end"},{v:"spread",l:"Spread"}].map(o => html`<button type="button" class=${(button.align || containerAlign)===o.v?"active":""}
+                    @click=${()=>{const n={...button};if(o.v===containerAlign)delete n.align;else n.align=o.v;update(n);}}>${this._t(o.l)}</button>`)}</div>
             <div class="toggle-group">
-                <label class="toggle-row"><span>Background</span><ha-switch .checked=${button.background !== false}
+                <label class="toggle-row"><span>${this._t("Background")}</span><ha-switch .checked=${button.background !== false}
                     @change=${(e) => { const n = { ...button }; if (!e.target.checked) n.background = false; else delete n.background; update(n); }}></ha-switch></label>
-                <label class="toggle-row"><span>Background image</span><ha-switch .checked=${button.background_image === true}
+                <label class="toggle-row"><span>${this._t("Background image")}</span><ha-switch .checked=${button.background_image === true}
                     @change=${(e) => { const n = { ...button }; if (e.target.checked) n.background_image = true; else { delete n.background_image; delete n.background_image_path; } update(n); }}></ha-switch></label>
-                ${button.background !== false ? html`<label class="toggle-row"><span>Blurred</span><ha-switch .checked=${button.blurred_background === true}
+                ${button.background !== false ? html`<label class="toggle-row"><span>${this._t("Blurred")}</span><ha-switch .checked=${button.blurred_background === true}
                     @change=${(e) => { const n = { ...button }; if (e.target.checked) n.blurred_background = true; else delete n.blurred_background; update(n); }}></ha-switch></label>` : ""}
-                <label class="toggle-row"><span>Round shape</span><ha-switch .checked=${button.button_round === true}
+                <label class="toggle-row"><span>${this._t("Round shape")}</span><ha-switch .checked=${button.button_round === true}
                     @change=${(e) => { const n = { ...button }; if (e.target.checked) n.button_round = true; else delete n.button_round; update(n); }}></ha-switch></label>
-                ${containerScrollable ? "" : html`<label class="toggle-row"><span>Shadow</span><ha-switch .checked=${button.shadow !== false}
+                ${containerScrollable ? "" : html`<label class="toggle-row"><span>${this._t("Shadow")}</span><ha-switch .checked=${button.shadow !== false}
                     @change=${(e) => { const n = { ...button }; if (!e.target.checked) n.shadow = false; else delete n.shadow; update(n); }}></ha-switch></label>`}
-                <label class="toggle-row"><span>Text shadow</span><ha-switch .checked=${button.text_shadow === true}
+                <label class="toggle-row"><span>${this._t("Text shadow")}</span><ha-switch .checked=${button.text_shadow === true}
                     @change=${(e) => { const n = { ...button }; if (e.target.checked) n.text_shadow = true; else delete n.text_shadow; update(n); }}></ha-switch></label></div>
-            ${button.background !== false ? this._renderColorPicker("按钮颜色", button.background_color || "", (h, o) => { const next = { ...button }; if (!h) delete next.background_color; else next.background_color = this._serializeColor(h, o); update(next); }) : ""}
-            ${button.background_image === true ? this._cssTextField({ value: button.background_image_path, label: "图片路径", placeholder: "/local/my-image.jpg", trim: true,
+            ${button.background !== false ? this._renderColorPicker("Button color", button.background_color || "", (h, o) => { const next = { ...button }; if (!h) delete next.background_color; else next.background_color = this._serializeColor(h, o); update(next); }) : ""}
+            ${button.background_image === true ? this._cssTextField({ value: button.background_image_path, label: "Image path", placeholder: "/local/my-image.jpg", trim: true,
                 onCommit: (v) => { const n = { ...button }; if (v) n.background_image_path = v; else delete n.background_image_path; update(n); } }) : ""}
             <div class="vcb-grid">
-                ${cssField("width", "宽度", "auto")}${cssField("height", "高度", "auto")}
-                ${cssField("text_size", "文字大小", "auto")}${cssField("padding", "内边距", "auto")}
-                ${cssField("inner_gap", "元素间距", "auto")}</div>
-            <div class="toggle-group"><label class="toggle-row"><span>Color thresholds</span>
+                ${cssField("width", "Width", "auto")}${cssField("height", "Height", "auto")}
+                ${cssField("text_size", "Text size", "auto")}${cssField("padding", "Padding", "auto")}
+                ${cssField("inner_gap", "Element gap", "auto")}</div>
+            <div class="toggle-group"><label class="toggle-row"><span>${this._t("Color thresholds")}</span>
                 <ha-switch .checked=${Array.isArray(button.color_thresholds) && button.color_thresholds.length > 0}
                     @change=${(e) => { const n = { ...button }; if (e.target.checked) n.color_thresholds = [{ value: "", color: "#ff9800" }]; else { delete n.color_thresholds; delete n.color_threshold_entity; delete n.color_threshold_attribute; } update(n); }}></ha-switch></label></div>
             ${Array.isArray(button.color_thresholds) && button.color_thresholds.length > 0 ? html`<div class="field-group">
-                <details class="disclosure" @toggle=${this._onDisclosureToggle}><summary><ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon><ha-icon icon="mdi:cog-outline"></ha-icon><span>Threshold entity</span></summary>
+                <details class="disclosure" @toggle=${this._onDisclosureToggle}><summary><ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon><ha-icon icon="mdi:cog-outline"></ha-icon><span>${this._t("Threshold entity")}</span></summary>
                     <div class="disclosure-body">
-                        <ha-form .hass=${this.hass} .data=${{color_threshold_entity:button.color_threshold_entity||""}} .schema=${[{name:"color_threshold_entity",selector:{entity:{}}}]} .computeLabel=${()=>"实体"}
+                        <ha-form .hass=${this.hass} .data=${{color_threshold_entity:button.color_threshold_entity||""}} .schema=${[{name:"color_threshold_entity",selector:{entity:{}}}]} .computeLabel=${()=>this._t("Entity")}
                             @value-changed=${(e)=>{e.stopPropagation();const v=e.detail&&e.detail.value&&e.detail.value.color_threshold_entity;const n={...button};if(v)n.color_threshold_entity=v;else delete n.color_threshold_entity;update(n);}}></ha-form>
-                        ${(button.color_threshold_entity||"").trim()?html`<ha-form .hass=${this.hass} .data=${{color_threshold_attribute:button.color_threshold_attribute||""}} .schema=${[{name:"color_threshold_attribute",selector:{attribute:{entity_id:button.color_threshold_entity}}}]} .computeLabel=${()=>"属性"}
+                        ${(button.color_threshold_entity||"").trim()?html`<ha-form .hass=${this.hass} .data=${{color_threshold_attribute:button.color_threshold_attribute||""}} .schema=${[{name:"color_threshold_attribute",selector:{attribute:{entity_id:button.color_threshold_entity}}}]} .computeLabel=${()=>this._t("Attribute")}
                             @value-changed=${(e)=>{e.stopPropagation();const v=e.detail&&e.detail.value&&e.detail.value.color_threshold_attribute;const n={...button};if(v)n.color_threshold_attribute=v;else delete n.color_threshold_attribute;update(n);}}></ha-form>`:""}</div></details>
-                ${this._renderThresholdList({ list: button.color_thresholds, swatchDefault: "#ff9800", addColor: "#ff9800", addLabel: "添加阈值",
+                ${this._renderThresholdList({ list: button.color_thresholds, swatchDefault: "#ff9800", addColor: "#ff9800", addLabel: "Add threshold",
                     commit: (arr) => update({ ...button, color_thresholds: arr }) })}</div>` : ""}`;
         const gaugeFields = (prefix, obj, commit, extra) => {
-            const p = prefix + "_", label = prefix === "ring" ? "圆环" : "条形";
+            const p = prefix + "_";
             const thresholds = Array.isArray(obj[p+"thresholds"]) ? obj[p+"thresholds"] : [];
             const write = (key, value) => { const n = { ...obj };
                 const empty = value === null || value === undefined || value === "" || (Array.isArray(value) && !value.length);
@@ -1330,23 +1347,23 @@ class WeatherCardEditor extends LitElement {
             const cssFor = (key, text, placeholder) => this._cssTextField({ value: obj[key], label: text, placeholder, trim: true, onCommit: (v) => write(key, v) });
             const hasRange = [obj[p+"range_from"], obj[p+"range_to"]].some(v => v !== undefined && v !== null && String(v) !== "");
             const shape = prefix === "bar" ? obj.bar_shape || "" : "";
-            return html`${prefix === "bar" ? html`<div class="field-group"><div class="field-group-label">Shape</div>
-                <div class="segmented">${[{v:"",l:"Straight"},{v:"curve",l:"Curve"},{v:"sun",l:"Sun path"}].map(o=>html`<button type="button" class=${shape===o.v?"active":""} @click=${()=>write("bar_shape", o.v)}>${o.l}</button>`)}</div>
-                ${shape ? html`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${shape === "curve" ? "Curve bars in neighboring buttons are joined into one line, with each value as a point. All curves in a row share one scale unless Min and Max are set." : "For the sun entity: its path from midnight to midnight, with the horizon as a dashed line. The marker is the sun, and the fill is the part of the day that has passed."}</span></div>` : ""}</div>` : ""}
-                <div class="vcb-grid">${cssFor(p+"min","最小值","0")}${cssFor(p+"max","最大值","100")}</div>
-                <div class="vcb-grid">${prefix==="ring"?html`${cssFor("ring_width","粗细","4")}${cssFor("ring_gap","间隙","3")}${cssFor("ring_start","起始角度","0")}${cssFor("ring_arc","日弧","360")}`:html`${cssFor("bar_height","粗细","4")}${cssFor("bar_width","Length","Full width")}`}</div>
+            return html`${prefix === "bar" ? html`<div class="field-group"><div class="field-group-label">${this._t("Shape")}</div>
+                <div class="segmented">${[{v:"",l:"Straight"},{v:"curve",l:"Curve"},{v:"sun",l:"Sun path"}].map(o=>html`<button type="button" class=${shape===o.v?"active":""} @click=${()=>write("bar_shape", o.v)}>${this._t(o.l)}</button>`)}</div>
+                ${shape ? html`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${this._t(shape === "curve" ? "Curve bars in neighboring buttons are joined into one line, with each value as a point. All curves in a row share one scale unless Min and Max are set." : "For the sun entity: its path from midnight to midnight, with the horizon as a dashed line. The marker is the sun, and the fill is the part of the day that has passed.")}</span></div>` : ""}</div>` : ""}
+                <div class="vcb-grid">${cssFor(p+"min","Min","0")}${cssFor(p+"max","Max","100")}</div>
+                <div class="vcb-grid">${prefix==="ring"?html`${cssFor("ring_width","Thickness","4")}${cssFor("ring_gap","Gap","3")}${cssFor("ring_start","Start angle","0")}${cssFor("ring_arc","Arc","360")}`:html`${cssFor("bar_height","Thickness","4")}${cssFor("bar_width","Length","Full width")}`}</div>
                 ${extra || ""}
-                ${this._renderColorPicker(`${label} color`,obj[p+"color"]||"",(h,o)=>{ write(p+"color", h ? this._serializeColor(h,o) : ""); })}
+                ${this._renderColorPicker(prefix==="ring"?"Ring color":"Bar color",obj[p+"color"]||"",(h,o)=>{ write(p+"color", h ? this._serializeColor(h,o) : ""); })}
                 <div class="field-group">
-                    <div class="field-group-label">Range</div>
-                    <div class="vcb-grid">${cssFor(p+"range_from", "起点", "start")}${cssFor(p+"range_to", "终点", "end")}</div>
-                    ${hasRange ? this._renderColorPicker("区间颜色", obj[p+"range_color"] || "", (h, o) => write(p+"range_color", h ? this._serializeColor(h, o) : "")) : ""}</div>
+                    <div class="field-group-label">${this._t("Range")}</div>
+                    <div class="vcb-grid">${cssFor(p+"range_from", "From", "start")}${cssFor(p+"range_to", "To", "end")}</div>
+                    ${hasRange ? this._renderColorPicker("Range color", obj[p+"range_color"] || "", (h, o) => write(p+"range_color", h ? this._serializeColor(h, o) : "")) : ""}</div>
                 ${gaugeValues(p, obj, write, cssFor)}
-                <details class="disclosure" @toggle=${this._onDisclosureToggle}><summary><ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon><ha-icon icon="mdi:cog-outline"></ha-icon><span>Thresholds</span></summary>
+                <details class="disclosure" @toggle=${this._onDisclosureToggle}><summary><ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon><ha-icon icon="mdi:cog-outline"></ha-icon><span>${this._t("Thresholds")}</span></summary>
                     <div class="disclosure-body">
-                        <div class="segmented">${[{v:"solid",l:"实色"},{v:"segments",l:"分段"},{v:"gradient",l:"渐变"}].map(o=>html`<button type="button" class=${(obj[p+"threshold_mode"]||"solid")===o.v?"active":""}
-                            @click=${()=>{ write(p+"threshold_mode", o.v==="solid" ? "" : o.v); }}>${o.l}</button>`)}</div>
-                        ${this._renderThresholdList({ list: thresholds, swatchDefault: "#ff0000", addColor: "#ff9800", addLabel: "添加",
+                        <div class="segmented">${[{v:"solid",l:"Solid"},{v:"segments",l:"Segments"},{v:"gradient",l:"Gradient"}].map(o=>html`<button type="button" class=${(obj[p+"threshold_mode"]||"solid")===o.v?"active":""}
+                            @click=${()=>{ write(p+"threshold_mode", o.v==="solid" ? "" : o.v); }}>${this._t(o.l)}</button>`)}</div>
+                        ${this._renderThresholdList({ list: thresholds, swatchDefault: "#ff0000", addColor: "#ff9800", addLabel: "Add",
                             commit: (arr) => write(p + "thresholds", arr) })}</div></details>`;};
         const gaugeValues = (p, obj, write, cssFor) => {
             const values = Array.isArray(obj[p+"values"]) && obj[p+"values"].length
@@ -1362,61 +1379,61 @@ class WeatherCardEditor extends LitElement {
                 if (ni < 0 || ni >= arr.length) return;
                 [arr[vi], arr[ni]] = [arr[ni], arr[vi]]; commitValues(arr); };
             const valueTitle = (v, vi) => {
-                if ((v.value ?? "") !== "") return `Fixed ${v.value}`;
+                if ((v.value ?? "") !== "") return this._t("Fixed {value}", { value: v.value });
                 const vid = (v.entity || "").toString().trim();
                 if (vid) { const st = this.hass && this.hass.states && this.hass.states[vid];
                     const name = (st && st.attributes && st.attributes.friendly_name) || vid;
-                    return v.attribute ? `${name} [${v.attribute}]` : name; }
-                if (v.attribute) return `[${v.attribute}]`;
-                return vi === 0 ? (isFc ? "预报数值" : "按钮数值") : "新数值";
+                    return v.attribute ? `${name} [${this._attrName(vid, v.attribute)}]` : name; }
+                if (v.attribute) return `[${this._attrName(entityId, v.attribute, isFc)}]`;
+                return this._t(vi === 0 ? (isFc ? "Forecast value" : "Button value") : "New value");
             };
             const valueForm = (v, vi, key, schema, label) => html`<ha-form .hass=${this.hass} .data=${{ [key]: v[key] || "" }}
-                .schema=${schema} .computeLabel=${() => label}
+                .schema=${schema} .computeLabel=${() => this._t(label)}
                 @value-changed=${(e) => { e.stopPropagation(); const nv = e.detail && e.detail.value && e.detail.value[key]; setValue(vi, { [key]: nv || "" }); }}></ha-form>`;
             const valueAttr = (v, vi) => {
                 const vid = (v.entity || "").toString().trim();
-                if (vid) return valueForm(v, vi, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: vid } } }], "属性");
-                if (isFc) return valueForm(v, vi, "attribute", [{ name: "attribute", selector: { select: { mode: "dropdown", options: FC_ATTRIBUTES } } }], "预报属性");
-                if (hasEntity) return valueForm(v, vi, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: entityId } } }], "属性");
+                if (vid) return valueForm(v, vi, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: vid } } }], "Attribute");
+                if (isFc) return valueForm(v, vi, "attribute", [{ name: "attribute", selector: { select: { mode: "dropdown", options: this._options(FC_ATTRIBUTES) } } }], "Forecast attribute");
+                if (hasEntity) return valueForm(v, vi, "attribute", [{ name: "attribute", selector: { attribute: { entity_id: entityId } } }], "Attribute");
                 return "";
             };
             return html`<div class="field-group">
-                <div class="field-group-label">Values</div>
+                <div class="field-group-label">${this._t("Values")}</div>
                 ${values.map((v, vi) => html`<details class="disclosure" @toggle=${this._onDisclosureToggle}>
                     <summary><ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon>
                         <ha-icon icon=${v.marker_icon || "mdi:map-marker-outline"}></ha-icon>
                         <span>${valueTitle(v, vi)}</span>
                         ${values.length > 1 ? html`<span class="vcb-reorder" @click=${(e) => { e.preventDefault(); e.stopPropagation(); }}>
-                            <button type="button" ?disabled=${vi === 0} @click=${() => moveValue(vi, -1)} title="上移"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
-                            <button type="button" ?disabled=${vi === values.length - 1} @click=${() => moveValue(vi, 1)} title="下移"><ha-icon icon="mdi:chevron-down"></ha-icon></button>
-                            <button type="button" @click=${() => removeValue(vi)} title="移除"><ha-icon icon="mdi:close"></ha-icon></button></span>` : ""}</summary>
+                            <button type="button" ?disabled=${vi === 0} @click=${() => moveValue(vi, -1)} title=${this._t("Move up")}><ha-icon icon="mdi:chevron-up"></ha-icon></button>
+                            <button type="button" ?disabled=${vi === values.length - 1} @click=${() => moveValue(vi, 1)} title=${this._t("Move down")}><ha-icon icon="mdi:chevron-down"></ha-icon></button>
+                            <button type="button" @click=${() => removeValue(vi)} title=${this._t("Remove")}><ha-icon icon="mdi:close"></ha-icon></button></span>` : ""}</summary>
                     <div class="disclosure-body">
-                        ${valueForm(v, vi, "entity", [{ name: "entity", selector: { entity: {} } }], "数值实体")}
+                        ${valueForm(v, vi, "entity", [{ name: "entity", selector: { entity: {} } }], "Value entity")}
                         ${valueAttr(v, vi)}
-                        ${this._cssTextField({ value: v.value, label: "固定值", placeholder: "例如 0", trim: true, onCommit: (s) => setValue(vi, { value: s }) })}
-                        ${markersOn ? html`${this._renderColorPicker("标记颜色", v.marker_color || "", (h, o) => setValue(vi, { marker_color: h ? this._serializeColor(h, o) : "" }))}
-                            ${this._cssTextField({ value: v.marker_size, label: "标记大小", placeholder: obj[p+"marker_size"] || "粗细", trim: true, onCommit: (s) => setValue(vi, { marker_size: s }) })}
-                            ${valueForm(v, vi, "marker_icon", [{ name: "marker_icon", selector: { icon: {} } }], "标记图标")}
-                            ${v.marker_icon ? this._renderColorPicker("图标颜色", v.marker_icon_color || "", (h, o) => setValue(vi, { marker_icon_color: h ? this._serializeColor(h, o) : "" })) : ""}
-                            ${p === "ring_" || shape === "curve" ? html`<div class="toggle-group"><label class="toggle-row"><span>${p === "ring_" ? "Gap in the ring" : "Gap in the line"}</span>
+                        ${this._cssTextField({ value: v.value, label: "Fixed value", placeholder: "e.g. 0", trim: true, onCommit: (s) => setValue(vi, { value: s }) })}
+                        ${markersOn ? html`${this._renderColorPicker("Marker color", v.marker_color || "", (h, o) => setValue(vi, { marker_color: h ? this._serializeColor(h, o) : "" }))}
+                            ${this._cssTextField({ value: v.marker_size, label: "Marker size", placeholder: obj[p+"marker_size"] || "thickness", trim: true, onCommit: (s) => setValue(vi, { marker_size: s }) })}
+                            ${valueForm(v, vi, "marker_icon", [{ name: "marker_icon", selector: { icon: {} } }], "Marker icon")}
+                            ${v.marker_icon ? this._renderColorPicker("Icon color", v.marker_icon_color || "", (h, o) => setValue(vi, { marker_icon_color: h ? this._serializeColor(h, o) : "" })) : ""}
+                            ${p === "ring_" || shape === "curve" ? html`<div class="toggle-group"><label class="toggle-row"><span>${this._t(p === "ring_" ? "Gap in the ring" : "Gap in the line")}</span>
                                 <ha-switch .checked=${v.marker_gap === true} @change=${(e) => setValue(vi, { marker_gap: e.target.checked })}></ha-switch></label></div>` : ""}` : ""}</div></details>`)}
-                <button type="button" class="ring-threshold-add" @click=${addValue}><ha-icon icon="mdi:plus" style="--mdc-icon-size:14px"></ha-icon> Add value</button>
-                <div class="toggle-group">${shape === "curve" ? "" : html`<label class="toggle-row"><span>Fill</span>
+                <button type="button" class="ring-threshold-add" @click=${addValue}><ha-icon icon="mdi:plus" style="--mdc-icon-size:14px"></ha-icon> ${this._t("Add value")}</button>
+                <div class="toggle-group">${shape === "curve" ? "" : html`<label class="toggle-row"><span>${this._t("Fill")}</span>
                     <ha-switch .checked=${fill} @change=${(e) => write(p+"fill", e.target.checked ? "" : false)}></ha-switch></label>`}
-                    ${shape ? html`<label class="toggle-row"><span>Marker</span>
+                    ${shape ? html`<label class="toggle-row"><span>${this._t("Marker")}</span>
                     <ha-switch .checked=${obj.bar_marker !== false} @change=${(e) => write("bar_marker", e.target.checked ? "" : false)}></ha-switch></label>`
-                    : fill && values.length < 2 && !needle ? html`<label class="toggle-row"><span>Marker</span>
+                    : fill && values.length < 2 && !needle ? html`<label class="toggle-row"><span>${this._t("Marker")}</span>
                     <ha-switch .checked=${obj[p+"marker"] === true} @change=${(e) => write(p+"marker", e.target.checked || "")}></ha-switch></label>` : ""}
-                    ${p === "ring_" ? html`<label class="toggle-row"><span>Needle</span>
+                    ${p === "ring_" ? html`<label class="toggle-row"><span>${this._t("Needle")}</span>
                     <ha-switch .checked=${needle} @change=${(e) => write(p+"needle", e.target.checked || "")}></ha-switch></label>` : ""}</div>
-                ${fill && values.length > 1 ? html`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>Fill uses the first value; each value gets a marker.</span></div>` : ""}
+                ${fill && values.length > 1 ? html`<div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${this._t("Fill uses the first value; each value gets a marker.")}</span></div>` : ""}
                 ${markersOn ? html`<div class="vcb-grid">
-                    ${cssFor(p+"marker_size", "标记大小", "粗细")}
-                    ${cssFor(p+"marker_icon_size", "图标大小", "auto")}</div>` : ""}</div>`;
+                    ${cssFor(p+"marker_size", "Marker size", "thickness")}
+                    ${cssFor(p+"marker_icon_size", "Icon size", "auto")}</div>` : ""}</div>`;
         };
         const barElContent = (el, ei, spacing) => gaugeFields("bar", el, (n) => updateEl(ei, n), spacing);
         const isRingType = buttonType === 'ring';
-        const ringContent = html`<div class="toggle-group"><label class="toggle-row"><span>Enable</span>
+        const ringContent = html`<div class="toggle-group"><label class="toggle-row"><span>${this._t("Enable")}</span>
             <ha-switch .checked=${isRingType} @change=${(e) => { const n = { ...button };
                 if (e.target.checked) { n.type = 'ring'; } else { delete n.type; } update(n); }}></ha-switch></label></div>
             ${isRingType ? gaugeFields("ring", button, update) : ""}`;
@@ -1427,7 +1444,7 @@ class WeatherCardEditor extends LitElement {
             const box = (key, label) => this._cssTextField({
                 value: el[key], label, placeholder: "0", trim: true,
                 onCommit: (v) => { const n = { ...el }; if (v) n[key] = v; else delete n[key]; updateEl(ei, n); } });
-            return html`<div class="vcb-grid">${box("margin", "Margin")}${box("padding", "内边距")}</div>`;
+            return html`<div class="vcb-grid">${box("margin", "Margin")}${box("padding", "Padding")}</div>`;
         };
         const elementSection = (el, ei) => {
             const key = `el-${ei}`;
@@ -1445,29 +1462,29 @@ class WeatherCardEditor extends LitElement {
                 ${isOpen ? html`<div class="vcb-section-body">${body}</div>` : ""}</div>`;
         };
         const addElBar = html`<div class="vcb-add-el">
-            <button type="button" class="add-card-btn" @click=${() => addEl("text")}><ha-icon icon="mdi:text-short"></ha-icon><span>Text</span></button>
-            <button type="button" class="add-card-btn" @click=${() => addEl("icon")}><ha-icon icon="mdi:image-outline"></ha-icon><span>Icon</span></button>
-            <button type="button" class="add-card-btn" @click=${() => addEl("bar")}><ha-icon icon="mdi:chart-bar"></ha-icon><span>Bar</span></button></div>`;
+            <button type="button" class="add-card-btn" @click=${() => addEl("text")}><ha-icon icon="mdi:text-short"></ha-icon><span>${this._t("Text")}</span></button>
+            <button type="button" class="add-card-btn" @click=${() => addEl("icon")}><ha-icon icon="mdi:image-outline"></ha-icon><span>${this._t("Icon")}</span></button>
+            <button type="button" class="add-card-btn" @click=${() => addEl("bar")}><ha-icon icon="mdi:chart-bar"></ha-icon><span>${this._t("Bar")}</span></button></div>`;
         const elementsContent = html`
             <div class="vcb-nested-group">${elements.map((el, ei) => elementSection(el, ei))}</div>
             ${addElBar}`;
         const body = html`<div class="vcb">
-            ${this._cssTextField({ value: button.name, label: "名称", placeholder: "可选，显示在此列表中", trim: true,
+            ${this._cssTextField({ value: button.name, label: "Name", placeholder: "Optional, shown in this list", trim: true,
                 onCommit: (v) => { const n = { ...button }; if (v) n.name = v; else delete n.name; update(n); } })}
             ${typePicker}
             ${entitySection}
             ${emptyNudge}
-            ${isFc && forecastContent ? section("forecast", "mdi:calendar-clock", "预报", forecastContent) : ""}
-            ${section("elements", "mdi:view-agenda-outline", "元素", elementsContent)}
-            ${section("ring", "mdi:circle-outline", "圆环", ringContent, !isRingType)}
-            ${this._renderDisclosure("设置", html`<div class="vcb">
-                ${section("appear", "mdi:palette-outline", "外观", appearContent)}
-                ${marqueeContent ? section("marquee", "mdi:motion-play-outline", "滚动", marqueeContent) : ""}
-                ${section("pos", "mdi:arrow-all", "位置", this._renderPosition(button, update))}
-                ${section("tap", "mdi:gesture-tap", "点击动作", tapContent)}
-                ${section("vis", "mdi:eye-outline", "可见性", this._renderButtonVisibility(button, containerIdx, idx, update))}
+            ${isFc && forecastContent ? section("forecast", "mdi:calendar-clock", "Forecast", forecastContent) : ""}
+            ${section("elements", "mdi:view-agenda-outline", "Elements", elementsContent)}
+            ${section("ring", "mdi:circle-outline", "Ring", ringContent, !isRingType)}
+            ${this._renderDisclosure("Settings", html`<div class="vcb">
+                ${section("appear", "mdi:palette-outline", "Appearance", appearContent)}
+                ${marqueeContent ? section("marquee", "mdi:motion-play-outline", "Scrolling", marqueeContent) : ""}
+                ${section("pos", "mdi:arrow-all", "Position", this._renderPosition(button, update))}
+                ${section("tap", "mdi:gesture-tap", "Tap Action", tapContent)}
+                ${section("vis", "mdi:eye-outline", "Visibility", this._renderButtonVisibility(button, containerIdx, idx, update))}
                 ${hasStyleOverrides ? html`<button type="button" class="add-card-btn" style="border-style:solid;border-color:rgba(var(--rgb-error-color,211,47,47),0.35);color:var(--error-color);margin-top:var(--origami-e-s3)"
-                    @click=${() => { const n = { ...button }; for (const k of BUTTON_STYLE_KEYS) delete n[k]; update(n); }}><ha-icon icon="mdi:restore"></ha-icon><span>Reset styles</span></button>` : ""}
+                    @click=${() => { const n = { ...button }; for (const k of BUTTON_STYLE_KEYS) delete n[k]; update(n); }}><ha-icon icon="mdi:restore"></ha-icon><span>${this._t("Reset styles")}</span></button>` : ""}
             </div>`)}
         </div>`;
         return this._renderListRow({ idx, total, expanded, body, title: this._buttonTitle(button),
@@ -1495,15 +1512,15 @@ class WeatherCardEditor extends LitElement {
         return html`<div class="button-color-box">
                 <div class="button-color-row">
                     <ha-icon icon="mdi:palette-outline" style="--mdc-icon-size:15px;color:var(--secondary-text-color);flex-shrink:0"></ha-icon>
-                    <span class="button-color-label">${label}</span>
+                    <span class="button-color-label">${this._t(label)}</span>
                     <input type="color" class="button-color-swatch" .value=${hex}
                         @mousedown=${(e) => this._nudgeColorInput(e)}
                         @input=${(e) => onWrite(e.target.value, opacity || 1)}
                         @change=${(e) => onWrite(e.target.value, opacity || 1)}
                     >
-                    ${hasColor ? html`<button type="button" class="button-color-clear" title="清除颜色" @click=${() => onWrite("", 1)}
+                    ${hasColor ? html`<button type="button" class="button-color-clear" title=${this._t("Clear color")} @click=${() => onWrite("", 1)}
                     ><ha-icon icon="mdi:close" style="--mdc-icon-size:14px"></ha-icon></button>` : ""}</div>
-                ${hasColor ? html`<div class="button-color-opacity-row"> <span class="button-color-opacity-label">Opacity</span> <input type="range" min="0" max="1" step="0.05" class="button-color-opacity"
+                ${hasColor ? html`<div class="button-color-opacity-row"> <span class="button-color-opacity-label">${this._t("Opacity")}</span> <input type="range" min="0" max="1" step="0.05" class="button-color-opacity"
                             .value=${String(opacity)}
                             @input=${(e) => onWrite(hex, parseFloat(e.target.value))}
                         >
@@ -1537,14 +1554,14 @@ class WeatherCardEditor extends LitElement {
         const statusText = statusFn ? statusFn(val) : null;
         return html`<div class="wbk-slider">
                 <div class="wbk-slider-head">
-                    <span class="wbk-slider-label">${label}</span>
+                    <span class="wbk-slider-label">${this._t(label)}</span>
                     ${noNumber ? "" : html`<input type="number" class="wbk-slider-num" min=${min} max=${max} step=${step}
                         .value=${String(val)} @change=${onNumCommit}>`}</div>
                 <input type="range" class="wbk-slider-range" min=${min} max=${max} step=${step}
                     .value=${String(val)} style="--origami-slider-pct:${toPct(val)}%"
                     @input=${onDrag} @change=${onRangeCommit} @click=${onRangeCommit}>
                 ${statusText != null ? html`<div class="wbk-slider-status" .textContent=${statusText}></div>` : ""}
-                ${helper ? html`<div class="wbk-slider-helper">${helper}</div>` : ""}</div>`;}
+                ${helper ? html`<div class="wbk-slider-helper">${this._t(helper)}</div>` : ""}</div>`;}
     _renderSlider(field, label, min, max, step, helper, statusFn) {
         return this._slider({
             value: this._formData[field], fallback: DISPLAY_DEFAULTS[field] != null ? DISPLAY_DEFAULTS[field] : min,
@@ -1562,10 +1579,10 @@ class WeatherCardEditor extends LitElement {
     _renderCompactField(field, placeholder) {
         const current = String(this._formData[field] || ""), label = LABELS[field] || field;
         return html`<div class="compact-field">
-                <span class="compact-field-label">${label}</span>
+                <span class="compact-field-label">${this._t(label)}</span>
                 <input
                     type="text"
-                    placeholder=${placeholder}
+                    placeholder=${this._t(placeholder)}
                     .value=${current}
                     @change=${(e) => this._updateField(field, e.target.value || "")}
                 ></div>`;}
@@ -1577,66 +1594,66 @@ class WeatherCardEditor extends LitElement {
         });
         const bgActive = !!container.background;
         return html`<div class="vcb">
-            <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>Defaults for all buttons; each button can override.</span></div>
-            ${this._renderSubDisclosure("背景", html`<div class="vcb">
+            <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${this._t("Defaults for all buttons; each button can override.")}</span></div>
+            ${this._renderSubDisclosure("Background", html`<div class="vcb">
                 <div class="toggle-group">
-                    <label class="toggle-row"><span>Background</span>
+                    <label class="toggle-row"><span>${this._t("Background")}</span>
                         <ha-switch .checked=${bgActive}
                             @change=${(e) => uf("background", e.target.checked || "")}
                         ></ha-switch></label>
-                    ${bgActive ? html`<label class="toggle-row"><span>Blurred</span>
+                    ${bgActive ? html`<label class="toggle-row"><span>${this._t("Blurred")}</span>
                         <ha-switch .checked=${container.button_blurred_background === true}
                             @change=${(e) => { const n = { ...container }; if (e.target.checked) { n.button_blurred_background = true; delete n.scroll_fade; delete n.scroll_fade_size; } else delete n.button_blurred_background; this._updateContainerAt(containerIdx, n); }}
                         ></ha-switch></label>` : ""}
-                    <label class="toggle-row"><span>Shadow</span>
+                    <label class="toggle-row"><span>${this._t("Shadow")}</span>
                         <ha-switch .checked=${container.button_shadow !== false}
                             @change=${(e) => uf("button_shadow", e.target.checked ? "" : false)}
                         ></ha-switch></label>
-                    <label class="toggle-row"><span>Icon background</span>
+                    <label class="toggle-row"><span>${this._t("Icon background")}</span>
                         <ha-switch .checked=${container.button_icon_background === true}
                             @change=${(e) => uf("button_icon_background", e.target.checked ? true : "")}
                         ></ha-switch></label>
                     </div>
-                ${bgActive ? this._renderContainerColorPicker(containerIdx, "button_background_color", "按钮颜色") : ""}
-                ${container.button_icon_background === true ? this._renderContainerColorPicker(containerIdx, "button_icon_background_color", "图标颜色") : ""}</div>`)}
-            ${this._renderSubDisclosure("大小与间距", html`<div class="vcb">
+                ${bgActive ? this._renderContainerColorPicker(containerIdx, "button_background_color", "Button color") : ""}
+                ${container.button_icon_background === true ? this._renderContainerColorPicker(containerIdx, "button_icon_background_color", "Icon color|background") : ""}</div>`)}
+            ${this._renderSubDisclosure("Size & spacing", html`<div class="vcb">
                 <div class="vcb-grid">
-                    ${sf("button_text_size", "文字大小", "auto")}
-                    ${sf("button_icon_size", "图标大小", "auto")}
-                    ${sf("button_padding", "按钮内边距", "auto")}
-                    ${sf("button_icon_padding", "图标内边距", "auto")}
-                    ${sf("button_gap", "元素间距", "auto")}</div></div>`)}</div>`; }
+                    ${sf("button_text_size", "Text size", "auto")}
+                    ${sf("button_icon_size", "Icon size", "auto")}
+                    ${sf("button_padding", "Button padding", "auto")}
+                    ${sf("button_icon_padding", "Icon padding", "auto")}
+                    ${sf("button_gap", "Element gap", "auto")}</div></div>`)}</div>`; }
     _renderContentLayoutDisclosure() {
         const isRow = ((this._formData || {}).content_direction || "column") === "row";
         const alignOpts = isRow ? [
-            { value: "", label: "靠左（默认）" }, { value: "end", label: "靠右" },
-            { value: "center", label: "居中" }, { value: "between", label: "两端对齐" },
-            { value: "around", label: "周围等距" }, { value: "evenly", label: "均匀分布" }
+            { value: "", label: "Left (default)|start" }, { value: "end", label: "Right|end" },
+            { value: "center", label: "Center" }, { value: "between", label: "Space between" },
+            { value: "around", label: "Space around" }, { value: "evenly", label: "Space evenly" }
         ] : OPT.content_align;
         const crossOpts = isRow ? [
-            { value: "", label: "靠上（默认）" }, { value: "center", label: "居中" }, { value: "end", label: "靠下" },
-            { value: "stretch", label: "拉伸" }, { value: "baseline", label: "基线" }
+            { value: "", label: "Top (default)" }, { value: "center", label: "Center" }, { value: "end", label: "Bottom" },
+            { value: "stretch", label: "Stretch" }, { value: "baseline", label: "Baseline" }
         ] : [
-            { value: "", label: "拉伸（默认）" }, { value: "start", label: "靠左" },
-            { value: "center", label: "居中" }, { value: "end", label: "靠右" }
+            { value: "", label: "Stretch (default)" }, { value: "start", label: "Left|start" },
+            { value: "center", label: "Center" }, { value: "end", label: "Right|end" }
         ];
-        return this._renderDisclosure("内容布局", html`<div class="settings-group">
+        return this._renderDisclosure("Content layout", html`<div class="settings-group">
             <ha-form .hass=${this.hass}
                 .data=${{ content_direction: (this._formData || {}).content_direction || "column" }}
-                .schema=${[{ name: "content_direction", selector: { select: { mode: "dropdown", options: OPT.content_direction } } }]}
+                .schema=${[{ name: "content_direction", selector: { select: { mode: "dropdown", options: this._options(OPT.content_direction) } } }]}
                 .computeLabel=${this._computeLabel}
                 @value-changed=${(e) => { e.stopPropagation(); const v = e.detail && e.detail.value && e.detail.value.content_direction; this._updateField("content_direction", v === "row" ? "row" : ""); }}
             ></ha-form>
             <ha-form .hass=${this.hass}
                 .data=${{ content_align: (this._formData || {}).content_align || "" }}
-                .schema=${[{ name: "content_align", selector: { select: { mode: "dropdown", options: alignOpts } } }]}
-                .computeLabel=${() => isRow ? "水平对齐" : "垂直对齐"}
+                .schema=${[{ name: "content_align", selector: { select: { mode: "dropdown", options: this._options(alignOpts) } } }]}
+                .computeLabel=${() => this._t(isRow ? "Horizontal alignment" : "Vertical alignment")}
                 @value-changed=${(e) => { e.stopPropagation(); const v = e.detail && e.detail.value && e.detail.value.content_align; this._updateField("content_align", v || ""); }}
             ></ha-form>
             <ha-form .hass=${this.hass}
                 .data=${{ content_align_items: (this._formData || {}).content_align_items || "" }}
-                .schema=${[{ name: "content_align_items", selector: { select: { mode: "dropdown", options: crossOpts } } }]}
-                .computeLabel=${() => isRow ? "垂直对齐" : "水平对齐"}
+                .schema=${[{ name: "content_align_items", selector: { select: { mode: "dropdown", options: this._options(crossOpts) } } }]}
+                .computeLabel=${() => this._t(isRow ? "Vertical alignment" : "Horizontal alignment")}
                 @value-changed=${(e) => { e.stopPropagation(); const v = e.detail && e.detail.value && e.detail.value.content_align_items; this._updateField("content_align_items", v || ""); }}
             ></ha-form></div>`);
     }
@@ -1648,7 +1665,7 @@ class WeatherCardEditor extends LitElement {
                     const expanded = this._expandedContainer === ai;
                     const isCard = !!container.custom_cards;
                     const title = this._containerTitle(container, ai);
-                    const label = (container.name || "").toString().trim() || (isCard ? "卡片" : "按钮");
+                    const label = (container.name || "").toString().trim() || this._t(isCard ? "Card" : "Buttons");
                     const body = expanded ? (isCard ? this._renderCardContainerBody(container, ai) : this._renderButtonContainerBody(container, ai)) : "";
                     return this._renderListRow({
                         idx: ai, total: areas.length, expanded, body,
@@ -1664,10 +1681,10 @@ class WeatherCardEditor extends LitElement {
             <div style="display:flex;gap:var(--origami-e-s2)">
                 <button type="button" class="add-button-btn" style="flex:1" @click=${() => this._addContainer()}>
                     <ha-icon icon="mdi:plus"></ha-icon>
-                    <span>Add buttons</span></button>
+                    <span>${this._t("Add buttons")}</span></button>
                 <button type="button" class="add-card-btn" style="flex:1" @click=${() => this._addCardContainer()}>
                     <ha-icon icon="mdi:plus"></ha-icon>
-                    <span>Add card</span></button></div>
+                    <span>${this._t("Add card")}</span></button></div>
             ${this._renderContentLayoutDisclosure()}`;
     }
     _addContainer() {
@@ -1684,19 +1701,19 @@ class WeatherCardEditor extends LitElement {
         this._commitContainers(areas);
     }
     _renderContainerName(container, containerIdx) {
-        return this._cssTextField({ value: container.name, label: "名称", placeholder: "可选，显示在此列表中", trim: true, onCommit: (v) => this._updateContainerField(containerIdx, "name", v || "") });
+        return this._cssTextField({ value: container.name, label: "Name", placeholder: "Optional, shown in this list", trim: true, onCommit: (v) => this._updateContainerField(containerIdx, "name", v || "") });
     }
     _renderCardContainerBody(container, containerIdx) {
         return html`
             ${this._renderContainerName(container, containerIdx)}
             ${this._renderContainerCustomCardsEditor(containerIdx)}
-            ${this._renderDisclosure("图层", this._renderLayer(container, containerIdx))}
-            ${this._renderDisclosure("可见性", this._renderContainerVisibility(container, containerIdx))}`;
+            ${this._renderDisclosure("Layer", this._renderLayer(container, containerIdx))}
+            ${this._renderDisclosure("Visibility", this._renderContainerVisibility(container, containerIdx))}`;
     }
     _renderLayer(container, containerIdx) {
         const v = String(container.layer || "").toLowerCase(), i = LAYER_STOPS.findIndex((l) => l.value === v);
-        return this._slider({ value: (i < 0 ? LAYER_STOPS.length - 1 : i) + 1, min: 1, max: LAYER_STOPS.length, step: 1, int: true, label: "图层", noNumber: true,
-            statusFn: (n) => LAYER_STOPS[n - 1].label,
+        return this._slider({ value: (i < 0 ? LAYER_STOPS.length - 1 : i) + 1, min: 1, max: LAYER_STOPS.length, step: 1, int: true, label: "Layer", noNumber: true,
+            statusFn: (n) => this._t(LAYER_STOPS[n - 1].label),
             helper: "Further left is further back. On the same layer, containers lower in the list are in front, and containers with a free position are in front of the rest.",
             onCommit: (n) => this._updateContainerField(containerIdx, "layer", n === LAYER_STOPS.length ? "" : LAYER_STOPS[n - 1].value) });
     }
@@ -1759,67 +1776,67 @@ class WeatherCardEditor extends LitElement {
         const align = (container.align || "start").toString().toLowerCase();
         const alignDropdown = (key, label, options) => html`<ha-form .hass=${this.hass}
                 .data=${{ [key]: container[key] || "" }}
-                .schema=${[{ name: key, selector: { select: { mode: "dropdown", options } } }]}
-                .computeLabel=${() => label}
+                .schema=${[{ name: key, selector: { select: { mode: "dropdown", options: this._options(options) } } }]}
+                .computeLabel=${() => this._t(label)}
                 @value-changed=${(e) => { e.stopPropagation(); const v = e.detail && e.detail.value && e.detail.value[key]; uf(key, v || ""); }}
             ></ha-form>`;
         const containerContent = html`<div class="vcb">
-            ${this._renderSubDisclosure("排列方式", html`<div class="vcb">
+            ${this._renderSubDisclosure("Arrangement", html`<div class="vcb">
                 <div class="segmented">
                     ${OPT.button_container_layout.map(o => html`<button type="button" class=${layout === o.value ? "active" : ""}
                             @click=${() => uf("layout", o.value)}
-                        >${o.label}</button>`)}</div>
+                        >${this._t(o.label)}</button>`)}</div>
                 ${isGrid ? containerSlider("columns", LABELS.button_container_columns, 1, 12, 1) : ""}
                 ${isScroll ? html`<div class="segmented segmented-compact">
                     ${OPT.button_container_flow.map(o => html`<button type="button" class=${(fixedSlots ? "fixed" : "flow") === o.value ? "active" : ""}
                             @click=${() => uf("scroll_count", o.value === "fixed" ? (fixedSlots || 3) : "")}
-                        >${o.label}</button>`)}</div>
-                ${fixedSlots ? containerSlider("scroll_count", isVScroll ? "可见行数" : "可见列数", 1, 10, 1) : ""}
+                        >${this._t(o.label)}</button>`)}</div>
+                ${fixedSlots ? containerSlider("scroll_count", isVScroll ? "Rows visible" : "Columns visible", 1, 10, 1) : ""}
                 ${isVScroll && fixedSlots ? "" : html`<div class="compact-fields">
-                    <div class="compact-field"><span class="compact-field-label">Height</span>
-                        <input type="text" placeholder=${isVScroll ? "200px" : "auto"} .value=${container.row_height || ""}
+                    <div class="compact-field"><span class="compact-field-label">${this._t("Height")}</span>
+                        <input type="text" placeholder=${isVScroll ? "200px" : this._t("auto")} .value=${container.row_height || ""}
                             @change=${(e) => uf("row_height", e.target.value.trim() || "")}></div></div>`}
-                <div class="toggle-group"><label class="toggle-row"><span>Fade edges</span>
+                <div class="toggle-group"><label class="toggle-row"><span>${this._t("Fade edges")}</span>
                     <ha-switch .checked=${scrollFade}
                         @change=${(e) => setScrollFade(e.target.checked)}></ha-switch></label></div>
                 ${scrollFade ? html`<div class="compact-fields">
-                    <div class="compact-field"><span class="compact-field-label">Fade size</span>
+                    <div class="compact-field"><span class="compact-field-label">${this._t("Fade size")}</span>
                         <input type="text" placeholder="24px" .value=${container.scroll_fade_size || ""}
                             @change=${(e) => uf("scroll_fade_size", e.target.value.trim() || "")}></div></div>
-                <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>Blur and fade can't be combined.</span></div>` : ""}` : ""}
+                <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${this._t("Blur and fade can't be combined.")}</span></div>` : ""}` : ""}
 
-                <div class="settings-group-label">Button style</div>
+                <div class="settings-group-label">${this._t("Button style")}</div>
                 ${this._renderLayoutPicker(cFmt, (f) => uf("button_style", f === "inline" ? "" : f))}</div>`)}
-            ${this._renderSubDisclosure("对齐", html`<div class="vcb">
-                ${alignDropdown("justify_content", isVScroll ? "按钮纵向" : "按钮横向", isVScroll ? OPT.justify_content_column : OPT.justify_content)}
-                ${alignDropdown("align_items", isVScroll ? "按钮横向" : "按钮纵向", isVScroll ? OPT.align_items_row : OPT.align_items)}
-                <div class="settings-group-label">Content</div>
+            ${this._renderSubDisclosure("Alignment", html`<div class="vcb">
+                ${alignDropdown("justify_content", isVScroll ? "Buttons vertical" : "Buttons horizontal", isVScroll ? OPT.justify_content_column : OPT.justify_content)}
+                ${alignDropdown("align_items", isVScroll ? "Buttons horizontal" : "Buttons vertical", isVScroll ? OPT.align_items_row : OPT.align_items)}
+                <div class="settings-group-label">${this._t("Content")}</div>
                 <div class="segmented" style="flex-wrap:nowrap">
                     ${OPT.button_container_align.map(o => html`<button type="button" class=${align === o.value ? "active" : ""}
                             @click=${() => uf("align", o.value)}
-                        >${o.label}</button>`)}</div></div>`)}
-            ${this._renderSubDisclosure("分组", html`<div class="vcb">
+                        >${this._t(o.label)}</button>`)}</div></div>`)}
+            ${this._renderSubDisclosure("Grouping", html`<div class="vcb">
                 <div class="toggle-group">
-                    <label class="toggle-row"> <span>${LABELS.button_container_grouped}</span> <ha-switch .checked=${container.grouped === true}
+                    <label class="toggle-row"> <span>${this._t(LABELS.button_container_grouped)}</span> <ha-switch .checked=${container.grouped === true}
                             @change=${(e) => { const on = e.target.checked; uf("grouped", on || ""); if (on && !bgActive) { uf("background", true); } }}
                         ></ha-switch></label>
-                    ${container.grouped === true ? html`<label class="toggle-row"><span>Blurred</span>
+                    ${container.grouped === true ? html`<label class="toggle-row"><span>${this._t("Blurred")}</span>
                         <ha-switch .checked=${container.blurred_background === true}
                             @change=${(e) => uf("blurred_background", e.target.checked || "")}></ha-switch></label>
-                    <label class="toggle-row"><span>Shadow</span>
+                    <label class="toggle-row"><span>${this._t("Shadow")}</span>
                         <ha-switch .checked=${container.shadow !== false}
                             @change=${(e) => uf("shadow", e.target.checked ? "" : false)}></ha-switch></label>` : ""}
-                    <label class="toggle-row"> <span>${LABELS.button_container_separator}</span> <ha-switch .checked=${container.separator === true}
+                    <label class="toggle-row"> <span>${this._t(LABELS.button_container_separator)}</span> <ha-switch .checked=${container.separator === true}
                             @change=${(e) => uf("separator", e.target.checked || "")}></ha-switch></label></div>
-                ${container.grouped === true && container.blurred_background === true ? this._slider({ value: container.background_blur, fallback: 10, min: 0, max: 40, step: 1, int: true, label: "模糊",
+                ${container.grouped === true && container.blurred_background === true ? this._slider({ value: container.background_blur, fallback: 10, min: 0, max: 40, step: 1, int: true, label: "Blur",
                     onCommit: (v) => uf("background_blur", v === 10 ? "" : v) }) : ""}
-                ${container.grouped === true ? this._renderContainerColorPicker(containerIdx, "background_color", "分组颜色") : ""}</div>`)}
-            ${this._renderSubDisclosure("背景图片", html`<div class="vcb">
-                ${sf("image", "图片路径", "/local/floorplan.png, home or old-home")}
-                ${sf("image_dark", "深色模式图片", "/local/home-dark.png")}
-                <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>The picture is as wide as the container, and buttons with a free position sit on top of it. For weather in front of the picture, move the container's Layer further back.</span></div></div>`)}
+                ${container.grouped === true ? this._renderContainerColorPicker(containerIdx, "background_color", "Group color") : ""}</div>`)}
+            ${this._renderSubDisclosure("Background image", html`<div class="vcb">
+                ${sf("image", "Image path", "/local/floorplan.png, home or old-home")}
+                ${sf("image_dark", "Dark mode image", "/local/home-dark.png")}
+                <div class="button-nudge info"><ha-icon icon="mdi:information-outline" style="--mdc-icon-size:14px;flex-shrink:0"></ha-icon><span>${this._t("The picture is as wide as the container, and buttons with a free position sit on top of it. For weather in front of the picture, move the container's Layer further back.")}</span></div></div>`)}
             ${this._renderSubDisclosure("Position and layer", html`${this._renderPosition(container, (n) => this._updateContainerAt(containerIdx, n))}${this._renderLayer(container, containerIdx)}`)}
-            ${this._renderSubDisclosure("间距", html`<div class="vcb">
+            ${this._renderSubDisclosure("Spacing", html`<div class="vcb">
                 <div class="vcb-grid">
                     ${sf("gap", LABELS.button_container_gap, "auto")}
                     ${sf("padding", LABELS.button_container_padding, "auto")}
@@ -1831,31 +1848,31 @@ class WeatherCardEditor extends LitElement {
                 ${list.map((button, idx) => this._renderButtonRow(button, idx, list.length, containerIdx))}</div>
             <button type="button" class="add-button-btn" @click=${() => this._addButton(containerIdx)}>
                 <ha-icon icon="mdi:plus"></ha-icon>
-                <span>Add button</span></button>
-            ${this._renderDisclosure("容器", containerContent)}
-            ${this._renderDisclosure("按钮样式", this._renderContainerButtonSettings(container, containerIdx))}
-            ${this._renderDisclosure("可见性", this._renderContainerVisibility(container, containerIdx))}`;
+                <span>${this._t("Add button")}</span></button>
+            ${this._renderDisclosure("Container", containerContent)}
+            ${this._renderDisclosure("Button styles", this._renderContainerButtonSettings(container, containerIdx))}
+            ${this._renderDisclosure("Visibility", this._renderContainerVisibility(container, containerIdx))}`;
     }
     _renderPosition(o, commit) {
         const isFree = (o.position || "").toString().toLowerCase() === "custom", anchor = o.position_anchor || "top-left";
         const set = (patch) => { const n = { ...o, ...patch }; for (const k of Object.keys(patch)) if (!patch[k]) delete n[k]; commit(n); };
         return html`<div class="vcb">
-            <div class="toggle-group"><label class="toggle-row"><span>Free position</span>
+            <div class="toggle-group"><label class="toggle-row"><span>${this._t("Free position")}</span>
                 <ha-switch .checked=${isFree} @change=${(e) => set(e.target.checked ? { position: "custom", position_anchor: anchor } : { position: "", position_anchor: "", position_x: "", position_y: "" })}></ha-switch></label></div>
             ${isFree ? html`<div class="free-pos-layout">
-                <div><div class="settings-group-label">Anchor</div>
-                    <div class="anchor-grid">${["top-left","top-center","top-right","left","center","right","bottom-left","bottom-center","bottom-right"].map(v => html`<button type="button" class="anchor-cell ${anchor === v ? "active" : ""}" title=${v}
+                <div><div class="settings-group-label">${this._t("Anchor")}</div>
+                    <div class="anchor-grid">${["top-left","top-center","top-right","left","center","right","bottom-left","bottom-center","bottom-right"].map(v => html`<button type="button" class="anchor-cell ${anchor === v ? "active" : ""}" title=${this._t(v)}
                         @click=${() => set({ position_anchor: v })}></button>`)}</div></div>
-                <div><div class="settings-group-label">Offset</div><div class="offset-fields">
+                <div><div class="settings-group-label">${this._t("Offset")}</div><div class="offset-fields">
                     ${["x", "y"].map(a => html`<div class="offset-field"><span class="offset-field-label">${a.toUpperCase()}</span><input type="text" placeholder="0" .value=${String(o["position_" + a] || "")}
                         @change=${(e) => set({ ["position_" + a]: e.target.value.trim() })}></div>`)}</div></div></div>` : ""}</div>`;}
     _renderVisibilityConditions(conditions, commitList) {
         const CONDITION_TYPES = [
-            { value: "state", label: "状态" },
-            { value: "numeric_state", label: "数值状态" },
-            { value: "screen", label: "屏幕尺寸" },
-            { value: "user", label: "用户" },
-            { value: "switch", label: "开关" },
+            { value: "state", label: "State" },
+            { value: "numeric_state", label: "Numeric state" },
+            { value: "screen", label: "Screen size" },
+            { value: "user", label: "User" },
+            { value: "switch", label: "Switch" },
         ];
         const removeCondition = (ci) => {
             const arr = [...conditions]; arr.splice(ci, 1); commitList(arr);
@@ -1873,16 +1890,16 @@ class WeatherCardEditor extends LitElement {
             const v = c[key], isRef = boundIsRef(v);
             const patchRef = (patch) => setBound(ci, key, { ...v, ...patch });
             return html`<div class="css-field">
-                <span class="css-field-label">${label}
+                <span class="css-field-label">${this._t(label)}
                     <button type="button" class="bound-mode ${isRef ? "active" : ""}"
-                        title=${isRef ? "与数值比较" : "与预报值比较"}
+                        title=${this._t(isRef ? "Compare to a number" : "Compare to a forecast value")}
                         @click=${() => setBound(ci, key, isRef ? undefined : { forecast: "daily", attribute: "templow" })}>
                         <ha-icon icon="mdi:link-variant" style="--mdc-icon-size:12px"></ha-icon></button></span>
                 ${isRef ? html`<div class="bound-ref">
                     <select @change=${(e) => patchRef({ forecast: e.target.value })}>
-                        ${["daily", "hourly"].map(o => html`<option value=${o} ?selected=${(v.forecast || "daily") === o}>${o}</option>`)}</select>
+                        ${["daily", "hourly"].map(o => html`<option value=${o} ?selected=${(v.forecast || "daily") === o}>${this._t(o)}</option>`)}</select>
                     <select @change=${(e) => patchRef({ attribute: e.target.value })}>
-                        ${FC_ATTRIBUTES.map(o => html`<option value=${o.value} ?selected=${v.attribute === o.value}>${o.label}</option>`)}</select></div>`
+                        ${FC_ATTRIBUTES.map(o => html`<option value=${o.value} ?selected=${v.attribute === o.value}>${this._t(o.label)}</option>`)}</select></div>`
                 : html`<input type="text" placeholder="" .value=${v != null ? String(v) : ""}
                     @change=${(e) => { const raw = e.target.value.trim(); setBound(ci, key, raw === "" ? undefined : parseFloat(raw)); }}>`}</div>`;
         };
@@ -1902,29 +1919,29 @@ class WeatherCardEditor extends LitElement {
                 };
                 return html`<div class="field-group" style="position:relative">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--origami-e-s2)">
-                        <span class="field-group-label" style="margin:0">Condition ${ci + 1}</span>
-                        <button type="button" class="ring-threshold-del" title="移除" @click=${() => removeCondition(ci)}>
+                        <span class="field-group-label" style="margin:0">${this._t("Condition {n}", { n: ci + 1 })}</span>
+                        <button type="button" class="ring-threshold-del" title=${this._t("Remove")} @click=${() => removeCondition(ci)}>
                             <ha-icon icon="mdi:close" style="--mdc-icon-size:14px"></ha-icon></button></div>
                     <div class="segmented segmented-compact">
                         ${CONDITION_TYPES.map(o => html`<button type="button"
                             class=${cType === o.value ? "active" : ""}
                             @click=${() => onTypeChange(o.value)}
-                        >${o.label}</button>`)}</div>
+                        >${this._t(o.label)}</button>`)}</div>
                     ${cType === "state" ? html`<ha-form .hass=${this.hass}
                             .data=${{ entity: c.entity || "" }}
                             .schema=${[{ name: "entity", selector: { entity: {} } }]}
-                            .computeLabel=${() => "实体"}
+                            .computeLabel=${() => this._t("Entity")}
                             @value-changed=${(e) => { e.stopPropagation(); updateCondition(ci, { entity: (e.detail && e.detail.value && e.detail.value.entity) || "" }); }}
                         ></ha-form>
                         <div class="css-field-row cols-2">
                             <div class="css-field">
-                                <span class="css-field-label">State</span>
+                                <span class="css-field-label">${this._t("State")}</span>
                                 <input type="text" placeholder="on"
                                     .value=${c.state != null ? String(c.state) : ""}
                                     @change=${(e) => { const v = e.target.value; const arr = [...conditions]; const entry = { ...arr[ci] }; if (v !== "") { entry.state = v; delete entry.state_not; } else { delete entry.state; } arr[ci] = entry; commitList(arr); }}
                                 ></div>
                             <div class="css-field">
-                                <span class="css-field-label">State not</span>
+                                <span class="css-field-label">${this._t("State not")}</span>
                                 <input type="text" placeholder=""
                                     .value=${c.state_not != null ? String(c.state_not) : ""}
                                     @change=${(e) => { const v = e.target.value; const arr = [...conditions]; const entry = { ...arr[ci] }; if (v !== "") { entry.state_not = v; delete entry.state; } else { delete entry.state_not; } arr[ci] = entry; commitList(arr); }}
@@ -1932,29 +1949,29 @@ class WeatherCardEditor extends LitElement {
                     ${cType === "numeric_state" ? html`<ha-form .hass=${this.hass}
                             .data=${{ entity: c.entity || "" }}
                             .schema=${[{ name: "entity", selector: { entity: {} } }]}
-                            .computeLabel=${() => "实体"}
+                            .computeLabel=${() => this._t("Entity")}
                             @value-changed=${(e) => { e.stopPropagation(); updateCondition(ci, { entity: (e.detail && e.detail.value && e.detail.value.entity) || "" }); }}
                         ></ha-form>
                         <div class="css-field-row cols-2">
-                            ${boundField(c, ci, "above", "高于")}
-                            ${boundField(c, ci, "below", "低于")}</div>` : ""}
+                            ${boundField(c, ci, "above", "Above")}
+                            ${boundField(c, ci, "below", "Below")}</div>` : ""}
                     ${cType === "screen" ? html`<div class="css-field">
-                            <span class="css-field-label">Media query</span>
+                            <span class="css-field-label">${this._t("Media query")}</span>
                             <input type="text" placeholder="(min-width: 768px)"
                                 .value=${c.media_query || ""}
                                 @change=${(e) => updateCondition(ci, { media_query: e.target.value.trim() })}
                             ></div>` : ""}
                     ${cType === "switch" ? html`<div class="css-field-row cols-2">
                             <div class="css-field">
-                                <span class="css-field-label">Switch</span>
+                                <span class="css-field-label">${this._t("Switch")}</span>
                                 <input type="text" placeholder="details" .value=${String(c.entity).slice(8)}
                                     @change=${(e) => updateCondition(ci, { entity: `origami.${e.target.value.trim() || "details"}` })}></div>
                             <div class="css-field">
-                                <span class="css-field-label">Visible when</span>
+                                <span class="css-field-label">${this._t("Visible when")}</span>
                                 <input type="text" placeholder="on" .value=${c.state != null ? String(c.state) : ({ on: "off", off: "on" })[c.state_not] || ""}
                                     @change=${(e) => { const arr = [...conditions]; const entry = { ...arr[ci], state: e.target.value.trim() || "on" }; delete entry.state_not; arr[ci] = entry; commitList(arr); }}></div></div>` : ""}
                     ${cType === "user" ? html`<div class="css-field">
-                            <span class="css-field-label">User IDs (comma-separated)</span>
+                            <span class="css-field-label">${this._t("User IDs (comma-separated)")}</span>
                             <input type="text" placeholder="abc123, def456"
                                 .value=${Array.isArray(c.users) ? c.users.join(", ") : ""}
                                 @change=${(e) => updateCondition(ci, { users: e.target.value.split(",").map(s => s.trim()).filter(Boolean) })}
@@ -1962,9 +1979,9 @@ class WeatherCardEditor extends LitElement {
                 </div>`;
             })}
             <button type="button" class="ring-threshold-add" @click=${addCondition}>
-                <ha-icon icon="mdi:plus" style="--mdc-icon-size:14px"></ha-icon> Add condition</button>
+                <ha-icon icon="mdi:plus" style="--mdc-icon-size:14px"></ha-icon> ${this._t("Add condition")}</button>
             ${conditions.length > 0 ? html`<div style="font-size:var(--origami-e-f-meta);color:var(--secondary-text-color);line-height:1.4;margin-top:var(--origami-e-s2)">
-                All conditions must be met to be visible.</div>` : ""}`;}
+                ${this._t("All conditions must be met to be visible.")}</div>` : ""}`;}
     _renderContainerVisibility(container, containerIdx) {
         const conditions = Array.isArray(container.visibility) ? container.visibility : [];
         return this._renderVisibilityConditions(conditions, (arr) => {
@@ -1986,34 +2003,34 @@ class WeatherCardEditor extends LitElement {
         const cardThresholds = Array.isArray(c.background_thresholds) ? c.background_thresholds : [];
         const brightnessStatus = (v) => {
             const pct = Math.round(v * 100);
-            if (v < 0.5) return `${pct}% — Very dark`;
-            if (v < 0.8) return `${pct}% — Dimmed`;
-            if (v < 0.95) return `${pct}% — Slightly dimmed`;
-            if (v >= 0.95 && v <= 1.05) return "默认亮度";
-            if (v < 1.2) return `${pct}% — Slightly brighter`;
-            if (v < 1.5) return `${pct}% — Bright`;
-            return `${pct}% — Very bright`;
+            if (v < 0.5) return `${pct}% — ${this._t("Very dark")}`;
+            if (v < 0.8) return `${pct}% — ${this._t("Dimmed")}`;
+            if (v < 0.95) return `${pct}% — ${this._t("Slightly dimmed")}`;
+            if (v >= 0.95 && v <= 1.05) return this._t("Default brightness");
+            if (v < 1.2) return `${pct}% — ${this._t("Slightly brighter")}`;
+            if (v < 1.5) return `${pct}% — ${this._t("Bright")}`;
+            return `${pct}% — ${this._t("Very bright")}`;
         };
         const saturationStatus = (v) => {
             const pct = Math.round(v * 100);
-            if (v === 0) return "灰度";
-            if (v < 0.4) return `${pct}% — Desaturated`;
-            if (v < 0.8) return `${pct}% — Muted colors`;
-            if (v >= 0.95 && v <= 1.05) return "默认饱和度";
-            if (v < 1.4) return `${pct}% — Vivid colors`;
-            if (v < 1.8) return `${pct}% — Very vivid`;
-            return `${pct}% — Maximum saturation`;
+            if (v === 0) return this._t("Grayscale");
+            if (v < 0.4) return `${pct}% — ${this._t("Desaturated")}`;
+            if (v < 0.8) return `${pct}% — ${this._t("Muted colors")}`;
+            if (v >= 0.95 && v <= 1.05) return this._t("Default intensity");
+            if (v < 1.4) return `${pct}% — ${this._t("Vivid colors")}`;
+            if (v < 1.8) return `${pct}% — ${this._t("Very vivid")}`;
+            return `${pct}% — ${this._t("Maximum saturation")}`;
         };
         const blurStatus = (v) => {
-            if (v === 0) return "无模糊";
-            if (v <= 2) return `${v}px — Subtle`;
-            if (v <= 6) return `${v}px — Soft`;
-            if (v <= 12) return `${v}px — Strong`;
-            return `${v}px — Heavy`;
+            if (v === 0) return this._t("No blur");
+            if (v <= 2) return `${v}px — ${this._t("Subtle")}`;
+            if (v <= 6) return `${v}px — ${this._t("Soft")}`;
+            if (v <= 12) return `${v}px — ${this._t("Strong")}`;
+            return `${v}px — ${this._t("Heavy")}`;
         };
         const fx = (key, label, sub, def = true) => {
             const on = def ? c[key] !== false : c[key] === true;
-            return html`<label class="toggle-row"><span>${label}</span><ha-switch .checked=${on}
+            return html`<label class="toggle-row"><span>${this._t(label)}</span><ha-switch .checked=${on}
                 @change=${(e) => this._updateField(key, e.target.checked === def ? "" : e.target.checked)}></ha-switch></label>${on && sub ? html`<div class="toggle-sub">${sub}</div>` : ""}`;
         };
         return html`
@@ -2021,57 +2038,57 @@ class WeatherCardEditor extends LitElement {
                 <ha-form
                     .hass=${this.hass}
                     .data=${{ background_mode: mode }}
-                    .schema=${[{ name: "background_mode", selector: { select: { mode: "dropdown", options: OPT.visual_mode } } }]}
+                    .schema=${[{ name: "background_mode", selector: { select: { mode: "dropdown", options: this._options(OPT.visual_mode) } } }]}
                     .computeLabel=${this._computeLabel}
                     @value-changed=${(e) => { e.stopPropagation(); const v = e.detail && e.detail.value && e.detail.value.background_mode; if (v && v !== mode) this._setVisualMode(v); }}
                 ></ha-form>
             </div>
             ${mode === "color" || mode === "images" ? html`<div class="fc-box">
-                ${this._renderColorPicker("卡片颜色", c.background_color || "", (h, o) => this._updateField("background_color", h ? this._serializeColor(h, o) : ""))}
-                ${this._renderColorPicker(c.color_mode === "dark" || c.color_mode === "light" ? "Night color" : "深色模式颜色", c.background_color_dark || "", (h, o) => this._updateField("background_color_dark", h ? this._serializeColor(h, o) : ""))}
-                <div class="toggle-group"><label class="toggle-row"><span>Color thresholds</span>
+                ${this._renderColorPicker("Card color", c.background_color || "", (h, o) => this._updateField("background_color", h ? this._serializeColor(h, o) : ""))}
+                ${this._renderColorPicker(c.color_mode === "dark" || c.color_mode === "light" ? "Night color" : "Dark mode color", c.background_color_dark || "", (h, o) => this._updateField("background_color_dark", h ? this._serializeColor(h, o) : ""))}
+                <div class="toggle-group"><label class="toggle-row"><span>${this._t("Color thresholds")}</span>
                     <ha-switch .checked=${cardThresholds.length > 0}
                         @change=${(e) => { if (e.target.checked) this._patch({ background_thresholds: [{ value: "", color: "#ff9800" }] });
                             else this._patch({}, { strip: CARD_THRESHOLD_KEYS }); }}></ha-switch></label></div>
                 ${cardThresholds.length ? html`
                     <ha-form .hass=${this.hass} .data=${{ background_threshold_entity: c.background_threshold_entity || "" }}
-                        .schema=${[{ name: "background_threshold_entity", selector: { entity: {} } }]} .computeLabel=${() => "实体"} .computeHelper=${() => "Leave empty to follow the card's weather"}
+                        .schema=${[{ name: "background_threshold_entity", selector: { entity: {} } }]} .computeLabel=${() => this._t("Entity")} .computeHelper=${() => this._t("Leave empty to follow the card's weather")}
                         @value-changed=${(e) => { e.stopPropagation(); this._updateField("background_threshold_entity", (e.detail && e.detail.value && e.detail.value.background_threshold_entity) || ""); }}></ha-form>
                     ${(c.background_threshold_entity || "").trim() ? html`<ha-form .hass=${this.hass} .data=${{ background_threshold_attribute: c.background_threshold_attribute || "" }}
-                        .schema=${[{ name: "background_threshold_attribute", selector: { attribute: { entity_id: c.background_threshold_entity } } }]} .computeLabel=${() => "属性"}
+                        .schema=${[{ name: "background_threshold_attribute", selector: { attribute: { entity_id: c.background_threshold_entity } } }]} .computeLabel=${() => this._t("Attribute")}
                         @value-changed=${(e) => { e.stopPropagation(); this._updateField("background_threshold_attribute", (e.detail && e.detail.value && e.detail.value.background_threshold_attribute) || ""); }}></ha-form>` : ""}
-                    ${this._renderThresholdList({ list: cardThresholds, swatchDefault: "#ff9800", addColor: "#ff9800", addLabel: "添加阈值", dark: true,
+                    ${this._renderThresholdList({ list: cardThresholds, swatchDefault: "#ff9800", addColor: "#ff9800", addLabel: "Add threshold", dark: true,
                         commit: (arr) => { if (arr && arr.length) this._patch({ background_thresholds: arr }); else this._patch({}, { strip: ["background_thresholds"] }); } })}` : ""}</div>` : ""}
-            ${mode === "images" ? this._renderDisclosure("天气图片", html`
+            ${mode === "images" ? this._renderDisclosure("Weather images", html`
                 <div class="settings-group">
                     ${this._renderClearableText("weather_image_path")}
                     ${this._renderClearableText("weather_image_path_dark")}
                     ${this._imagesHint(c)}
-                    ${this._renderForm([{ name: "weather_image_type", selector: { select: { mode: "dropdown", options: OPT.weather_image_type } } }])}
+                    ${this._renderForm([{ name: "weather_image_type", selector: { select: { mode: "dropdown", options: this._options(OPT.weather_image_type) } } }])}
                     <div class="toggle-group">${fx("weather_image_front", "In front of the sun, the moon and the stars", null, false)}</div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:var(--origami-e-s2);margin-top:var(--origami-e-s3)">
                     ${this._renderSlider("bg_blur", LABELS.bg_blur, 0, 20, 1, null, blurStatus)}
                 </div>`) : ""}
-            ${this._renderDisclosure("渐变层", html`<div class="settings-group">
-                <div class="toggle-group"><label class="toggle-row"><span>Show gradient</span>
+            ${this._renderDisclosure("Gradient layer", html`<div class="settings-group">
+                <div class="toggle-group"><label class="toggle-row"><span>${this._t("Show gradient")}</span>
                     <ha-switch .checked=${c.gradient === true}
                         @change=${(e) => e.target.checked ? this._patch({ gradient: true, gradient_color_2: c.gradient_color_2 || "rgba(0,0,0,0.6)" }) : this._updateField("gradient", "")}></ha-switch></label></div>
                 ${c.gradient === true ? html`<div class="compact-field">
-                    <span class="compact-field-label">Type</span>
+                    <span class="compact-field-label">${this._t("Type")}</span>
                     <div class="segmented segmented-compact">
-                        <button type="button" class=${c.gradient_type !== "radial" ? "active" : ""} @click=${() => this._updateField("gradient_type", "")}>Linear</button>
-                        <button type="button" class=${c.gradient_type === "radial" ? "active" : ""} @click=${() => this._updateField("gradient_type", "radial")}>Radial</button>
+                        <button type="button" class=${c.gradient_type !== "radial" ? "active" : ""} @click=${() => this._updateField("gradient_type", "")}>${this._t("Linear")}</button>
+                        <button type="button" class=${c.gradient_type === "radial" ? "active" : ""} @click=${() => this._updateField("gradient_type", "radial")}>${this._t("Radial")}</button>
                     </div></div>
-                ${c.gradient_type === "radial" ? html`${this._renderSlider("gradient_x", "中心 X", 0, 100, 1)}${this._renderSlider("gradient_y", "中心 Y", 0, 100, 1)}` : this._renderSlider("gradient_angle", "角度", 0, 360, 1)}
-                ${this._renderColorPicker("起始颜色", c.gradient_color_1 || "", (h, o) => this._updateField("gradient_color_1", h ? this._serializeColor(h, o) : ""))}
-                ${this._renderSlider("gradient_stop_1", "起始位置", 0, 100, 1)}
-                ${this._renderColorPicker("结束颜色", c.gradient_color_2 || "", (h, o) => this._updateField("gradient_color_2", h ? this._serializeColor(h, o) : ""))}
-                ${this._renderSlider("gradient_stop_2", "结束位置", 0, 100, 1)}` : ""}</div>`)}
-            ${this._renderDisclosure("颜色设置", html`
+                ${c.gradient_type === "radial" ? html`${this._renderSlider("gradient_x", "Center X", 0, 100, 1)}${this._renderSlider("gradient_y", "Center Y", 0, 100, 1)}` : this._renderSlider("gradient_angle", "Angle", 0, 360, 1)}
+                ${this._renderColorPicker("Start color", c.gradient_color_1 || "", (h, o) => this._updateField("gradient_color_1", h ? this._serializeColor(h, o) : ""))}
+                ${this._renderSlider("gradient_stop_1", "Start position", 0, 100, 1)}
+                ${this._renderColorPicker("End color", c.gradient_color_2 || "", (h, o) => this._updateField("gradient_color_2", h ? this._serializeColor(h, o) : ""))}
+                ${this._renderSlider("gradient_stop_2", "End position", 0, 100, 1)}` : ""}</div>`)}
+            ${this._renderDisclosure("Color settings", html`
                 <div class="fc-box" style="margin-top:0">
-                    ${this._renderForm([{ name: "color_mode", selector: { select: { mode: "dropdown", options: OPT.color_mode } } }])}
-                    ${showBgFilters && c.color_mode !== "theme" && c.color_mode !== "dark" ? html`<div class="toggle-group"><label class="toggle-row"><span>Adapt to dark theme</span>
+                    ${this._renderForm([{ name: "color_mode", selector: { select: { mode: "dropdown", options: this._options(OPT.color_mode) } } }])}
+                    ${showBgFilters && c.color_mode !== "theme" && c.color_mode !== "dark" ? html`<div class="toggle-group"><label class="toggle-row"><span>${this._t("Adapt to dark theme")}</span>
                         <ha-switch .checked=${c.dark_theme_adaptation !== false}
                             @change=${(e) => this._updateField("dark_theme_adaptation", e.target.checked ? "" : false)}></ha-switch></label></div>` : ""}
                 </div>
@@ -2079,12 +2096,12 @@ class WeatherCardEditor extends LitElement {
                 ${this._renderSlider("bg_brightness", LABELS.bg_brightness, 0.3, 1.7, 0.05, null, brightnessStatus)}
                 ${this._renderSlider("bg_saturation", LABELS.bg_saturation, 0, 2, 0.05, null, saturationStatus)}
                 ${this._renderSlider("bg_blend", LABELS.bg_blend, 0, 100, 1)}</div>` : ""}`)}
-            ${this._renderDisclosure("动画效果", html`<div class="settings-group">
+            ${this._renderDisclosure("Animation effects", html`<div class="settings-group">
                 <div class="toggle-group">
                 ${fx("background_haze", "Background haze", null, mode === "default")}
-                ${fx("precipitation_effects", "降水量", this._renderSlider("precipitation_speed", "速度", 0.25, 4, 0.05))}
-                ${fx("cloud_effects", "云", this._cssTextField({ value: c.cloud_image_path, label: "云图片", placeholder: "/local/cloud.png", onCommit: (v) => this._updateField("cloud_image_path", v) }))}
-                ${fx("mist_effects", "Mist", html`<div style="display:flex;flex-direction:column;gap:var(--origami-e-s2)">${this._renderSlider("mist_density", "粗细", 0.25, 2, 0.05)}${this._renderSlider("mist_size", "大小", 0.25, 2, 0.05)}</div>`, c.cloud_effects !== false)}
+                ${fx("precipitation_effects", "Precipitation", this._renderSlider("precipitation_speed", "Speed", 0.25, 4, 0.05))}
+                ${fx("cloud_effects", "Clouds", this._cssTextField({ value: c.cloud_image_path, label: "Cloud image", placeholder: "/local/cloud.png", onCommit: (v) => this._updateField("cloud_image_path", v) }))}
+                ${fx("mist_effects", "Mist", html`<div style="display:flex;flex-direction:column;gap:var(--origami-e-s2)">${this._renderSlider("mist_density", "Thickness", 0.25, 2, 0.05)}${this._renderSlider("mist_size", "Size", 0.25, 2, 0.05)}</div>`, c.cloud_effects !== false)}
                 ${fx("night_sky_effects", "Stars")}
                 ${fx("bird_effects", "Birds", this._renderSlider("bird_density", "Frequency", 0.25, 4, 0.25))}
                 ${fx("balloon_effects", "Balloon", this._renderSlider("balloon_density", "Frequency", 0.25, 4, 0.25))}
@@ -2096,31 +2113,31 @@ class WeatherCardEditor extends LitElement {
         const fw = c.full_width === true;
         const ef = c.edge_fade === true;
         return html`<div class="field-group">
-            <div class="toggle-group"><label class="toggle-row"><span>Card frame</span>
+            <div class="toggle-group"><label class="toggle-row"><span>${this._t("Card frame")}</span>
                 <ha-switch .checked=${frame}
                     @change=${(e) => this._updateField("card_frame", e.target.checked ? "" : false)}></ha-switch></label></div>
-            <div class="toggle-group"><label class="toggle-row"><span>Full width</span>
+            <div class="toggle-group"><label class="toggle-row"><span>${this._t("Full width")}</span>
                 <ha-switch .checked=${fw}
                     @change=${(e) => this._updateField("full_width", e.target.checked ? true : "")}></ha-switch></label></div>
             ${fw ? html`<div class="compact-fields" style="margin-top:var(--origami-e-s1)">
                 <div class="compact-field">
-                    <span class="compact-field-label">Side gap</span>
-                    <input type="text" placeholder="auto"
+                    <span class="compact-field-label">${this._t("Side gap")}</span>
+                    <input type="text" placeholder=${this._t("auto")}
                         .value=${c.full_width_margin || ""}
                         @change=${(e) => this._updateField("full_width_margin", e.target.value.trim() || "")}></div></div>` : ""}
-            <div class="toggle-group"><label class="toggle-row"><span>Fade edges</span>
+            <div class="toggle-group"><label class="toggle-row"><span>${this._t("Fade edges")}</span>
                 <ha-switch .checked=${ef}
                     @change=${(e) => this._updateField("edge_fade", e.target.checked ? true : "")}></ha-switch></label></div>
             ${ef ? html`<div class="compact-fields" style="margin-top:var(--origami-e-s1)">
                 <div class="compact-field">
-                    <span class="compact-field-label">Fade size</span>
+                    <span class="compact-field-label">${this._t("Fade size")}</span>
                     <input type="text" placeholder="10%"
                         .value=${c.edge_fade_size || ""}
                         @change=${(e) => this._updateField("edge_fade_size", e.target.value.trim() || "")}></div></div>` : ""}
             </div>`;}
     render() {
         if (!this.hass || !this._config) return html``;
-        return html`${this._renderEntityField("weather_entity", { domain: "weather", label: "天气实体" })}
+        return html`${this._renderEntityField("weather_entity", { domain: "weather", label: "Weather entity" })}
             <ha-expansion-panel
                 outlined
                 .expanded=${this._openPanel === "layouts"}
@@ -2128,7 +2145,7 @@ class WeatherCardEditor extends LitElement {
             >
                 <div slot="header" class="panel-header">
                     <ha-icon icon="mdi:view-dashboard-outline"></ha-icon>
-                    <span>Layouts</span></div>
+                    <span>${this._t("Layouts")}</span></div>
                 ${this._renderLayoutsPanel()}</ha-expansion-panel>
             <ha-expansion-panel
                 outlined
@@ -2137,21 +2154,21 @@ class WeatherCardEditor extends LitElement {
             >
                 <div slot="header" class="panel-header">
                     <ha-icon icon="mdi:cog-outline"></ha-icon>
-                    <span>General</span></div>
-                ${this._renderDisclosure("布局", html`<div class="settings-group">
+                    <span>${this._t("General")}</span></div>
+                ${this._renderDisclosure("Layout", html`<div class="settings-group">
                     ${this._renderCardStyleSegmented()}
                     ${this._renderOffsetPicker()}
                     ${this._renderCardFrameToggle()}</div>`)}
-                ${this._renderDisclosure("太阳与月亮", this._renderSunMoonPanel())}
-                ${this._renderDisclosure("自定义图标", html`<div class="settings-group">
+                ${this._renderDisclosure("Sun & Moon", this._renderSunMoonPanel())}
+                ${this._renderDisclosure("Custom icons", html`<div class="settings-group">
                     ${this._renderClearableText("icon_path")}</div>`)}
-                ${this._renderDisclosure("点击动作", html`<div class="settings-group">
+                ${this._renderDisclosure("Tap action", html`<div class="settings-group">
                     ${this._renderForm([{ name: "card_tap_action", selector: { ui_action: {} } }])}
                     ${this._renderSwitchTap(this._formData.card_tap_action, (a) => this._updateField("card_tap_action", a || ""))}
                     <div class="toggle-group">
-                        <label class="toggle-row"><span>Fade containers in and out</span><ha-switch .checked=${this._formData.visibility_fade === true}
+                        <label class="toggle-row"><span>${this._t("Fade containers in and out")}</span><ha-switch .checked=${this._formData.visibility_fade === true}
                             @change=${(e) => this._updateField("visibility_fade", e.target.checked || "")}></ha-switch></label>
-                        <label class="toggle-row"><span>Remember switches on this device</span><ha-switch .checked=${this._formData.remember_switches === true}
+                        <label class="toggle-row"><span>${this._t("Remember switches on this device")}</span><ha-switch .checked=${this._formData.remember_switches === true}
                             @change=${(e) => this._updateField("remember_switches", e.target.checked || "")}></ha-switch></label></div></div>`)}
                 ${this._renderDisclosure("CSS", html`<div class="settings-group">
                     ${this._renderForm([{ name: "css", selector: { text: { multiline: true } } }])}</div>`)}</ha-expansion-panel>
@@ -2162,7 +2179,7 @@ class WeatherCardEditor extends LitElement {
             >
                 <div slot="header" class="panel-header">
                     <ha-icon icon="mdi:image-outline"></ha-icon>
-                    <span>Background</span></div>
+                    <span>${this._t("Background")}</span></div>
                 ${this._renderImagesPanel()}</ha-expansion-panel>
             <ha-expansion-panel
                 outlined
@@ -2171,7 +2188,7 @@ class WeatherCardEditor extends LitElement {
             >
                 <div slot="header" class="panel-header">
                     <ha-icon icon="mdi:checkbox-multiple-blank-outline"></ha-icon>
-                    <span>Content</span></div>
+                    <span>${this._t("Content")}</span></div>
                 ${this._renderButtonContainersEditor()}</ha-expansion-panel>`;}}
 if (!customElements.get("origami-weather-editor")) {
     customElements.define( "origami-weather-editor", WeatherCardEditor);}

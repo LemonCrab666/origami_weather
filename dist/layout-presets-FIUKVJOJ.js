@@ -4,7 +4,7 @@ import {
   buildStubConfig,
   instantiatePreset,
   rebindPresetEntities
-} from "./chunk-GK4542XX.js";
+} from "./chunk-II5H67H3.js";
 export {
   LAYOUT_PRESETS,
   PRESET_ENTITY_TOKEN,

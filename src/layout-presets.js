@@ -1,10 +1,12 @@
+import { localize } from './localize.js';
+
 export const PRESET_ENTITY_TOKEN = '__WEATHER__';
 
 const text = (extra) => ({ type: 'text', ...extra });
 const icon = (name, extra) => ({ type: 'icon', icon: name, ...extra });
 const CARD_COLOR = 'var(--origami-card-bg-color, var(--ha-card-background, var(--card-background-color, #fff)))';
 const CARD_TINT = (percent, color = CARD_COLOR) => `color-mix(in srgb, ${color} ${percent}%, transparent)`;
-const dayName = (offset) => offset === 0 ? '今天' : offset === 1 ? '明天' : `In ${offset} days`;
+const dayName = (offset) => offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : ['In {n} days', { n: offset }];
 const days = (first, build) => Array.from({ length: 10 - first }, (_, i) => build(first + i));
 const cardSwitch = (name) => ({ tap: { action: 'toggle', entity: `origami.${name}` }, tab: (state) => ({ action: 'toggle', entity: `origami.${name}`, state }), shown: (state) => [{ condition: 'state', entity: `origami.${name}`, state }] });
 const nextSun = (rising) => ({ entity: 'sun.sun', attribute: rising ? 'next_rising' : 'next_setting', visibility: [{ condition: 'state', entity: 'sun.sun', state: rising ? 'below_horizon' : 'above_horizon' }] });
@@ -45,7 +47,7 @@ const DIORAMA_CONFIG = Object.freeze({
     css: '#weather-bg > img { object-position: right bottom; }',
     button_containers: [
         {
-            name: '当前',
+            name: 'Now',
             padding: 'var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-4, 16px) calc(var(--ha-space-4, 16px) + 4px)',
             buttons: [
                 {
@@ -128,12 +130,12 @@ const CLASSIC_CONFIG = Object.freeze({
     card_padding: 'var(--ha-space-4, 16px)',
     button_containers: [
         {
-            name: '今天',
+            name: 'Today',
             padding: '3.5px 8px 0',
             justify_content: 'between',
             buttons: [
                 {
-                    name: '白天',
+                    name: 'Day',
                     entity: PRESET_ENTITY_TOKEN,
                     style: 'vertical',
                     inner_gap: '7px',
@@ -143,7 +145,7 @@ const CLASSIC_CONFIG = Object.freeze({
                     ]
                 },
                 {
-                    name: '天气与气温',
+                    name: 'Weather and temperature',
                     entity: PRESET_ENTITY_TOKEN,
                     inner_gap: '10px',
                     elements: [
@@ -154,7 +156,7 @@ const CLASSIC_CONFIG = Object.freeze({
             ]
         },
         {
-            name: '详情',
+            name: 'Details',
             padding: '0 8px',
             margin: '10px 0 0',
             justify_content: 'between',
@@ -163,7 +165,7 @@ const CLASSIC_CONFIG = Object.freeze({
             button_icon_size: '14px',
             buttons: [
                 {
-                    name: '最高、最低气温与湿度',
+                    name: 'High, low and humidity',
                     entity: PRESET_ENTITY_TOKEN,
                     forecast: 'daily',
                     elements: [
@@ -172,11 +174,11 @@ const CLASSIC_CONFIG = Object.freeze({
                         ...classicStat('mdi:water-outline', { entity: PRESET_ENTITY_TOKEN, attribute: 'humidity' })
                     ]
                 },
-                { name: '天气', entity: PRESET_ENTITY_TOKEN, elements: [text({ weight: '500', color: WHITE })] }
+                { name: 'Condition', entity: PRESET_ENTITY_TOKEN, elements: [text({ weight: '500', color: WHITE })] }
             ]
         },
         {
-            name: '预报',
+            name: 'Forecast',
             layout: 'horizontal-scroll',
             scroll_count: 6,
             row_height: '134px',
@@ -225,14 +227,14 @@ const homeLabel = (extra) => homeText({ color: 'var(--secondary-text-color)', ..
 const homeTemp = (extra) => homeText({ precision: 0, format: '\u00b0', weight: '700', ...extra });
 
 const sunTime = (rising) => ({
-    name: rising ? '日出（夜间）' : '日落（白天）',
+    name: rising ? 'Sunrise (at night)' : 'Sunset (by day)',
     ...nextSun(rising),
     inner_gap: '6px',
-    elements: [homeLabel({ text: rising ? '日出' : '日落' }), homeText({ weight: '700' })]
+    elements: [homeLabel({ text: rising ? 'Sunrise' : 'Sunset' }), homeText({ weight: '700' })]
 });
 
 const room = (label) => ({
-    name: `Room: ${label}`,
+    name: ['Room: {room}', { room: label }],
     entity: PRESET_ENTITY_TOKEN,
     attribute: 'temperature',
     style: 'vertical',
@@ -241,7 +243,7 @@ const room = (label) => ({
 });
 
 const windCompass = () => ({
-    name: '风罗盘',
+    name: 'Wind compass',
     entity: PRESET_ENTITY_TOKEN,
     type: 'ring',
     style: 'vertical',
@@ -277,14 +279,14 @@ const HOME_CONFIG = Object.freeze({
     content_align: 'between',
     button_containers: [
         {
-            name: '太阳和风',
+            name: 'Sun and wind',
             justify_content: 'between',
             align_items: 'start',
             button_text_size: '12px',
             buttons: [sunTime(false), sunTime(true), windCompass()]
         },
         {
-            name: '房屋',
+            name: 'House',
             layer: 'middle',
             position: 'custom',
             position_anchor: 'top-right',
@@ -294,7 +296,7 @@ const HOME_CONFIG = Object.freeze({
             custom_width: 'min(178px, 75% - 49px)'
         },
         {
-            name: '气温与房间',
+            name: 'Temperature and rooms',
             align: 'spread',
             align_items: 'end',
             gap: 'clamp(14px, 6cqw, 22px)',
@@ -302,14 +304,14 @@ const HOME_CONFIG = Object.freeze({
             button_text_size: '12px',
             buttons: [
                 {
-                    name: '室外',
+                    name: 'Outside',
                     entity: PRESET_ENTITY_TOKEN,
                     style: 'split',
                     elements: [homeTemp({ attribute: 'temperature', size: 'clamp(40px, 17cqw, 52px)' }), homeLabel({ overflow: 'wrap' })]
                 },
-                room('客厅'),
+                room('Living'),
                 room('Office'),
-                room('浴室')
+                room('Bath')
             ]
         }
     ]
@@ -343,13 +345,13 @@ const SKY_CONFIG = Object.freeze({
     card_tap_action: SKY_SWITCH.tap,
     button_containers: [
         {
-            name: '当前',
+            name: 'Now',
             layer: 'middle',
             padding: '22px 22px 0',
             visibility: SKY_SWITCH.shown('off'),
             buttons: [
                 {
-                    name: '天气与气温',
+                    name: 'Condition and temperature',
                     entity: PRESET_ENTITY_TOKEN,
                     style: 'vertical',
                     inner_gap: '10px',
@@ -361,7 +363,7 @@ const SKY_CONFIG = Object.freeze({
             ]
         },
         {
-            name: '今天',
+            name: 'Today',
             padding: '0 18px 18px',
             background: true,
             button_padding: '7px 11px 7px 10px',
@@ -374,20 +376,20 @@ const SKY_CONFIG = Object.freeze({
             visibility: SKY_SWITCH.shown('off'),
             buttons: [
                 {
-                    name: '今天',
+                    name: 'Today',
                     entity: PRESET_ENTITY_TOKEN,
                     forecast: 'daily',
                     tap_action: SKY_SWITCH.tap,
                     elements: [
                         icon('weather'),
-                        text({ text: '今天', weight: '500' }),
+                        text({ text: 'Today', weight: '500' }),
                         text({ attribute: 'temperature', format: '\u00b0', weight: '700', color: 'currentColor' })
                     ]
                 }
             ]
         },
         {
-            name: '未来几天',
+            name: 'Days',
             position: 'custom',
             position_anchor: 'top-left',
             position_x: '0',
@@ -438,7 +440,7 @@ const panelTile = (name, iconName, label, value, top) => ({
 });
 
 const panelHour = (offset) => ({
-    name: offset === 0 ? '下一小时' : `In ${offset + 1} hours`,
+    name: offset === 0 ? 'Next hour' : ['In {n} hours', { n: offset + 1 }],
     entity: PRESET_ENTITY_TOKEN,
     forecast: 'hourly',
     forecast_offset: offset,
@@ -471,19 +473,19 @@ const PANEL_CONFIG = Object.freeze({
     card_tap_action: { action: 'more-info' },
     button_containers: [
         {
-            name: '当前',
+            name: 'Now',
             custom_width: '60%',
             padding: '4px',
             gap: '8px',
             buttons: [
                 {
-                    name: '天气',
+                    name: 'Condition',
                     entity: PRESET_ENTITY_TOKEN,
                     width: '100%',
                     elements: [text({ size: '22px', weight: '700', color: PRIMARY, overflow: 'wrap' })]
                 },
                 {
-                    name: '最高与最低',
+                    name: 'High and low',
                     entity: PRESET_ENTITY_TOKEN,
                     forecast: 'daily',
                     inner_gap: '2px',
@@ -498,13 +500,13 @@ const PANEL_CONFIG = Object.freeze({
             ]
         },
         {
-            name: '气温',
+            name: 'Temperature',
             custom_width: '40%',
             padding: '4px',
             justify_content: 'end',
             buttons: [
                 {
-                    name: '气温',
+                    name: 'Temperature',
                     entity: PRESET_ENTITY_TOKEN,
                     attribute: 'temperature',
                     elements: [text({ size: '56px', weight: '700', precision: 0, format: '\u00b0', color: PRIMARY, margin: '-0.216em -0.09em -0.164em 0' })]
@@ -512,13 +514,13 @@ const PANEL_CONFIG = Object.freeze({
             ]
         },
         panelTile('Wind', 'mdi:weather-windy', 'Wind', { text: { attribute: 'wind_speed', precision: 0 } }, 23),
-        panelTile('湿度', 'mdi:water-percent', '湿度', { text: { attribute: 'humidity' } }, 23),
-        panelTile('紫外线指数', 'mdi:sun-wireless-outline', '紫外线指数', { text: { attribute: 'uv_index' } }, 8),
+        panelTile('Humidity', 'mdi:water-percent', 'Humidity', { text: { attribute: 'humidity' } }, 23),
+        panelTile('UV index', 'mdi:sun-wireless-outline', 'UV index', { text: { attribute: 'uv_index' } }, 8),
         panelTile('Rain', 'mdi:umbrella-outline', 'Rain', { forecast: 'daily', text: { attribute: 'precipitation_probability', format: '%' } }, 8),
-        panelTile('气压', 'mdi:gauge', '气压', { text: { attribute: 'pressure', precision: 0 } }, 8),
+        panelTile('Pressure', 'mdi:gauge', 'Pressure', { text: { attribute: 'pressure', precision: 0 } }, 8),
         panelTile('Updated', 'mdi:update', 'Updated', { text: { attribute: 'last_updated' } }, 8),
         {
-            name: '预报',
+            name: 'Forecast',
             custom_width: '100%',
             layout: 'horizontal-scroll',
             scroll_count: 5,
@@ -536,50 +538,40 @@ const PANEL_CONFIG = Object.freeze({
 export const LAYOUT_PRESETS = Object.freeze([
     {
         id: 'diorama',
-        name: '立体景',
-        description: '随天气和时间变化的风景',
+        name: 'Diorama',
+        description: 'A landscape that changes with the weather and the time of day',
         icon: 'mdi:image-filter-hdr',
         config: DIORAMA_CONFIG
     },
     {
         id: 'classic',
-        name: '经典',
+        name: 'Classic',
         description: 'Today\'s weather with high, low and humidity, and the next days',
         icon: 'mdi:view-dashboard-variant-outline',
         config: CLASSIC_CONFIG
     },
     {
         id: 'sky',
-        name: '天空',
-        description: '动态天空与当前天气，点击查看预报',
+        name: 'Sky',
+        description: 'Animated sky with the current weather, tap shows a forecast',
         icon: 'mdi:view-compact-outline',
         config: SKY_CONFIG
     },
     {
         id: 'home',
-        name: '家居',
-        description: '带室外天气、室内温度和风的房屋',
+        name: 'Home',
+        description: 'A house with the weather outside, room temperatures and wind',
         icon: 'mdi:home-outline',
         config: HOME_CONFIG
     },
     {
         id: 'panel',
-        name: '面板',
-        description: '当前天气：风、雨、紫外线磁贴，以及未来几小时',
+        name: 'Panel',
+        description: 'Current weather with wind, rain and UV in tiles, and the next hours',
         icon: 'mdi:view-grid-outline',
         config: PANEL_CONFIG
     }
 ]);
-
-const deepClone = (value) => {
-    if (Array.isArray(value)) return value.map(deepClone);
-    if (value && typeof value === 'object') {
-        const out = {};
-        for (const k of Object.keys(value)) out[k] = deepClone(value[k]);
-        return out;
-    }
-    return value;
-};
 
 export const rebindPresetEntities = (value, entity) => {
     if (Array.isArray(value)) return value.map((v) => rebindPresetEntities(v, entity));
@@ -592,9 +584,32 @@ export const rebindPresetEntities = (value, entity) => {
     return value;
 };
 
-export const instantiatePreset = (preset, entity) => rebindPresetEntities(deepClone(preset.config), entity);
+const isRTL = (hass) => !!(hass && hass.translationMetadata && hass.translationMetadata.translations && (hass.translationMetadata.translations[hass.language || 'en'] || {}).isRTL);
+
+const mirror = (key, value) => {
+    if (typeof value !== 'string') return value;
+    if (key === 'position_anchor') return value.replace(/left|right/, (side) => side === 'left' ? 'right' : 'left');
+    const sides = value.split(' ');
+    return /^(margin|padding|button_padding)$/.test(key) && sides.length === 4 && !value.includes('(') ? [sides[0], sides[3], sides[2], sides[1]].join(' ') : value;
+};
+
+const localizePreset = (value, hass) => {
+    if (Array.isArray(value)) return value.map((v) => localizePreset(v, hass));
+    if (!value || typeof value !== 'object') return value;
+    const out = {};
+    for (const k of Object.keys(value)) {
+        const v = value[k];
+        if (k === 'name' || (k === 'text' && typeof v === 'string')) {
+            const [key, vars = {}] = [].concat(v);
+            out[k] = localize(hass, key, Object.fromEntries(Object.entries(vars).map(([n, x]) => [n, localize(hass, x)])));
+        } else out[k] = isRTL(hass) ? mirror(k, localizePreset(v, hass)) : localizePreset(v, hass);
+    }
+    return out;
+};
+
+export const instantiatePreset = (preset, entity, hass) => rebindPresetEntities(localizePreset(preset.config, hass), entity);
 
 export const buildStubConfig = (hass) => {
     const entity = hass ? Object.keys(hass.states).find((e) => e.startsWith('weather.')) || 'weather.home' : 'weather.home';
-    return { weather_entity: entity, ...instantiatePreset(LAYOUT_PRESETS[0], entity) };
+    return { weather_entity: entity, ...instantiatePreset(LAYOUT_PRESETS[0], entity, hass) };
 };
