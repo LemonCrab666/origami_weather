@@ -371,6 +371,7 @@ var he_default = {
   "Color settings": "\u05D4\u05D2\u05D3\u05E8\u05D5\u05EA \u05E6\u05D1\u05E2",
   "Adapt to dark theme": "\u05D4\u05EA\u05D0\u05DE\u05D4 \u05DC\u05E2\u05E8\u05DB\u05EA \u05E0\u05D5\u05E9\u05D0 \u05DB\u05D4\u05D4",
   "Animation effects": "\u05D0\u05E4\u05E7\u05D8\u05D9\u05DD \u05DE\u05D5\u05E0\u05E4\u05E9\u05D9\u05DD",
+  Animations: "\u05D0\u05E0\u05D9\u05DE\u05E6\u05D9\u05D5\u05EA",
   "Background haze": "\u05D0\u05D5\u05D1\u05DA \u05D1\u05E8\u05E7\u05E2",
   Clouds: "\u05E2\u05E0\u05E0\u05D9\u05DD",
   "Cloud image": "\u05EA\u05DE\u05D5\u05E0\u05EA \u05E2\u05E0\u05DF",
@@ -845,7 +846,8 @@ var zh_default = {
   Temperature: "\u6C14\u6E29",
   Wind: "\u98CE",
   Rain: "\u964D\u96E8",
-  Updated: "\u66F4\u65B0\u65F6\u95F4"
+  Updated: "\u66F4\u65B0\u65F6\u95F4",
+  Animations: "\u52A8\u753B"
 };
 
 // src/localize.js

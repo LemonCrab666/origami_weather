@@ -1,0 +1,48 @@
+name: Beta
+on:
+  push:
+    branches:
+      - next
+    paths:
+      - src/**
+      - dist/diorama/**
+      - package.json
+      - package-lock.json
+  workflow_dispatch:
+concurrency:
+  group: beta-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  start:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run beta.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+  beta:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: next
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build:beta
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-beta
+      - id: deploy
+        uses: actions/deploy-pages@v4

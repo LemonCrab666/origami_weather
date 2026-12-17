@@ -1,0 +1,32 @@
+name: Merge
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: merge
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          ACTOR_ID: ${{ github.actor_id }}
+        run: |
+          git config user.name "$ACTOR"
+          git config user.email "$ACTOR_ID+$ACTOR@users.noreply.github.com"
+          git fetch origin main next
+          git checkout -B main origin/main
+          git merge --no-edit origin/next
+          git push origin main
+          git checkout -B next origin/next
+          git merge --no-edit main
+          git push origin next
+          gh workflow run build.yml --ref main
+          gh workflow run beta.yml --ref main
+          echo "Merged next into main." >> "$GITHUB_STEP_SUMMARY"
